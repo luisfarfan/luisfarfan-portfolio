@@ -1,7 +1,7 @@
 ---
 lang: en
 title: REIN v2.1.2
-description: Keeps question supervision active during the Ship workflow.
+description: "Ship keeps unresolved questions visible while a delegated run is in progress."
 date: 2026-11-02
 project: rein
 kind: release

@@ -5,11 +5,11 @@ const es = lang === 'es';
 ---
 <section class="inventory-demo" data-inventory-demo hidden
   data-reserved={es ? 'Reserva confirmada' : 'Reservation confirmed'}
-  data-replayed={es ? 'Se recuperó la reserva anterior' : 'Previous reservation recovered'}
+  data-replayed={es ? 'Este pedido ya tenía una reserva' : 'This order already had a reservation'}
   data-rejected={es ? 'Sin unidades disponibles' : 'No units available'}
 >
   <h2 id="inventory-example">{es ? 'Prueba con la última unidad' : 'Try the last unit'}</h2>
-  <p>{es ? 'Modelo ilustrativo. Envía un pedido y repítelo para simular un reintento con la misma identidad.' : 'Illustrative model. Submit an order twice to simulate retrying with the same request identity.'}</p>
+  <p>{es ? 'Queda una unidad. Envía el pedido web dos veces y luego prueba con el pedido en tienda.' : 'There’s one unit left. Send the web order twice, then try the in-store order.'}</p>
   <div class="demo-controls">
     <button class="button" type="button" data-order="web">{es ? 'Pedido web' : 'Web order'}</button>
     <button class="button" type="button" data-order="store">{es ? 'Pedido en tienda' : 'In-store order'}</button>

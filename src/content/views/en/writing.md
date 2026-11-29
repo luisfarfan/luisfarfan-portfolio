@@ -1,5 +1,5 @@
 ---
-lang: "en"
+lang: en
 title: "Blog"
-description: "Notes on engineering, artificial intelligence, and building products."
+description: "I write about building software, the decisions behind my products, and what I’m learning from working with AI."
 ---

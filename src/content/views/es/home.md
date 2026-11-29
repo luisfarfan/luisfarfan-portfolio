@@ -1,8 +1,8 @@
 ---
 lang: es
-title: Luis Farfán
-description: Luis Farfán, fundador de PROXIMA e ingeniero de software en Lima, Perú. Proyectos y notas sobre ingeniería, IA y producto.
-experience: "Empecé construyendo aplicaciones y APIs en el INEI. Desde entonces he trabajado en arquitectura, desarrollo full stack y liderazgo frontend con equipos de Perú, España y Chile."
+title: "Luis Farfán"
+description: "Luis Farfán, ingeniero de software y fundador de PROXIMA en Lima, Perú. Proyectos de código abierto y artículos sobre ingeniería, IA y producto."
+experience: "Empecé en el INEI. Desde entonces he trabajado en frontend, backend, cloud y liderazgo técnico con equipos de Perú, España y Chile."
 ---
 
-En [PROXIMA](/projects/proxima/) construyo herramientas para conectar las ventas y el inventario de un comercio. También trabajo en un estudio de streaming local y en herramientas para verificar cambios hechos con agentes.
+Llevo más de 13 años construyendo software y hoy desarrollo [PROXIMA](/projects/proxima/), una plataforma para los comercios peruanos. Aquí comparto los productos que construyo, las decisiones de arquitectura que los sostienen y lo que aprendo al experimentar con IA y código abierto.

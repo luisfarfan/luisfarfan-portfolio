@@ -5,20 +5,19 @@ order: 30
 status: pre-alpha
 group: project
 featured: false
-category: Type design tools
-description: An open-source font editor built around a Rust core that agents can operate through
-  MCP.
+category: "Type design"
+description: "An open-source font editor with a Rust core, built so a designer and an agent can work on the same typeface."
 stack:
 - Rust
 - MCP
 - OpenType
 architecture:
-- name: Document
-  text: The core manages glyphs, outlines, and metrics.
-- name: Interfaces
-  text: The CLI and MCP server expose core operations.
-- name: Output
-  text: The tools validate the document and export fonts.
+- name: "Font document"
+  text: "The model holds glyphs, curves, components, metrics, and edit history."
+- name: "Shared operations"
+  text: "The CLI and MCP use one engine. Revisions reveal whether a glyph changed between reading and writing it."
+- name: "Font output"
+  text: "The core validates geometry, renders specimens, and compiles TTF and WOFF2 files with fontc."
 media: []
 links:
 - name: GitHub
@@ -27,10 +26,12 @@ cover: forma
 layout: essay
 ---
 
-## From outlines to a font file
+## <span id="from-outlines-to-a-font-file"></span>A letter has to work in a font
 
-An early FORMA test asked two agents to draw a short set of glyphs, correct their geometry, and export a TTF. The specimen on this page comes from that test.
+I’m building FORMA as an open-source type design tool. Drawing an O is the start. Its contours need to close, it needs space on either side, and it should feel right next to other letters. The specimen on this page comes from a small exercise: draw a handful of glyphs, fix their geometry, and export a TTF you can install.
 
-## Starting with the core
+The Rust engine owns the document. Through the command line or MCP, a client can edit outlines, adjust metrics, render a preview, and export the font. It edits against a particular revision, so the engine can identify a glyph that a person has changed in the meantime. Edits are attributed and reversible. Destructive operations ask for approval before they’re applied.
 
-An editor and an agent need the same document operations. The Rust core owns those operations, while the CLI and MCP offer two ways to run them. Validating an outline and exporting the result are steps that can be checked without a GUI. The repository tracks each milestone.
+## <span id="starting-with-the-core"></span>Where the work stands
+
+FORMA is in pre-alpha. The [repository](https://github.com/luisfarfan/forma#what-works-today) documents the core, CLI, and MCP tools, with TTF and WOFF2 output. Turning an image of an alphabet into a typeface is a current line of work. The full desktop editor and installers are on the roadmap.

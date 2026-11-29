@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "myDevDock v1.2.0"
-description: "Agrega espacios de trabajo, un índice de entornos y mejoras en el selector de editor."
+description: "Agrupa tus repositorios en espacios de trabajo, busca variables de entorno y elige el editor al abrir un proyecto."
 date: "2026-06-01"
 project: "my-dev-dock"
 kind: "release"

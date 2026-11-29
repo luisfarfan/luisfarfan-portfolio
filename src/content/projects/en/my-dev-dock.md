@@ -5,21 +5,20 @@ order: 50
 status: archived
 group: project
 featured: false
-category: Developer tools
-description: A desktop dashboard to find repositories, see their state, and open groups of projects
-  in your editor.
+category: "Developer tools"
+description: "A desktop app for finding local repositories, checking their Git status, and opening the ones you work on together."
 stack:
 - Tauri
 - Rust
 - React
 - Raycast
 architecture:
-- name: Scanning
-  text: The scanner detects repositories and monorepos in local folders.
-- name: Desktop
-  text: Tauri and React present Git signals, technologies, and groups.
-- name: Shortcuts
-  text: Groups can be opened from the app or with Raycast commands.
+- name: "Local discovery"
+  text: "The scanner identifies repos and treats a recognized monorepo root as one project."
+- name: "Desktop app"
+  text: "Tauri connects a Rust scanner to a React interface with branches, changes, and stack hints."
+- name: "Groups and Raycast"
+  text: "A group saves selected paths and opens them through the app or a generated Raycast command."
 media: []
 links:
 - name: GitHub
@@ -28,12 +27,10 @@ cover: my-dev-dock
 layout: split
 ---
 
-## Returning to the same context
+## <span id="returning-to-the-same-context"></span><span id="local-discovery-and-repeatable-commands"></span>Pick up where you left off
 
-myDevDock groups repositories you usually open together. A group saves a set of folders and reopens them in your editor. That helps when a task crosses an API, an interface, and its documentation.
+A task can take you from the API to the frontend and straight into the docs. I built myDevDock to open that set of folders in one go and see which branch I’m on or where I still have local changes.
 
-## Local discovery and repeatable commands
+The Rust scanner walks a folder of your choice. When it recognizes a monorepo, it registers the root as one project. Groups are stored separately, so rescanning leaves your chosen set intact. You can open a group from the Tauri app or generate a Raycast command. The [post on groups](/en/writing/devhub-tauri/) shows how that split works in practice.
 
-The app detects repositories and monorepos in registered folders. It keeps discovery separate from the action of opening a group. The group works from the desktop or Raycast. [Grouping repositories in myDevDock](/en/writing/devhub-tauri/) goes into that decision.
-
-The public repository is archived on GitHub. Published versions are still available in the project history.
+Published versions are still available from the [archived repository](https://github.com/luisfarfan/my-dev-dock/releases). Version 1.3 added a terminal to the workspace.

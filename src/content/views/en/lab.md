@@ -1,5 +1,5 @@
 ---
-lang: "en"
-title: "Engineering Lab"
-description: "Engineering and open-source experiments. Each entry describes the scope of the work."
+lang: en
+title: "Lab"
+description: "Prototypes and open-source tools where I try out ideas in software and interactive media."
 ---

@@ -34,7 +34,7 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
   <header class="blog-intro">
     {!main && <a href={href(lang,'writing')} class="text-cta">← Blog</a>}
     <h1>{title}</h1>
-    {main && <p>{es ? 'Artículos y notas sobre software, inteligencia artificial y producto.' : 'Articles and notes about software, artificial intelligence, and product.'}</p>}
+    {main && <p>{es ? 'Cómo construyo software, las decisiones detrás de mis productos y lo que aprendo con IA.' : 'I write about building software, the choices behind my products, and what I’m learning from AI.'}</p>}
   </header>
   <div class="blog-actions">
     <details data-search-control hidden>
@@ -65,7 +65,7 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
     <a href={href(lang)+'rss.xml'} class="blog-rss" aria-label={es ? 'RSS · Suscribirse al blog' : 'RSS · Subscribe to the blog'}>RSS <span aria-hidden="true">↗</span></a>
   </div>
   <p class="visually-hidden" role="status" data-blog-status></p>
-  <p class="blog-empty" data-blog-empty hidden>{es ? 'No encontré publicaciones con esos filtros.' : 'No posts match those filters.'}</p>
+  <p class="blog-empty" data-blog-empty hidden>{es ? 'Prueba con otro término o cambia el formato.' : 'Try a different search or change the format.'}</p>
   {feature && <section class="blog-feature" data-item data-kind={feature.data.format} data-text={searchText(feature)}>
     <a href={href(lang,entryPath(feature))} class:list={['featured-story', { 'has-cover': inventory || featuredImage?.kind === 'image' }]}>
       <div>

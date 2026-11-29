@@ -1,7 +1,7 @@
 ---
 lang: "en"
-title: "Before PROXIMA, Lucho Ecommerce"
-description: "An archive note on the project’s previous name and the product question that remains relevant."
+title: "Before PROXIMA, there was Lucho Ecommerce"
+description: "The project’s early name and the product question that carried through the rename: what happens after a sale?"
 date: "2026-04-25"
 tags: ["commerce", "product"]
 archive: true
@@ -10,12 +10,14 @@ series: building-proxima
 projects: [proxima]
 ---
 
-Lucho Ecommerce was the name I used to document the project in April 2026. The backend history records the rename to PROXIMA on April 29. This note provides context for anyone coming from an old link.
+In April 2026, the project was still called Lucho Ecommerce in my notes. The backend history records the name change to PROXIMA on April 29. The old name is worth keeping here because the product question survived it.
 
 ## The original question
 
-What happens after you record a sale? Inventory can change, the storefront may need to reflect it, and an invoice may move to a different state. If each channel keeps its own version, someone ends up reconciling discrepancies by hand. That question still matters in [PROXIMA](/en/projects/proxima/), where you can find the current scope.
+What happens right after someone buys something? Stock moves, the storefront may show a new quantity, and the business may owe the customer a receipt. If the order came in over WhatsApp and the customer paid at the counter, those facts still have to come together in one sale.
 
-## Scope of this note
+I find that sequence a useful way to explain [PROXIMA](/en/projects/proxima/). A storefront matters. So does what the merchant needs to do after the checkout button. I took one case from that sequence and reduced it to two orders competing for [the last unit in stock](/en/writing/shared-inventory/).
 
-The April article described ideas for commerce and fiscal operations. See the PROXIMA project page and its [official site](https://proxima.pe/) for current product information.
+## <span id="scope-of-this-note"></span>Where to find the current product
+
+I’ve kept the original publication date on this note. The [PROXIMA website](https://proxima.pe/) shows what the platform offers now, including the modules a merchant can add.

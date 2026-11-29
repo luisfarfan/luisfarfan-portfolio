@@ -1,5 +1,5 @@
 ---
-lang: "en"
+lang: en
 title: "Changelog"
-description: "Public releases and documented progress across my projects."
+description: "What changed across my projects, from open-source releases to prototype milestones."
 ---

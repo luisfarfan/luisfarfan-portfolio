@@ -1,7 +1,7 @@
 ---
 lang: "en"
 title: "MOTIVE developer preview"
-description: "The checkpoint documents a local portable build, recording, and local loopback streaming tests."
+description: "A portable development build for test recordings and local streaming from the native studio."
 date: "2026-11-18"
 project: "motive"
 kind: "update"

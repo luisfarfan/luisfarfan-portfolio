@@ -1,7 +1,7 @@
 ---
 lang: "en"
-title: "What makes a code change verifiable"
-description: "Three questions for reviewing agent-produced work before merging it."
+title: "What I need to see before merging agent-written code"
+description: "A concrete way to review coding-agent work by looking at the changed behavior, the test that shows it, and the code that was actually reviewed."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
 format: note
@@ -9,16 +9,18 @@ series: agentic-engineering
 projects: [rein]
 ---
 
-When an agent proposes a change, the diff is the beginning of the review. You need to know what was checked, what evidence exists, and what remains open. That distinction is the starting point of [REIN](/en/projects/rein/).
+When an agent says “done,” I want to be able to open the diff and understand what changed for someone using the software. I’m building [REIN](/en/projects/rein/) around that handoff. A polished summary and a list of touched files are useful, but a reviewer still needs something they can check.
 
-## What behavior changed?
+## <span id="what-behavior-changed"></span>What changed for the user?
 
-Describe it in terms of the user or the system. In a scene editor, for example, “an edit against a stale revision is rejected” is easier to verify than “concurrency improvements.”
+Take a live scene editor. An operator moves a layer. An agent then sends an edit against the older scene revision. Is that edit refused? Does the layer stay where the operator left it? Those are concrete questions. “Improved concurrency” gives the reviewer very little to work with.
 
-## Which test distinguishes the result?
+## <span id="which-test-distinguishes-the-result"></span>Would the check have caught the old behavior?
 
-A passing result says little if the test would also have passed before the change. A check that recreates the condition and observes the response tells you more than a long command list.
+A check that opens the editor can pass on either side of the change. A check that sends the two edits against different revisions can reproduce the problem. The useful handoff includes the command, its outcome, and the scenario it covers, so someone else can run it again.
 
-## Who reviewed the assumptions?
+## <span id="who-reviewed-the-assumptions"></span>Which version was reviewed?
 
-With a small change, reading the diff and running the relevant checks may be enough. When the decision crosses several components or depends on delicate assumptions, independent review can reveal what the implementer has started to take for granted.
+If a reviewed file changes after approval, that decision belongs to an older state of the code. REIN records the state that was reviewed and can flag stale approval. The [public example of a review going stale](https://github.com/luisfarfan/rein-agentic-kit#how-review-stays-attached-to-the-work) can be reproduced with local tests.
+
+The handoff I want is one a fresh reader can use: they can identify what happened, reproduce the result, and see what still needs a decision.

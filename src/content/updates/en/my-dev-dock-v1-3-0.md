@@ -1,7 +1,7 @@
 ---
 lang: "en"
 title: "myDevDock v1.3.0"
-description: "Adds an embedded terminal for running projects in a workspace."
+description: "Open a terminal inside a workspace and run commands alongside the repositories you’re working on."
 date: "2026-09-11"
 project: "my-dev-dock"
 kind: "release"

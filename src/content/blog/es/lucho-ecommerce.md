@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Antes de PROXIMA, Lucho Ecommerce"
-description: "Una nota de archivo sobre el nombre anterior del proyecto y la pregunta de producto que sigue vigente."
+description: "Una nota sobre el nombre original del proyecto y la decisión de diseñar para todo lo que pasa después de vender."
 date: "2026-04-25"
 tags: ["commerce", "product"]
 archive: true
@@ -10,12 +10,14 @@ series: building-proxima
 projects: [proxima]
 ---
 
-Lucho Ecommerce era el nombre con el que documentaba el proyecto en abril de 2026. El historial del backend registra el cambio de nombre a PROXIMA el 29 de abril. Esta nota conserva esa referencia para quienes llegan desde enlaces antiguos.
+En abril de 2026, el proyecto aparecía en mis notas como Lucho Ecommerce. El cambio de nombre a PROXIMA quedó registrado el 29 de abril. Quise conservar esta nota por la pregunta que atravesó ese cambio de nombre.
 
 ## La pregunta original
 
-¿Qué pasa después de registrar una venta? Pueden cambiar el stock, lo que muestra la tienda y el estado de un comprobante. Si cada canal maneja su propia versión, alguien termina conciliando diferencias a mano. Esa pregunta sigue presente en [PROXIMA](/projects/proxima/), donde está documentado el alcance actual.
+¿Qué pasa justo después de una venta? Se mueve el stock, puede cambiar lo que muestra la tienda y, si corresponde, hay que emitir un comprobante. Si el pedido llegó por WhatsApp y el pago se hizo en el local, alguien tiene que unir esos hechos para cerrar la operación.
+
+Esa secuencia me da una manera concreta de describir [PROXIMA](/projects/proxima/). La tienda web importa, y también importa que una venta se pueda seguir después del botón de cobrar. En [La última unidad del inventario](/writing/shared-inventory/) tomé un caso de esa secuencia y lo reduje a dos pedidos que compiten por una sola unidad.
 
 ## Alcance de esta nota
 
-El texto de abril describía ideas para el comercio y para la operación fiscal. La ficha de PROXIMA y su [sitio oficial](https://proxima.pe/) son las referencias vigentes para conocer el producto.
+La publicación original conserva su fecha. Para ver lo que existe hoy, el [sitio oficial de PROXIMA](https://proxima.pe/) describe el catálogo, la venta y los módulos que los negocios pueden sumar.

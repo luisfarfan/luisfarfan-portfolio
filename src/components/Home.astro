@@ -25,8 +25,8 @@ const link = (project: typeof proxima) => href(lang, entryPath(project));
       <p class="engineer-role">{focus}</p>
       <div class="bio"><Bio /></div>
       <div class="inline-links">
-        <a class="text-cta" href={href(lang,'writing')}>{es ? 'Ir al blog' : 'View the blog'} <span aria-hidden="true">↗</span></a>
-        <a class="text-cta" href={href(lang,'about')}>{es ? 'Mi trayectoria' : 'My background'} <span aria-hidden="true">↗</span></a>
+        <a class="text-cta" href={href(lang,'writing')}>{es ? 'Leer el blog' : 'Read the blog'} <span aria-hidden="true">↗</span></a>
+        <a class="text-cta" href={href(lang,'about')}>{es ? 'Sobre mí' : 'About me'} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="engineer-margin"><Portrait id={bio.data.portrait} lang={lang} />{bio.data.experience && <p>{bio.data.experience}</p>}</div>
@@ -38,7 +38,7 @@ const link = (project: typeof proxima) => href(lang, entryPath(project));
       <div class="feature-copy">
         <h2>PROXIMA</h2><p>{proxima.data.description}</p>
         <ul class="engineering-stack clean">{proxima.data.stack.map((part) => <li>{part}</li>)}</ul>
-        <a class="text-cta" href={link(proxima)}>{es ? 'Ver el caso' : 'View the case study'} <span aria-hidden="true">↗</span></a>
+        <a class="text-cta" href={link(proxima)}>{es ? 'Conocer PROXIMA' : 'Explore PROXIMA'} <span aria-hidden="true">↗</span></a>
       </div>
       <ProjectMedia project={proxima} lang={lang} caption priority />
     </div>
@@ -51,7 +51,7 @@ const link = (project: typeof proxima) => href(lang, entryPath(project));
 
   <Latest posts={writing} lang={lang} />
   <section class="home-releases">
-    <div class="section-title"><h2>{es ? 'Avances y versiones' : 'Updates and releases'}</h2><a href={href(lang,'changelog')} class="text-cta">{es ? 'Ver historial' : 'View history'} <span aria-hidden="true">↗</span></a></div>
+    <div class="section-title"><h2>{es ? 'Avances y versiones' : 'Updates and releases'}</h2><a href={href(lang,'changelog')} class="text-cta">{es ? 'Ver versiones' : 'Release history'} <span aria-hidden="true">↗</span></a></div>
     <ol class="clean">
       {updates.slice(0,3).map((update) => <li><a href={`${href(lang,'changelog')}#${slug(update)}`}><time datetime={update.data.date.toISOString().slice(0,10)}>{dateLabel(update.data.date,lang)}</time>{update.data.title}</a></li>)}
     </ol>

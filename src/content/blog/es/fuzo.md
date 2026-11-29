@@ -1,19 +1,21 @@
 ---
 lang: "es"
-title: "FuZo y el registro de un partido amateur"
-description: "Qué cambia al modelar la convocatoria, el marcador y la tabla como partes de un mismo partido."
+title: "FuZo: el marcador también tiene historia"
+description: "Un ejercicio de producto sobre qué pasa con la tabla y el historial cuando corriges el resultado de un partido amateur."
 date: "2026-04-18"
 tags: ["product", "architecture"]
 archive: true
 format: experiment
 ---
 
-FuZo exploraba un problema del fútbol amateur: la convocatoria puede quedar en un grupo de chat y el resultado en otro. Si el grupo quiere saber cómo le fue durante la temporada, tiene que reconstruir los partidos antes de poder sumar nada.
+Una convocatoria puede quedar en un chat y el marcador aparecer en otro. Para hacer la tabla al final del mes, alguien tiene que reconstruir qué partidos se jugaron y cuáles resultados quedaron confirmados. Esa era una de las preguntas que exploraba FuZo.
 
 ## Qué conviene guardar
 
-Una convocatoria, un partido disputado y un resultado confirmado tienen significados distintos. El marcador alimenta la tabla cuando queda confirmado. La asistencia y el rendimiento histórico salen de esos registros con reglas que puedan explicarse al equipo.
+Imagina que se anuncia un domingo a las 4, se presentan dos equipos y alguien registra un 3–1. Son tres cosas distintas: la convocatoria, el partido jugado y el resultado que acabará contando en la tabla. Cada una cambia por razones diferentes. Cancelar la convocatoria y corregir un gol tampoco tienen el mismo efecto.
 
 ## Qué probar primero
 
-Un caso útil para un prototipo es corregir un marcador tras la confirmación. La corrección tiene que verse en el historial y en la tabla. Las ideas de gamificación y análisis que aparecían en la nota original dependían de tener primero ese registro.
+Tomaría un caso de prueba pequeño. El resultado confirmado fue 3–1, pero el equipo señala que era 2–1. En la tabla deben reflejarse los goles correctos y el historial debe permitir explicar cuándo se hizo la corrección. La asistencia y las estadísticas pueden construirse a partir de los mismos partidos. Las ideas de gamificación de la exploración tenían más sentido después de resolver ese registro básico.
+
+Esta nota conserva la pregunta de diseño de un prototipo. Es un ejemplo de cómo una corrección corriente puede revelar qué información vale la pena guardar desde el comienzo.

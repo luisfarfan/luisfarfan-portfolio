@@ -1,7 +1,7 @@
 ---
 lang: "es"
-title: "Agrupar repositorios en myDevDock"
-description: "Cómo modelar un conjunto local de proyectos que puedes volver a abrir desde el escritorio o Raycast."
+title: "Abrir un proyecto significa abrir varias carpetas"
+description: "Por qué myDevDock separa lo que descubre en el disco de los repositorios que quiero abrir juntos, con un ejemplo de monorepo y Raycast."
 date: "2026-04-22"
 tags: ["engineering", "developer-tools"]
 archive: true
@@ -11,12 +11,14 @@ series: open-source
 projects: [my-dev-dock]
 ---
 
-Cuando un flujo de trabajo cruza varios repositorios, abrir uno por uno obliga a reconstruir el contexto cada vez. En [myDevDock](/projects/my-dev-dock/), un grupo guarda esa selección. Es un acceso a las carpetas que ya existen en tu máquina.
+Si estoy cambiando una API y su interfaz, al día siguiente quiero volver al backend, al frontend y a la documentación juntos. Mi unidad de trabajo es ese grupo. En [myDevDock](/projects/my-dev-dock/) guardé esa idea como una selección explícita de carpetas, que se puede abrir en el editor con una acción.
 
 ## Descubrir y abrir son dos tareas distintas
 
-El escáner de repositorios identifica carpetas de proyecto y reconoce monorepos. El grupo conserva una selección explícita, así una nueva carpeta encontrada en el escaneo no altera lo que abres todos los días.
+Imagina una carpeta con `tienda-web/`, `ventas-api/` y un monorepo `herramientas/` con un `pnpm-workspace.yaml`. El escáner busca repositorios, reconoce la raíz del monorepo y evita registrar cada paquete que contiene. A continuación puedo crear un grupo con `tienda-web/` y `ventas-api/`. Un segundo escaneo puede descubrir `docs/` y dejar mi grupo tal como lo armé.
 
 ## El grupo como comando local
 
-La aplicación está hecha con Tauri y React. El mismo grupo puede abrirse desde la aplicación o convertirse en un Script Command de Raycast. El README del proyecto muestra ambos recorridos con capturas.
+El escritorio está hecho con Tauri y React. Tauri abre las rutas elegidas en el editor. La app también puede generar un Script Command de Raycast para lanzar exactamente ese grupo. La decisión de qué carpetas van juntas se toma una vez y sirve en ambos sitios.
+
+El [README](https://github.com/luisfarfan/my-dev-dock#in-practice) muestra el lanzamiento desde el escritorio y Raycast. El repositorio está archivado, pero el caso sigue siendo útil: una herramienta puede encontrar más cosas con cada escaneo y seguir respetando la selección que hiciste para trabajar.

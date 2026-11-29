@@ -1,7 +1,7 @@
 ---
 lang: "es"
-title: "Separar generación y render en Auto-reel"
-description: "Un repaso de las fronteras entre la interfaz, el trabajo en segundo plano y el render de video."
+title: "Un video se puede renderizar más de una vez"
+description: "La separación entre preparar voz, imágenes y subtítulos y componer el MP4 en Auto-reel, con un ejemplo de qué trabajo conviene repetir."
 date: "2026-04-26"
 tags: ["architecture", "ai"]
 archive: true
@@ -9,18 +9,18 @@ repositories: [{"name": "Auto-reel", "url": "https://github.com/luisfarfan/auto-
 series: deep-dives
 ---
 
-Auto-reel extiende [MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2) con una interfaz web y un flujo de video que incluye Remotion. El repositorio muestra una separación entre preparar el material y renderizarlo.
+Imagina que ya tienes el guion, la narración y los subtítulos de un video. Pruebas la plantilla y el texto tapa el código. Lo que quieres volver a ejecutar es la composición. En Auto-reel, una extensión del proyecto [MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2), separé esa parte del trabajo que prepara el material.
 
-## Qué cruza cada frontera
+## <span id="qué-cruza-cada-frontera"></span>Qué le llega al render
 
-| Parte | Responsabilidad |
+| Parte | Qué entrega |
 | --- | --- |
-| Dashboard | Configurar el trabajo y consultar el progreso. |
-| API y workers | Preparar insumos como guion, voz y material visual. |
-| Remotion | Componer esos insumos como video. |
+| Panel en React | La configuración del trabajo y una vista de su progreso. |
+| FastAPI y los workers | El guion, la voz, las imágenes y los tiempos de los subtítulos. |
+| Remotion | El MP4 que resulta de componer ese material con una plantilla. |
 
-Esas fronteras permiten razonar sobre fallos distintos. Si falla el render, los insumos ya preparados pueden seguir sirviendo. Si el problema está en el guion o el audio, repetir el render con los mismos archivos no lo corrige.
+El [flujo publicado](https://github.com/luisfarfan/auto-reel#tech-video-pipeline) genera la narración y luego obtiene marcas de tiempo por palabra antes del render. Esa separación aclara qué repetir. Un cambio de plantilla puede reutilizar los insumos. Un cambio de voz puede mover las pausas y obliga a recalcular los tiempos antes de renderizar.
 
-## Hasta dónde llega la evidencia
+## <span id="hasta-dónde-llega-la-evidencia"></span>Qué deja este experimento
 
-El repositorio documenta el flujo y sus componentes. El costo y el tiempo de una ejecución dependen de los modelos, proveedores y recursos usados en esa instalación.
+Separar servicios apenas es el comienzo. Para que un reintento sea barato, necesitas saber qué archivos guardaste, de qué versión del guion salieron y cuáles quedaron fuera de fecha. El repositorio muestra el reparto del trabajo. El costo y el tiempo dependen de los modelos y del equipo donde lo ejecutes.

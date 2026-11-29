@@ -1,18 +1,18 @@
 ---
-lang: "es"
+lang: es
 title: "Ahora"
-description: "En qué estoy trabajando desde Lima."
+description: "En qué estoy trabajando desde Lima, de PROXIMA a mis experimentos con streaming, IA y tipografía."
 date: "2026-11-28"
 ---
 
-## Preparar el lanzamiento de PROXIMA
+## <span id="preparar-el-lanzamiento-de-proxima"></span>PROXIMA
 
-La prioridad es el recorrido completo de un comercio: cargar su catálogo, vender y mantener stock y comprobantes al día. La [tienda de demostración](https://214store.proxima.pe/) permite ver uno de esos canales.
+Mi trabajo principal es conectar las partes de un comercio que suelen vivir en herramientas distintas. Estoy trabajando en el catálogo, la tienda web, WhatsApp, la caja y los comprobantes, con especial atención a lo que pasa cuando una venta atraviesa varios de esos sistemas. Puedes recorrer [214store](https://214store.proxima.pe/), una tienda de demostración.
 
-## Construir herramientas de creación
+## <span id="construir-herramientas-de-creación"></span>Producción en directo
 
-[MOTIVE](/projects/motive/) explora la producción en directo con un motor local compartido. [NIVUKI](/projects/nivuki/) lleva la experimentación a una escena 3D vertical con clientes, pedidos y eventos.
+En [MOTIVE](/projects/motive/) el reto es mantener la captura, el audio y las salidas estables mientras cambia la escena. [NIVUKI](/projects/nivuki/) prueba otra idea para un directo: una cocina 3D que sigue funcionando por su cuenta y que puede reaccionar a una audiencia.
 
-## Poner a prueba el trabajo con agentes
+## <span id="poner-a-prueba-el-trabajo-con-agentes"></span>Agentes y herramientas de creación
 
-[REIN](/projects/rein/) se ocupa de cómo verificar cambios de código. [FORMA](/projects/forma/) explora cómo aplicar ese tipo de trabajo a un documento tipográfico.
+Con [REIN](/projects/rein/) trabajo en cómo conservar la evidencia que permite revisar un cambio. Con [FORMA](/projects/forma/) el material de trabajo es una fuente: dibujar glifos, editar sus curvas y exportar un archivo que se pueda instalar.

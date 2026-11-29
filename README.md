@@ -59,3 +59,7 @@ The GitHub Actions workflow validates the frozen install, Astro and TypeScript, 
 | `CLOUDFLARE_API_TOKEN` repository secret | Token with permission to deploy Workers in that account |
 
 The target Worker is `luisfarfan-portfolio` and serves `dist/` as Static Assets. The canonical site URL lives in `src/config/origin.mjs`.
+
+## Editorial guide
+
+See [EDITORIAL.md](EDITORIAL.md) for the site’s voice, terminology, and publishing standards. The [editorial backlog](docs/editorial-backlog.md) records article ideas, source material, and what needs review before publication.

@@ -1,5 +1,5 @@
 ---
-lang: "en"
+lang: en
 title: "Contact"
-description: "For conversations about PROXIMA, open-source collaborations, or the product you’re building."
+description: "Get in touch about PROXIMA, an open-source project, or an idea you’re building."
 ---

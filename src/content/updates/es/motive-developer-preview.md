@@ -1,7 +1,7 @@
 ---
 lang: "es"
-title: "MOTIVE, vista previa de desarrollo"
-description: "El registro de avance documenta una compilación portátil local, grabación y streaming de prueba local."
+title: "MOTIVE: vista previa para desarrolladores"
+description: "Una compilación portátil para probar grabación y streaming local desde el estudio nativo."
 date: "2026-11-18"
 project: "motive"
 kind: "update"

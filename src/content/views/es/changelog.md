@@ -1,5 +1,5 @@
 ---
-lang: "es"
-title: "Changelog"
-description: "Versiones públicas y avances documentados de mis proyectos."
+lang: es
+title: "Versiones"
+description: "Qué cambió en mis proyectos, desde nuevas versiones de código abierto hasta avances de los prototipos."
 ---

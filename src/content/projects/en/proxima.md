@@ -5,21 +5,22 @@ order: 0
 status: launch
 group: project
 featured: true
-category: Commerce infrastructure
-description: One system to sell on WhatsApp, online, and in person, with shared inventory and
-  electronic invoicing for Peru.
+category: "Commerce software"
+description: "The platform I’m building to help businesses in Peru sell over WhatsApp, online, and at the counter, with one place to run the operation."
 stack:
 - FastAPI
 - PostgreSQL
 - Astro
 - TypeScript
 architecture:
-- name: Sales channels
-  text: The storefront, point of sale, and WhatsApp are distinct entry points into the same operation.
-- name: Operations
-  text: Catalog, orders, and stock are managed from one workspace.
-- name: Invoicing
-  text: Electronic invoicing connects to the order workflow.
+- name: "Shared commerce records"
+  text: "The storefront, WhatsApp, register, and admin use shared catalog, customer, order, and inventory records."
+- name: "Multi-tenant backend"
+  text: "FastAPI and PostgreSQL support multiple businesses on one platform. Each business works with its own data and permissions."
+- name: "Purpose-built clients"
+  text: "The storefront uses Astro, the desktop register uses Tauri, and the mobile app is built with Flutter. Shared infrastructure runs on AWS."
+- name: "Invoicing and AI"
+  text: "Electronic invoicing starts from the order. Catalog assistance and WhatsApp tools use the business’s own records."
 media: []
 links:
 - name: proxima.pe
@@ -28,16 +29,20 @@ cover: proxima
 layout: feature
 ---
 
-## Inventory across sales channels
+## <span id="inventory-across-sales-channels"></span>What happens around a sale
 
-A sale made on WhatsApp changes what a merchant can sell in person or list on the storefront. PROXIMA connects these channels to one operation for catalog, orders, inventory, and electronic invoicing in Peru.
+I founded PROXIMA to build commerce software for small and midsize businesses in Peru. Picture a shop with orders coming in over WhatsApp, a register at the counter, and part of the catalog still in a spreadsheet. A storefront adds another place to buy. The harder job is keeping track of what sold, what’s still available, and what the customer received.
 
-## A product decision
+A merchant can start with a product list, turn it into a catalog with a cart and online checkout, and handle orders and customer records from the same platform. The owner can check sales or low stock over WhatsApp. The desktop register is built for shop-floor work and supports offline flows. When a sale needs an electronic receipt or invoice, it starts from the order. Soles and SUNAT are part of building for Peru.
 
-The workflow starts with the catalog the merchant already has. The storefront, point of sale, and WhatsApp have different journeys and use the same inventory reference. This makes it possible to treat a sale as one operation, from product selection to the invoice.
+## Where AI helps
 
-## What I’m working on
+A list of product names is enough to start suggesting catalog entries the merchant can review before publishing. Sales and stock figures come from the business’s records. WhatsApp actions that change those records ask for confirmation. Filling out a draft product description and changing stock carry different consequences.
 
-The pre-launch focus is to walk through that full journey. Part of the work is distinguishing what a channel can display from what has already been confirmed in an order. I described the last-unit problem in [One unit, several sales channels](/en/writing/shared-inventory/).
+## <span id="a-product-decision"></span>Shared rules, different clients
 
-[Visit 214store, the demo storefront](https://214store.proxima.pe/)
+The storefront, register, and mobile app are built for different contexts. They share a backend for catalog, inventory, and orders, with each business’s data kept separate. The register also has to handle a dropped connection, which makes reconciliation part of the product. I wrote about one of the underlying questions in [the last unit in stock](/en/writing/shared-inventory/): what happens when two orders compete for the same item?
+
+## <span id="what-im-working-on"></span>Where it stands
+
+Sign-ups are open. The [PROXIMA plans page](https://proxima.pe/precios/) explains which features are included and which are sold as modules. The mobile app is a separate line of development. You can browse [214store](https://214store.proxima.pe/), a demo storefront, to see the customer-facing side.

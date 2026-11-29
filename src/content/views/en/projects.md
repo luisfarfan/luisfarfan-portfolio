@@ -1,5 +1,5 @@
 ---
-lang: "en"
+lang: en
 title: "Projects"
-description: "Products for running a shop, producing a livestream, designing type, and working with software."
+description: "What I’m building, from commerce software for Peru to tools for live production, type design, and working with agents."
 ---

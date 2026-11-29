@@ -1,7 +1,7 @@
 ---
 lang: "es"
-title: "Una sola unidad, varios canales"
-description: "Tres casos para comprobar cuándo se compromete el stock si un comercio vende por web, WhatsApp y en el local."
+title: "La última unidad del inventario"
+description: "Qué pasa cuando un pedido web y una venta en caja compiten por el último producto, y qué pruebas ayudan a comprobarlo."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
 featured: true
@@ -9,13 +9,13 @@ series: building-proxima
 projects: [proxima]
 ---
 
-En [PROXIMA](/projects/proxima/), distintos canales comparten inventario. Eso plantea una pregunta de diseño que se puede hacer sin abrir el código: si queda una unidad y llegan dos pedidos casi al mismo tiempo, ¿cuál puede confirmar la venta?
-
-El ejemplo SQL ilustra una única unidad disponible. En un pedido con varias líneas también importa el orden en que se toman los bloqueos. Las pruebas del backend de PROXIMA comprueban que las reservas se recorren por depósito y variante al liberarlas, y que el pedido comprueba la visibilidad del catálogo una vez para el lote completo.
+Queda un teclado. En la tienda web alguien lo añade al carrito mientras otra persona lo lleva a caja. Ambos canales vieron el mismo número. Solo una venta puede quedarse con esa unidad. Esta es una de las conversaciones entre producto y base de datos que aparecen cuando construyes [PROXIMA](/projects/proxima/).
 
 ## Una lectura y una reserva son operaciones distintas
 
-Que un canal muestre una unidad disponible no convierte esa lectura en una reserva. Cuando se confirma el pedido, el sistema necesita una decisión que proteja el saldo aunque dos canales lean el mismo valor. Una manera de expresar esa condición, si la reserva se lleva en una base relacional, es hacer la comprobación dentro de la propia escritura:
+El catálogo responde «¿qué hay?». Confirmar el pedido responde «¿se lo puedo prometer a esta persona?». Puede pasar tiempo entre esas dos preguntas. Leer el saldo y luego descontar la unidad en una operación separada crea una ventana en la que ambos pedidos podrían actuar sobre la misma lectura.
+
+Este SQL es un ejemplo reducido, con una sola fila por comercio y SKU. La condición y el descuento ocurren en la misma escritura.
 
 ```sql
 UPDATE inventory
@@ -26,18 +26,20 @@ WHERE store_id = :store_id
 RETURNING available;
 ```
 
-Una fila devuelta indica que este intento pudo reservar una unidad. Si no vuelve ninguna, hay que informar que la reserva no se pudo realizar. El pedido y la reserva deben confirmarse en una frontera coherente para evitar un descuento que quede sin dueño.
+Si el comando devuelve una fila, la operación descontó una unidad. Si devuelve cero, el canal necesita mostrar que la disponibilidad cambió. El pedido y su reserva deben guardar un resultado coherente. Si se aborta el pedido y el descuento ya quedó guardado aparte, tendremos una unidad que nadie compró y que nadie puede comprar.
 
 ## El reintento debe recuperar la decisión
 
-Un canal puede reenviar la misma operación si se interrumpe la respuesta. El segundo intento necesita la misma identidad de operación y debe recuperar la decisión anterior antes de intentar otro descuento. Esa identidad tiene que estar acotada al comercio y al origen del pedido.
+Supongamos que la venta web sí obtuvo la unidad, pero que la conexión se cortó antes de que el navegador recibiera la respuesta. Si el cliente vuelve a enviar el pedido, el sistema debe reconocer su identidad y devolver la decisión previa. Un identificador por comercio y origen del pedido permite distinguir ese reintento de otra compra real.
+
+La última unidad es un ejemplo fácil de visualizar. Un pedido con varias líneas añade otro problema: dos operaciones pueden intentar reservar las mismas variantes en orden opuesto. En PROXIMA hay pruebas que comprueban el orden al recorrer las reservas por depósito y variante, y que la visibilidad del catálogo se evalúa una vez para el lote. El ejercicio SQL ilustra el caso de una unidad.
 
 ## Tres pruebas para una sola unidad
 
-| Escenario | Qué observar |
+| Escenario | Qué debería pasar |
 | --- | --- |
-| Dos pedidos distintos compiten por la última unidad | Solo uno obtiene la reserva. |
-| El canal pierde la respuesta y reenvía el mismo pedido | Recupera el resultado anterior y el saldo queda igual. |
-| Un fallo aborta la transacción | El inventario conserva la unidad y el pedido no aparece como confirmado. |
+| La caja y la web confirman dos pedidos distintos al mismo tiempo | Una sola operación se queda con la unidad. El otro canal recibe un resultado claro. |
+| La web pierde la respuesta y reenvía el mismo pedido | El reintento recupera la decisión anterior y el saldo queda igual. |
+| Un fallo aborta la transacción | La unidad sigue disponible y el pedido no queda confirmado. |
 
-Estas pruebas sirven para preguntar qué ve cada canal y qué registro queda disponible para explicar la decisión después.
+Cuando pruebes el ejemplo de abajo, empieza por la web, repite el mismo pedido y luego prueba con la caja. Los tres clics llegan desde dos canales y representan dos compras distintas. Esa diferencia es la que el sistema tiene que recordar.

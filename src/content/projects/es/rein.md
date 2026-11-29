@@ -5,21 +5,20 @@ order: 20
 status: open-source
 group: project
 featured: false
-category: Ingeniería con agentes
-description: Un flujo abierto para convertir una petición de código en un cambio que se pueda
-  verificar.
+category: "Ingeniería con agentes"
+description: "Una caja de herramientas de código abierto para planificar, coordinar y revisar cambios de software hechos con agentes."
 stack:
 - Python
 - Claude Code
 - Codex
 - Orca
 architecture:
-- name: Inspección
-  text: La sesión empieza por el código y los checks relevantes.
-- name: Ejecución
-  text: El trabajo corre en la sesión actual o se delega con Orca cuando hay tareas que coordinar.
-- name: Verificación
-  text: Los checks y la revisión independiente aportan evidencia al cierre.
+- name: "Plan y alcance"
+  text: "Las guías de REIN ayudan a encontrar el comportamiento existente y a escribir una prueba de aceptación por tarea."
+- name: "Pruebas que se pueden repetir"
+  text: "La CLI resuelve qué comandos correr en el proyecto y guarda su resultado, incluido si pudieron arrancar."
+- name: "Coordinación cuando aporta"
+  text: "Orca permite repartir tareas con dependencias, conservar el estado de una ejecución y volver a la decisión que falta."
 media: []
 links:
 - name: GitHub
@@ -27,10 +26,14 @@ links:
 layout: essay
 ---
 
-## Una decisión de ingeniería que se puede revisar
+## <span id="una-decisión-de-ingeniería-que-se-puede-revisar"></span>Qué queda cuando termina el agente
 
-REIN parte de una pregunta: ¿qué evidencia necesito antes de aceptar un cambio escrito con un agente? Empieza en la misma sesión de Claude Code o Codex. Orca entra cuando hay varias tareas que realmente necesitan coordinación.
+Un agente puede entregar un diff y decir que el cambio está listo. Construyo REIN para poder seguir la historia desde la petición original hasta una prueba que otra persona pueda repetir. El problema aparece antes de escribir código: una solicitud como «agrega soporte para euros» puede ser un ajuste de configuración o un cambio que alcanza la forma de registrar importes.
 
-## La escala del cambio dicta las comprobaciones
+REIN reúne guías para Claude Code y Codex, y una CLI que lee los comandos del proyecto, ejecuta pruebas y conserva sus resultados. Cuando hay tareas que pueden repartirse de verdad, Orca añade coordinación y permite retomar una ejecución. Para cambios delicados, REIN puede pedir una revisión independiente y vincularla a los archivos revisados. Si esos archivos cambian, la revisión anterior deja de estar vigente.
 
-Un ajuste localizado puede comprobarse con el diff y una prueba. Un cambio que cruza componentes puede necesitar una segunda lectura de los supuestos. El repositorio incluye ejemplos de cómo aplicar diferentes controles. La nota [Qué hace verificable a un cambio de código](/writing/verifiable-code-changes/) explica el criterio detrás de esas decisiones.
+## <span id="la-escala-del-cambio-dicta-las-comprobaciones"></span>Un caso que puedes comprobar
+
+En los [ejemplos públicos de REIN](https://github.com/luisfarfan/rein-agentic-kit#one-request-three-different-engineering-decisions), la misma petición sobre euros se prueba en tres repositorios de muestra. Uno ya tenía soporte desactivado. Otro guardaba únicamente dólares en su registro contable. El tercero dejaba abierta una pregunta sobre el proveedor externo. Lo interesante es que cada caso pide un trabajo distinto aunque el enunciado sea idéntico.
+
+La CLI y las guías están disponibles como código abierto. En el [tutorial sobre pruebas que no arrancan](/writing/rein-verification-outcomes/) puedes verificar por tu cuenta cómo se distingue un problema de entorno de una prueba que sí se ejecutó y falló.

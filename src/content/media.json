@@ -5,12 +5,12 @@
     "width": 1360,
     "height": 944,
     "alt": {
-      "es": "Tienda 214store con navegación y catálogo de componentes de PC",
-      "en": "214store storefront with navigation and a catalog of PC components"
+      "es": "Portada de 214store con catálogo y precios de componentes de PC",
+      "en": "214store homepage with a PC hardware catalog and prices"
     },
     "caption": {
-      "es": "Captura de 214store, tienda de demostración de PROXIMA",
-      "en": "Capture of 214store, a PROXIMA demo storefront"
+      "es": "214store, una tienda de demostración hecha con PROXIMA.",
+      "en": "214store, a demo storefront built with PROXIMA."
     }
   },
   "motive": {
@@ -19,12 +19,12 @@
     "width": 1300,
     "height": 885,
     "alt": {
-      "es": "Estudio nativo de MOTIVE con lienzo, capas, escenas y medidor de audio",
-      "en": "MOTIVE’s native studio with canvas, layers, scenes and an audio meter"
+      "es": "Editor de MOTIVE con lienzo, capas y medidor de audio",
+      "en": "MOTIVE’s scene editor with a canvas, layers, and an audio meter"
     },
     "caption": {
-      "es": "Captura del editor en la vista previa de desarrollo",
-      "en": "Editor capture from the developer preview"
+      "es": "El editor nativo de MOTIVE en la vista previa para desarrolladores.",
+      "en": "MOTIVE’s native editor in the developer preview."
     }
   },
   "forma": {
@@ -33,12 +33,12 @@
     "width": 884,
     "height": 160,
     "alt": {
-      "es": "Muestra renderizada de los glifos H, O, n y o",
-      "en": "Rendered type specimen of the glyphs H, O, n and o"
+      "es": "Espécimen tipográfico con las letras H, O, n y o",
+      "en": "A type specimen showing H, O, n, and o"
     },
     "caption": {
-      "es": "Espécimen exportado por el núcleo de FORMA",
-      "en": "Specimen exported by the FORMA core"
+      "es": "Una muestra de los primeros glifos exportados con FORMA.",
+      "en": "A specimen of early glyphs exported with FORMA."
     }
   },
   "nivuki": {
@@ -47,12 +47,12 @@
     "width": 540,
     "height": 960,
     "alt": {
-      "es": "Vivi prepara brochetas en el puesto virtual de NIVUKI",
-      "en": "Vivi grills skewers at NIVUKI’s virtual food stand"
+      "es": "Vivi cocina anticuchos a la parrilla en un puesto callejero virtual",
+      "en": "Vivi grills skewers at a virtual street food stand"
     },
     "caption": {
-      "es": "La Brasita en NIVUKI WORLDS",
-      "en": "La Brasita in NIVUKI WORLDS"
+      "es": "La Brasita, el puesto de anticuchos de NIVUKI WORLDS.",
+      "en": "La Brasita, the anticucho stand in NIVUKI WORLDS."
     }
   },
   "nivuki-demo": {
@@ -62,8 +62,8 @@
     "height": 854,
     "poster": "nivuki",
     "caption": {
-      "es": "Demo sin audio. Vivi atiende los pedidos y cocina en el puesto de anticuchos.",
-      "en": "Silent demo. Vivi takes orders and cooks at the anticucho stand."
+      "es": "Demo sin audio. Vivi recibe pedidos y cocina anticuchos mientras avanza la fila.",
+      "en": "Silent demo. Vivi takes orders and grills skewers as the queue moves forward."
     }
   },
   "my-dev-dock": {
@@ -72,12 +72,12 @@
     "width": 1300,
     "height": 900,
     "alt": {
-      "es": "Interfaz de myDevDock que lista proyectos y grupos locales",
-      "en": "myDevDock interface listing local projects and groups"
+      "es": "Mesa de trabajo de myDevDock con repositorios, ramas de Git y grupos",
+      "en": "myDevDock workspace showing repositories, Git branches, and groups"
     },
     "caption": {
-      "es": "Panel de proyectos del repositorio público",
-      "en": "Project dashboard from the public repository"
+      "es": "Los repositorios y grupos que puedes abrir juntos desde myDevDock.",
+      "en": "Repositories and groups you can open together from myDevDock."
     }
   }
 }

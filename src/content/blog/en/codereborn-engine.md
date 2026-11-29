@@ -1,7 +1,7 @@
 ---
 lang: "en"
-title: "Inspecting a repository before calling a model"
-description: "What a deterministic scanner can detect in a repository, and where a model can help."
+title: "Read the repository before asking the model"
+description: "What CodeReborn learns from a local stack scan, and which questions still need someone to trace how the system works."
 date: "2026-04-20"
 tags: ["engineering", "ai", "architecture"]
 archive: true
@@ -9,9 +9,9 @@ repositories: [{"name": "CodeReborn Engine", "url": "https://github.com/luisfarf
 series: deep-dives
 ---
 
-The first documented phase of CodeReborn Engine is a stack detector. It looks at data already in the repository: manifests, configuration, and build files. The result can be reproduced against the same revision and checked against the files on disk.
+If a repository declares React in `package.json`, I can find it without asking a model to read the whole tree. Finding a dependency and explaining its role in the system are two separate tasks. CodeReborn Engine started with the first.
 
-## Separating detection from interpretation
+## <span id="separating-detection-from-interpretation"></span>Separate detection from interpretation
 
 ```mermaid
 flowchart TD
@@ -22,8 +22,10 @@ flowchart TD
   C --> D[Model query]
 ```
 
-A declared dependency is configuration evidence. Deciding where it is used or why it exists requires reading other parts of the code. Keeping those questions distinct makes each answer easier to trace.
+The detector wraps `@specfy/stack-analyser` to find languages and frameworks. The Python engine normalizes the result, estimates the project’s scope, and saves a report in PostgreSQL. The report gives you something concrete to compare with the files that produced it.
 
-## Status
+Suppose the scanner finds React and FastAPI in a monorepo. That tells me where to start. It doesn’t establish that the React app calls that API. I’d look at the entry points, client calls, and tests around the contract before drawing that connection.
 
-The repository demonstrates StackDetector. Broader orchestration was a direction in the original design. The engineering decision that can be reviewed today is to start with observable facts before spending model budget.
+## <span id="status"></span>Where the work stopped
+
+The [archived repository](https://github.com/luisfarfan/codereborn-engine#-pipeline-status) contains the working detector. System mapping and debt analysis were planned as later stages. The part I’d carry into another tool is the order of operations. A cheap, repeatable scan gives the deeper investigation a place to begin.

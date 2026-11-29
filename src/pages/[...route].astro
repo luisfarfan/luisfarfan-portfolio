@@ -81,7 +81,7 @@ const labProjects = projects.filter(({ data }) => data.group === 'lab' || ['open
 const labVisual = labProjects.filter((candidate) => candidate.data.cover || slug(candidate) === 'rein');
 const labIndex = labProjects.filter((candidate) => !labVisual.includes(candidate));
 const title = archive ? (lang === 'es' ? 'Archivo del blog' : 'Blog archive') : collection ? series[collection][lang] : tag ? topics[tag][lang] : page.data.title;
-const description = archive ? (lang === 'es' ? 'Publicaciones históricas, organizadas por año.' : 'Older posts, organized by year.') : collection ? `${t.nav.writing} · ${series[collection][lang]}` : tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
+const description = archive ? (lang === 'es' ? 'Artículos y notas de años anteriores.' : 'Earlier articles and notes, by year.') : collection ? `${t.nav.writing} · ${series[collection][lang]}` : tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
 ---
 <Site lang={lang} path={path} section={project?.data.group === 'lab' ? 'lab' : section} title={title}
   description={description} alternate={alternate} date={article?.data.date} image={ogImage}
