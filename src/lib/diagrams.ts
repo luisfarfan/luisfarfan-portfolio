@@ -50,14 +50,14 @@ export async function setupDiagrams(blocks: HTMLPreElement[], sourceLabel: strin
         flowchart: { useMaxWidth: false, nodeSpacing: 20, rankSpacing: 25, padding: 10 },
         themeVariables: {
           darkMode: dark,
-          fontFamily: 'Instrument Sans Variable, sans-serif',
+          fontFamily: 'Geist Variable, sans-serif',
           fontSize: '16px',
-          primaryColor: dark ? '#302849' : '#ece7fc',
-          primaryBorderColor: dark ? '#ab97df' : '#765bb7',
-          primaryTextColor: dark ? '#f2edf9' : '#241b36',
-          lineColor: dark ? '#b5a5cf' : '#6c5f7d',
-          edgeLabelBackground: dark ? '#222030' : '#f7f7fa',
-          background: dark ? '#222030' : '#f7f7fa',
+          primaryColor: dark ? '#27353b' : '#e6eef1',
+          primaryBorderColor: dark ? '#8eb4c4' : '#4d7587',
+          primaryTextColor: dark ? '#edf2f3' : '#202b30',
+          lineColor: dark ? '#aabcc2' : '#536873',
+          edgeLabelBackground: dark ? '#212b2f' : '#f7f9fa',
+          background: dark ? '#212b2f' : '#f7f9fa',
         },
       });
       for (const [index, diagram] of diagrams.entries()) {

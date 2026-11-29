@@ -80,15 +80,17 @@ const curatedProjects = projects.filter(({ data }) => data.group === 'project' &
 const labProjects = projects.filter(({ data }) => data.group === 'lab' || ['open-source', 'pre-alpha', 'prototype', 'experimental'].includes(data.status));
 const labVisual = labProjects.filter((candidate) => candidate.data.cover || slug(candidate) === 'rein');
 const labIndex = labProjects.filter((candidate) => !labVisual.includes(candidate));
-const title = archive ? (lang === 'es' ? 'Archivo de la bitácora' : 'Journal archive') : collection ? series[collection][lang] : tag ? topics[tag][lang] : page.data.title;
+const title = archive ? (lang === 'es' ? 'Archivo del blog' : 'Blog archive') : collection ? series[collection][lang] : tag ? topics[tag][lang] : page.data.title;
 const description = archive ? (lang === 'es' ? 'Publicaciones históricas, organizadas por año.' : 'Older posts, organized by year.') : collection ? `${t.nav.writing} · ${series[collection][lang]}` : tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
 ---
 <Site lang={lang} path={path} section={project?.data.group === 'lab' ? 'lab' : section} title={title}
   description={description} alternate={alternate} date={article?.data.date} image={ogImage}
   keywords={article?.data.tags.map((tag) => topics[tag][lang])}
   kind={project ? 'CreativeWork' : article ? 'Article' : section === 'about' ? 'AboutPage' : undefined}>
-  {!path ? <Home lang={lang} /> : (
-    <div class:list={['shell interior', { 'writing-index': section === 'writing' && !entry, 'simple-page': section && ['now','about','contact','changelog'].includes(section) }]}>
+  {!path ? <Home lang={lang} /> : section === 'writing' && !entry ? (
+    <Journal lang={lang} posts={writing} updates={updates} tag={tag} archive={archive} collection={collection} />
+  ) : (
+    <div class:list={['shell interior', { 'article-page': !!article, 'simple-page': section && ['now','about','contact','changelog'].includes(section) }]}>
       {project ? <ProjectCase entry={project} updates={updates} writing={writing} lang={lang} /> : article ? (
         <Article entry={article} writing={writing} lang={lang} />
       ) : (
@@ -111,8 +113,6 @@ const description = archive ? (lang === 'es' ? 'Publicaciones históricas, organ
               <ProjectGallery projects={labVisual} lang={lang} />
               {labIndex.length > 0 && <ProjectList projects={labIndex} lang={lang} />}
             </section>
-          ) : section === 'writing' ? (
-            <Journal lang={lang} posts={writing} updates={updates} tag={tag} archive={archive} collection={collection} />
           ) : section === 'changelog' ? (
             <ol class="timeline clean">
               {updates.map(async (update) => {

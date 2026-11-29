@@ -11,7 +11,7 @@ export const identity = {
 
 export const ui = {
   es: {
-    nav: { projects: 'Proyectos', writing: 'Bitácora', lab: 'Laboratorio', changelog: 'Changelog', now: 'Ahora', about: 'Sobre mí', contact: 'Contacto' },
+    nav: { projects: 'Proyectos', writing: 'Blog', lab: 'Laboratorio', changelog: 'Changelog', now: 'Ahora', about: 'Sobre mí', contact: 'Contacto' },
     role: 'Fundador de PROXIMA e ingeniero de software',
     city: 'Lima, Perú',
     focus: 'Preparando el lanzamiento de PROXIMA.',
@@ -49,7 +49,7 @@ export const ui = {
     kind: { release: 'Versión', update: 'Avance' },
   },
   en: {
-    nav: { projects: 'Projects', writing: 'Journal', lab: 'Lab', changelog: 'Changelog', now: 'Now', about: 'About', contact: 'Contact' },
+    nav: { projects: 'Projects', writing: 'Blog', lab: 'Lab', changelog: 'Changelog', now: 'Now', about: 'About', contact: 'Contact' },
     role: 'Founder of PROXIMA and software engineer',
     city: 'Lima, Peru',
     focus: 'Preparing PROXIMA for launch.',

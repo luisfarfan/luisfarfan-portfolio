@@ -1,5 +1,5 @@
 ---
 lang: "es"
-title: "Bitácora de ingeniería"
+title: "Blog"
 description: "Notas de ingeniería, inteligencia artificial y construcción de productos."
 ---

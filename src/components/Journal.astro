@@ -1,181 +1,173 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { formats, series } from '../config/editorial';
 import { topics, type Topic } from '../config/topics';
-import { ui } from '../config/identity';
+import type { CollectionEntry } from 'astro:content';
 import { dateLabel, entryPath, href, media, readingMinutes, slug, type Locale } from '../lib/content';
 import InventoryCover from './InventoryCover.astro';
-
-interface Props {
+const { lang, posts: writing, updates, tag, collection, archive = false } = Astro.props as {
   lang: Locale;
   posts: CollectionEntry<'writing'>[];
   updates: CollectionEntry<'updates'>[];
   tag?: Topic;
-  archive: boolean;
   collection?: keyof typeof series;
-}
-const { lang, posts, updates, tag, archive, collection } = Astro.props;
+  archive?: boolean;
+};
 const es = lang === 'es';
-const t = ui[lang];
-const featured = !archive && !tag && !collection ? posts.find(({ data }) => data.featured && !data.archive) : undefined;
-const inventoryCover = featured && slug(featured) === 'shared-inventory';
-const featuredImage = featured?.data.cover ? await media(featured.data.cover) : undefined;
-const articles = posts.filter(({ data }) => collection ? data.series === collection : tag ? data.tags.includes(tag) : !archive || data.archive);
-const activeTopics = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => topics[a][lang].localeCompare(topics[b][lang], lang));
-const items = [
-  ...articles.map((post) => ({
-    ...post.data,
-    url: href(lang, entryPath(post)),
-    minutes: readingMinutes(post.body),
-    search: [slug(post), ...post.data.repositories.map(({ name }) => name)].join(' '),
-  })),
-  ...(!archive && !tag && !collection ? updates : []).map((update) => ({
-    ...update.data,
-    url: `${href(lang, 'changelog')}#${slug(update)}`,
-    format: update.data.kind,
-    archive: false,
-    series: undefined,
-    tags: [] as Topic[],
-    minutes: undefined,
-    search: update.data.project,
-  })),
-].sort((a, b) => +b.date - +a.date);
-const years = archive ? [...new Set(items.map(({ date }) => date.getUTCFullYear()))] : [null];
-const kinds = [...new Set(items.map(({ format }) => format))];
-const collections = [...new Set(posts.flatMap(({ data }) => data.series ? [data.series] : []))];
+const main = !archive && !tag && !collection;
+const feature = main ? writing.find((post) => post.data.featured && !post.data.archive) : undefined;
+const inventory = feature && slug(feature) === 'shared-inventory';
+const featuredImage = feature?.data.cover ? await media(feature.data.cover) : undefined;
+const items = writing.filter(({ data, id }) => id !== feature?.id &&
+  (tag ? data.tags.includes(tag) : collection ? data.series === collection : archive ? data.archive : true));
+const activeTopics = [...new Set(writing.flatMap(({ data }) => data.tags))].sort((a,b) => topics[a][lang].localeCompare(topics[b][lang], lang));
+const activeSeries = [...new Set(writing.flatMap(({ data }) => data.series ? [data.series] : []))];
+const types = [...new Set([...(feature ? [feature.data.format] : []), ...items.map(({ data }) => data.format), ...(main ? updates.map(({ data }) => data.kind) : [])])];
+const years = archive ? [...new Set(items.map(({ data }) => data.date.getUTCFullYear()))] : [undefined];
+const title = tag ? topics[tag][lang] : collection ? series[collection][lang] : archive ? (es ? 'Archivo' : 'Archive') : 'Blog';
+const searchText = (entry: typeof writing[number]) => [
+  entry.data.title, entry.data.description, slug(entry), ...entry.data.tags.map((topic) => topics[topic][lang]),
+  ...(entry.data.series ? [series[entry.data.series][lang]] : []), ...entry.data.repositories.map(({ name }) => name),
+].join(' ');
+const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.format][lang]} · ${readingMinutes(entry.body)} ${es ? 'min de lectura' : 'min read'}`;
 ---
-<div class="journal-actions">
-  <a href={href(lang, 'writing')} aria-current={!tag && !archive && !collection ? 'page' : undefined}>{es ? 'Recientes' : 'Recent'}</a>
-  <a href={href(lang, 'writing/archive')} aria-current={archive ? 'page' : undefined}>{t.archive}</a>
-  <a class="journal-rss" href={`${href(lang)}rss.xml`} aria-label={t.rss}>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS
-  </a>
-</div>
-{featured && <section aria-labelledby="featured-heading">
-  <a class:list={['journal-feature', { 'has-cover': inventoryCover || featuredImage?.kind === 'image' }]} href={href(lang, entryPath(featured))}>
-    <div>
-      <p class="meta feature-kicker">{es ? 'Artículo destacado' : 'Featured article'}</p>
-      <h2 id="featured-heading">{featured.data.title}</h2>
-      <p>{featured.data.description}</p>
-      <span class="quiet-link">{es ? 'Leer artículo' : 'Read article'} <span aria-hidden="true">↗</span></span>
-    </div>
-    {inventoryCover ? <InventoryCover lang={lang} /> : featuredImage?.kind === 'image' && (
-      <img class="journal-feature-image" src={featuredImage.src} width={featuredImage.width} height={featuredImage.height} alt="" decoding="async" />
-    )}
-  </a>
-</section>}
-<div class="journal-grid" data-journal data-show-archive={archive || !!tag || !!collection ? 'true' : undefined} data-count={es ? 'Resultados' : 'Results'}>
-  <section class="journal-results" aria-labelledby="journal-results">
-    <h2 id="journal-results" class="journal-heading">{archive ? (es ? 'Por año' : 'By year') : (tag || collection) ? (es ? 'Publicaciones' : 'Posts') : t.newest}</h2>
-    <form class="journal-filters" data-filters hidden>
-      <label class="journal-search">
-        <span class="visually-hidden">{es ? 'Buscar publicaciones' : 'Search posts'}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
-        <input type="search" name="q" placeholder={es ? 'Buscar publicaciones…' : 'Search posts…'} />
-      </label>
-      <label class="journal-select">
-        <span class="visually-hidden">{es ? 'Formato' : 'Format'}</span>
-        <select name="format">
-          <option value="">{es ? 'Todos los formatos' : 'All formats'}</option>
-          {kinds.map((kind) => <option value={kind}>{formats[kind][lang]}</option>)}
-        </select>
-      </label>
+<div class="engineering-wrap engineering-blog" data-preview-blog data-main={String(main)} data-result-label={es ? 'Resultados' : 'Results'}>
+  <header class="blog-intro">
+    {!main && <a href={href(lang,'writing')} class="text-cta">← Blog</a>}
+    <h1>{title}</h1>
+    {main && <p>{es ? 'Artículos y notas sobre software, inteligencia artificial y producto.' : 'Articles and notes about software, artificial intelligence, and product.'}</p>}
+  </header>
+  <div class="blog-actions">
+    <details data-search-control hidden>
+      <summary>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        {es ? 'Buscar' : 'Search'}
+      </summary>
+      <form class="search-fields">
+        <label><span>{es ? 'Buscar publicaciones' : 'Search posts'}</span><input type="search" name="q" placeholder={es ? 'Título, tema o proyecto' : 'Title, topic, or project'} /></label>
+        <label><span>{es ? 'Formato' : 'Format'}</span><select name="format">
+          <option value="">{es ? 'Todos' : 'All'}</option>
+          {types.map((kind) => <option value={kind}>{formats[kind][lang]}</option>)}
+        </select></label>
       </form>
-    <p class="visually-hidden" role="status" data-search-status></p>
-    <p class="journal-empty" data-empty hidden>{es ? 'No hay publicaciones que coincidan.' : 'No matching posts.'}</p>
-    {years.map((year) => <div data-journal-group>
-      {year && <h3 class="archive-year">{year}</h3>}
-      <ul class="clean journal-list">
-        {items.filter(({ date }) => !year || date.getUTCFullYear() === year).map((item) => (
-          <li data-journal-item hidden={item.archive && !archive && !tag && !collection} data-archive={item.archive ? 'true' : undefined} data-format={item.format} data-search={`${item.title} ${item.description} ${item.tags.map((topic) => topics[topic][lang]).join(' ')} ${item.series ? series[item.series][lang] : ''} ${item.search ?? ''}`}>
-            <a href={item.url}>
-              <div>
-                <p class="meta entry-format">{formats[item.format][lang]}{item.archive && !archive && ` · ${t.archive}`}{item.series && ` · ${series[item.series][lang]}`}</p>
-                {year ? <h4>{item.title}</h4> : <h3>{item.title}</h3>}
-                <p class="journal-deck">{item.description}</p>
-              </div>
-              <div class="entry-date meta">
-                <time datetime={item.date.toISOString().slice(0, 10)}>{dateLabel(item.date, lang)}</time>
-                {item.minutes && <span>{item.minutes} {t.readingTime}</span>}
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>)}
-  </section>
-  <aside class="journal-sidebar">
-    {collections.length > 0 && <nav aria-label={es ? 'Series editoriales' : 'Editorial series'}>
-      <h2>Series</h2>
-      <ul class="clean">
-        {collections.map((key) => <li>
-          <a href={href(lang, `writing/series/${key}`)} aria-current={collection === key ? 'page' : undefined}>{series[key][lang]} <span class="meta" aria-hidden="true">↗</span></a>
+    </details>
+    <details class="explore-control">
+      <summary>{es ? 'Temas y series' : 'Topics and series'}</summary>
+      <div class="explore-links">
+        <nav aria-label={es ? 'Temas' : 'Topics'}><h2>{es ? 'Temas' : 'Topics'}</h2><ul class="clean">
+          {activeTopics.map((topic) => <li><a aria-current={topic === tag ? 'page' : undefined} href={href(lang,`writing/tags/${topic}`)}>{topics[topic][lang]}</a></li>)}
+        </ul></nav>
+        <nav aria-label="Series"><h2>Series</h2><ul class="clean">
+          {activeSeries.map((key) => <li><a aria-current={collection === key ? 'page' : undefined} href={href(lang,`writing/series/${key}`)}>{series[key][lang]}</a></li>)}
+        </ul></nav>
+      </div>
+    </details>
+    <a href={href(lang,'writing/archive')} aria-current={archive ? 'page' : undefined}>{es ? 'Archivo' : 'Archive'}</a>
+    <a href={href(lang)+'rss.xml'} class="blog-rss" aria-label={es ? 'RSS · Suscribirse al blog' : 'RSS · Subscribe to the blog'}>RSS <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="visually-hidden" role="status" data-blog-status></p>
+  <p class="blog-empty" data-blog-empty hidden>{es ? 'No encontré publicaciones con esos filtros.' : 'No posts match those filters.'}</p>
+  {feature && <section class="blog-feature" data-item data-kind={feature.data.format} data-text={searchText(feature)}>
+    <a href={href(lang,entryPath(feature))} class:list={['featured-story', { 'has-cover': inventory || featuredImage?.kind === 'image' }]}>
+      <div>
+        <p class="section-label">{es ? 'Lectura destacada' : 'Featured reading'}</p>
+        <h2>{feature.data.title}</h2><p class="story-deck">{feature.data.description}</p>
+        <p class="story-meta">{articleMeta(feature)} <span class="link-arrow" aria-hidden="true">↗</span></p>
+      </div>
+      {inventory ? <InventoryCover lang={lang} /> : featuredImage?.kind === 'image' &&
+        <img class="featured-image" src={featuredImage.src} width={featuredImage.width} height={featuredImage.height} alt="" decoding="async" />}
+    </a>
+  </section>}
+  <div class="blog-content">
+    <section class="blog-posts" data-group>
+      <h2>{main ? (es ? 'Publicaciones recientes' : 'Recent writing') : archive ? (es ? 'Publicaciones por año' : 'Posts by year') : (es ? 'Publicaciones' : 'Posts')}</h2>
+      {years.map((year) => <div data-year>
+        {year && <h3 class="blog-year">{year}</h3>}
+        <ul class="clean post-list">
+          {items.filter(({ data }) => !year || data.date.getUTCFullYear() === year).map((post) =>
+            <li data-item data-kind={post.data.format} data-text={searchText(post)} data-archive={post.data.archive ? 'true' : undefined} hidden={main && post.data.archive}>
+              <a href={href(lang,entryPath(post))}>
+                <div class="post-main"><p class="post-type">{formats[post.data.format][lang]}{post.data.archive && main ? (es ? ' · Archivo' : ' · Archive') : ''}</p>
+                  {year ? <h4>{post.data.title}</h4> : <h3>{post.data.title}</h3>}
+                  <p class="story-deck">{post.data.description}</p>
+                </div>
+                <div class="post-date"><time datetime={post.data.date.toISOString().slice(0,10)}>{dateLabel(post.data.date,lang)}</time><span class="link-arrow" aria-hidden="true">↗</span></div>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>)}
+    </section>
+    {main && <section class="blog-release" data-group>
+      <h2>{es ? 'Avances y versiones' : 'Updates and releases'}</h2>
+      <ul class="clean release-list">
+        {updates.map((update) => <li data-item data-kind={update.data.kind} data-text={`${update.data.title} ${update.data.description} ${update.data.project}`}>
+          <a href={`${href(lang,'changelog')}#${slug(update)}`}>
+            <p class="post-type">{formats[update.data.kind][lang]}</p><h3>{update.data.title}</h3><time datetime={update.data.date.toISOString().slice(0,10)}>{dateLabel(update.data.date,lang)}</time>
+          </a>
         </li>)}
       </ul>
-    </nav>}
-    <nav aria-label={t.topics}>
-      <h2>{t.topics}</h2>
-      <ul class="clean journal-topics">
-        {activeTopics.map((topic) => <li><a aria-current={topic === tag ? 'page' : undefined} href={href(lang, `writing/tags/${topic}`)}>{topics[topic][lang]}</a></li>)}
-      </ul>
-    </nav>
-  </aside>
+    </section>}
+  </div>
 </div>
 <script>
-  const journal = document.querySelector<HTMLElement>('[data-journal]');
-  if (journal) {
-    const form = journal.querySelector<HTMLFormElement>('[data-filters]')!;
-    const input = form.elements.namedItem('q') as HTMLInputElement;
+  const blog = document.querySelector<HTMLElement>('[data-preview-blog]');
+  if (blog) {
+    const details = blog.querySelector<HTMLDetailsElement>('[data-search-control]')!;
+    const form = details.querySelector('form')!;
+    const search = form.elements.namedItem('q') as HTMLInputElement;
     const format = form.elements.namedItem('format') as HTMLSelectElement;
-    const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-    const groups = [...journal.querySelectorAll<HTMLElement>('[data-journal-group]')].map((group) => ({
-      group,
-      items: [...group.querySelectorAll<HTMLElement>('[data-journal-item]')].map((item) => ({
-        item,
-        search: normalize(item.dataset.search ?? ''),
-      })),
-    }));
-    const empty = journal.querySelector<HTMLElement>('[data-empty]')!;
-    const status = journal.querySelector<HTMLElement>('[data-search-status]')!;
-
+    const status = blog.querySelector<HTMLElement>('[data-blog-status]')!;
+    const empty = blog.querySelector<HTMLElement>('[data-blog-empty]')!;
+    const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+    const items = [...blog.querySelectorAll<HTMLElement>('[data-item]')].map((element) => ({ element, text: normalize(element.dataset.text ?? '') }));
+    const groups = [...blog.querySelectorAll<HTMLElement>('[data-group], [data-year]')];
     function filter() {
-      const terms = normalize(input.value).trim().split(/\s+/);
-      const includeArchive = !!(journal!.dataset.showArchive || input.value.trim() || format.value);
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const includeArchive = blog!.dataset.main !== 'true' || terms.length > 0 || !!format.value;
       let count = 0;
-      for (const { group, items } of groups) {
-        const before = count;
-        for (const { item, search } of items) {
-          const visible = (includeArchive || !item.dataset.archive)
-            && terms.every((term) => search.includes(term))
-            && (!format.value || item.dataset.format === format.value);
-          item.hidden = !visible;
-          if (visible) count++;
-        }
-        group.hidden = before === count;
+      for (const { element, text } of items) {
+        const match = (includeArchive || !element.dataset.archive)
+          && terms.every((term) => text.includes(term))
+          && (!format.value || element.dataset.kind === format.value);
+        element.hidden = !match;
+        if (match) count++;
       }
-      empty.hidden = count !== 0;
-      status.textContent = `${journal!.dataset.count}: ${count}`;
+      for (const group of groups) group.hidden = !group.querySelector('[data-item]:not([hidden])');
+      empty.hidden = count > 0;
+      status.textContent = `${blog!.dataset.resultLabel}: ${count}`;
     }
-
-    function sync() {
+    function hydrate() {
       const params = new URLSearchParams(location.search);
-      input.value = params.get('q') ?? '';
+      search.value = params.get('q') ?? '';
       format.value = params.get('format') ?? '';
+      details.open = !!(search.value || format.value);
       filter();
     }
-    function update() {
+    form.addEventListener('input', () => {
       const url = new URL(location.href);
-      for (const field of [input, format]) {
-        if (field.value) url.searchParams.set(field.name, field.value);
-        else url.searchParams.delete(field.name);
+      for (const control of [search, format]) {
+        if (control.value) url.searchParams.set(control.name, control.value);
+        else url.searchParams.delete(control.name);
       }
       history.replaceState(history.state, '', url);
       filter();
+    });
+    form.addEventListener('submit', (event) => event.preventDefault());
+    window.addEventListener('popstate', hydrate);
+    const disclosures = [...blog.querySelectorAll<HTMLDetailsElement>('.blog-actions details')];
+    for (const disclosure of disclosures) {
+      disclosure.addEventListener('toggle', () => {
+        if (!disclosure.open) return;
+        for (const other of disclosures) if (other !== disclosure) other.open = false;
+      });
+      disclosure.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && disclosure.open) {
+          disclosure.open = false;
+          disclosure.querySelector('summary')?.focus();
+        }
+      });
     }
-    form.addEventListener('input', update);
-    form.addEventListener('submit', (event) => { event.preventDefault(); update(); });
-    window.addEventListener('popstate', sync);
-    form.hidden = false;
-    sync();
+    details.hidden = false;
+    hydrate();
   }
 </script>
