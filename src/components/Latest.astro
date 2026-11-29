@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats } from '../config/editorial';
+import { dateLabel, href, entryPath, type Locale } from '../lib/content';
+const { posts, lang } = Astro.props as { posts: CollectionEntry<'writing'>[]; lang: Locale };
+const es = lang === 'es';
+---
+<section class="home-writing" aria-labelledby="home-writing-title">
+  <div class="section-title"><h2 id="home-writing-title">{es ? 'Del blog' : 'From the blog'}</h2><a class="text-cta" href={href(lang,'writing')}>{es ? 'Ver el blog' : 'View the blog'} <span aria-hidden="true">↗</span></a></div>
+  <ul class="clean">
+    {posts.filter(({data}) => !data.archive).slice(0, 3).map((post) =>
+      <li><a href={href(lang, entryPath(post))}><span class="post-type">{formats[post.data.format][lang]}</span><span>{post.data.title}</span><time datetime={post.data.date.toISOString().slice(0,10)}>{dateLabel(post.data.date,lang)}</time></a></li>
+    )}
+  </ul>
+</section>

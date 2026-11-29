@@ -1,0 +1,10 @@
+---
+import Media from './Media.astro';
+import type { Locale } from '../lib/content';
+const { id, lang } = Astro.props as { id?: string; lang: Locale };
+---
+<div class="portrait-block">
+  {id ? <Media id={id} lang={lang} descriptive priority /> : (
+    <div class="portrait-mat" aria-hidden="true"><span>LF</span></div>
+  )}
+</div>

@@ -1,0 +1,135 @@
+/* Modern Engineering */
+.engineering-wrap { width: min(var(--wrap), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.header-inner .sign-initial {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  aspect-ratio: 1;
+  margin-right: .55rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: .71rem var(--mono);
+  letter-spacing: normal;
+}
+.header-inner .wordmark { font-size: .97rem; font-weight: 550; letter-spacing: -.015em; }
+.page-title h1, .case-title h1 { font-weight: 545; letter-spacing: -.034em; }
+a.text-cta, .inline-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .24em;
+  font-size: .89rem;
+  color: var(--accent);
+}
+.text-cta:hover, .text-cta:focus-visible, .inline-links a:hover { text-decoration-color: currentColor; }
+.text-cta span, .link-arrow, .visual-link h3 span { display: inline-block; color: var(--accent); transition: transform .24s var(--ease); }
+:is(a:hover,a:focus-visible) :is(.link-arrow, h3 span), .text-cta:is(:hover,:focus-visible) span { transform: translate(2px,-2px); }
+.inline-links { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.3rem; }
+.section-label, .post-type { color: var(--accent); font-size: .76rem; font-weight: 550; letter-spacing: .005em; }
+.intro-role, .story-meta, time { color: var(--muted); }
+.intro-role { font-size: .88rem; }
+.engineering-home h1 { font-size: clamp(2.75rem,6.6vw,5.1rem); font-weight: 545; letter-spacing: -.032em; line-height: 1.02; text-wrap: balance; }
+.engineering-home .bio { color: var(--body); font-size: clamp(1.02rem,1.65vw,1.19rem); line-height: 1.64; max-width: 58ch; margin-top: 1rem; }
+.engineering-home .inline-links { margin-top: .68rem; }
+.engineering-home h2 { font-size: clamp(1.33rem,2.55vw,2.02rem); letter-spacing: -.026em; }
+.engineering-home h3 { font-size: 1.12rem; letter-spacing: -.016em; }
+.engineering-home .feature-copy h2 { font-size: clamp(2.35rem,4.8vw,4.1rem); font-weight: 540; letter-spacing: -.030em; margin: .35rem 0 .55rem; }
+.feature-copy > p:not(.section-label) { max-width: 38ch; }
+.feature-copy .text-cta { margin-top: .44rem; }
+.portrait-block { min-width: 0; }
+.portrait-mat {
+  display: grid; place-items: center; aspect-ratio: .91;
+  border: 1px solid var(--line); background: var(--soft); color: var(--muted);
+  font: 430 clamp(1.12rem,4vw,2.6rem)/1 var(--sans);
+  letter-spacing: -.045em;
+}
+.portrait-block figure, .portrait-block img { width: 100%; height: 100%; }
+.portrait-block img { object-fit: cover; }
+.engineering-home .bio a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: color-mix(in oklab, var(--accent), transparent 40%);
+}
+.proof { min-width: 0; }
+.proof img { width: 100%; height: auto; display: block; }
+.proof figure { min-width: 0; }
+.proof figcaption { color: var(--muted); font-size: .73rem; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .8rem; margin-bottom: .55rem; }
+.home-writing ul { border-top: 1px solid var(--line); }
+.home-writing li { border-bottom: 1px solid var(--line); }
+.home-writing li a { display: grid; grid-template-columns: 3.6rem minmax(0,1fr) auto; gap: .35rem .75rem; min-height: 44px; align-items: baseline; padding: .7rem 0; }
+.home-writing time, .home-releases time { font-size: .75rem; }
+.home-releases { margin-top: clamp(2.7rem, 7vw, 5.3rem); }
+.home-releases ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); }
+.home-releases li a { display: grid; gap: .2rem; padding: .85rem 1rem .65rem 0; font-size: .89rem; }
+.home-releases li + li { border-left: 1px solid var(--line); padding-left: 1rem; }
+
+/* B · Modern Engineering */
+.engineering-intro {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(13rem,.37fr); position: relative; isolation: isolate;
+  padding-block: clamp(2.2rem,6vw,4.6rem) clamp(1.8rem,5vw,3.4rem); gap: clamp(1.1rem, 4vw, 3rem);
+}
+.engineering-intro h1 { margin-block: .36rem .52rem; }
+.engineer-role { color: var(--ink); font-size: clamp(1.05rem,1.9vw,1.28rem); font-weight: 510; }
+.engineering-intro .bio { margin-top: .65rem; }
+.engineering-intro .field { inset: .25rem 0 0 44%; }
+.engineering-intro .field::before { opacity: .2; background-size: 17px 17px; mask-image: radial-gradient(ellipse at 79% 42%, black 8%, transparent 78%); }
+.engineering-intro .field::after { background: radial-gradient(circle at var(--x, 80%) var(--y, 40%), color-mix(in oklab, var(--accent), transparent 91%), transparent 11rem); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .engineering-intro .field[data-active]::before { mask-image: radial-gradient(circle at var(--x) var(--y), black, transparent 12rem), radial-gradient(ellipse at 79% 42%, black 8%, transparent 78%); }
+}
+.engineer-margin { display: grid; align-content: end; gap: .9rem; }
+.engineer-margin .portrait-block { width: 4.25rem; }
+.engineer-margin .portrait-mat { aspect-ratio: 1; font-size: 1.05rem; }
+.engineer-margin p { color: var(--muted); font-size: .86rem; line-height: 1.57; }
+.engineering-feature { border: 1px solid var(--line); background: var(--soft); }
+.engineering-feature-label { display: flex; justify-content: space-between; padding: .5rem .85rem; gap: .75rem; border-bottom: 1px solid var(--line); font: .71rem/1.45 var(--mono); color: var(--muted); }
+.engineering-feature-body { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: center; }
+.engineering-feature .feature-copy { padding: clamp(1rem,4vw,2.5rem); }
+.engineering-feature .proof { padding: .8rem; border-left: 1px solid var(--line); background: var(--paper); }
+.engineering-feature .proof img { border: 1px solid var(--line); aspect-ratio: 1.94; object-fit: cover; object-position: top; }
+.engineering-stack { display: flex; flex-wrap: wrap; gap: .15rem .65rem; margin-top: .85rem; font: .73rem/1.5 var(--mono); color: var(--muted); }
+.engineering-projects { margin-top: clamp(2.9rem,7vw,5rem); }
+.workbench { display: grid; grid-template-columns: minmax(11rem,.56fr) minmax(0,1.44fr); gap: clamp(.8rem,3vw,2rem); border-top: 1px solid var(--line); padding-top: .8rem; }
+.workbench-nav { display: grid; align-content: start; }
+.workbench-nav a { min-height: 54px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: .12rem .4rem; align-items: center; padding: .5rem .65rem; border-bottom: 1px solid var(--line); }
+.workbench-nav a[aria-current] { color: var(--ink); background: var(--soft); }
+.workbench-category { grid-row: 2; color: var(--muted); font-size: .75rem; }
+.workbench-nav a > .link-arrow { grid-column: 2; grid-row: 1 / -1; }
+.workbench-panel .proof { display: grid; place-items: center; min-height: clamp(13rem,28vw,20rem); padding: clamp(.75rem,3vw,1.65rem); background: var(--soft); border: 1px solid var(--line); }
+.workbench-panel .proof img { max-height: 17rem; object-fit: contain; }
+.workbench-note { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .3rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.workbench-note > div { flex: 1 1 18rem; }
+.workbench-note p { color: var(--muted); font-size: .88rem; margin-top: .35rem; }
+.engineering-home .home-writing { margin-top: clamp(2.15rem,6vw,4.5rem); }
+
+.rein-console { background: oklch(22% .013 223); border-color: oklch(42% .021 223); color: oklch(90% .012 217); }
+.rein-console .rein-filename { border-color: oklch(42% .021 223); color: oklch(90% .012 217); }
+.rein-filename span, .rein-console code span { color: oklch(81% .066 220); }
+
+.workbench-panel .media-video video { max-height: 16rem; width: auto; margin-inline: auto; }
+.workbench-panel .media-video > a { display: flex; justify-content: center; }
+
+@media (max-width: 46rem) {
+  .engineering-intro { grid-template-columns: minmax(0,1fr) minmax(9rem,.48fr); gap: 1rem; }
+}
+@media (max-width: 36rem) {
+  .engineering-home h1 { letter-spacing: -.027em; }
+  .engineering-intro { grid-template-columns: minmax(0,1fr); padding-top: 1.7rem; }
+  .engineer-margin { grid-template-columns: 3rem minmax(0,1fr); align-items: center; gap: .6rem; }
+  .engineer-margin .portrait-block { width: 100%; }
+  .engineering-feature-body, .workbench { grid-template-columns: minmax(0,1fr); }
+  .engineering-feature .proof { border: 0; border-top: 1px solid var(--line); }
+  .workbench { gap: .7rem; }
+  .workbench-nav { display: flex; flex-wrap: wrap; gap: .2rem .42rem; }
+  .workbench-nav a { min-height: 44px; padding-inline: .42rem; grid-template-columns: 1fr; grid-template-rows: 1fr; font-size: .79rem; }
+  .workbench-nav a :is(.workbench-category,.link-arrow) { display: none; }
+  .workbench-panel .proof { min-height: clamp(10rem,59vw,15rem); }
+  .home-writing li a { grid-template-columns: minmax(0,1fr) auto; gap: .18rem .62rem; }
+  .home-writing li .post-type { grid-column: 1 / -1; }
+  .home-releases ol { grid-template-columns: minmax(0,1fr); }
+  .home-releases li + li { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+}

@@ -45,7 +45,7 @@ export const collections = {
   }),
   views: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/views' }),
-    schema: title.extend({ lang: locale, date: z.coerce.date().optional(), portrait: mediaId.optional() }),
+    schema: title.extend({ lang: locale, date: z.coerce.date().optional(), portrait: mediaId.optional(), experience: z.string().optional() }),
   }),
   media: defineCollection({
     loader: file('./src/content/media.json'),

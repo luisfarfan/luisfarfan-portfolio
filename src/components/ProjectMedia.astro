@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import ReinPreview from './ReinPreview.astro';
+import { media, slug, type Locale } from '../lib/content';
+const { project, lang, caption = false, priority = false, playable = false } = Astro.props as {
+  project: CollectionEntry<'projects'>; lang: Locale; caption?: boolean; priority?: boolean; playable?: boolean;
+};
+const key = slug(project);
+const video = key === 'nivuki' ? await media('nivuki-demo') : undefined;
+---
+<div class:list={['proof', `proof-${key}`]}>
+  {playable && video?.kind === 'video' ? <Media id="nivuki-demo" lang={lang} />
+    : project.data.cover ? <Media id={project.data.cover} lang={lang} descriptive caption={caption} priority={priority} />
+    : key === 'rein' && <ReinPreview lang={lang} caption={caption} />}
+</div>

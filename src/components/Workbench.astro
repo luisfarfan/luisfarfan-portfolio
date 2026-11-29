@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entryPath, href, slug, type Locale } from '../lib/content';
+import ProjectMedia from './ProjectMedia.astro';
+const { projects, lang } = Astro.props as { projects: CollectionEntry<'projects'>[]; lang: Locale };
+const es = lang === 'es';
+---
+<div class="workbench" data-workbench>
+  <nav aria-label={es ? 'Vistas previas' : 'Project previews'} class="workbench-nav">
+    {projects.map((project) =>
+      <a href={`#preview-${slug(project)}`} data-choice={slug(project)}>
+        <span>{project.data.title}</span>
+        <span class="workbench-category">{project.data.category}</span>
+        <span class="link-arrow" aria-hidden="true">↗</span>
+      </a>
+    )}
+  </nav>
+  <div class="workbench-previews">
+    {projects.map((project) =>
+      <section class="workbench-panel" id={`preview-${slug(project)}`} data-panel={slug(project)} aria-label={project.data.title}>
+        <ProjectMedia project={project} lang={lang} playable />
+        <div class="workbench-note">
+          <div><h3>{project.data.title}</h3><p>{project.data.description}</p></div>
+          <a class="text-cta" href={href(lang, entryPath(project))}>{es ? 'Ver proyecto' : 'View project'} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    )}
+  </div>
+</div>
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const board of document.querySelectorAll<HTMLElement>('[data-workbench]')) {
+    const entries = [...board.querySelectorAll<HTMLAnchorElement>('[data-choice]')];
+    const panels = [...board.querySelectorAll<HTMLElement>('[data-panel]')];
+    function select(value: string | undefined, animated = false) {
+      for (const entry of entries) {
+        if (entry.dataset.choice === value) entry.setAttribute('aria-current', 'true');
+        else entry.removeAttribute('aria-current');
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.panel !== value;
+        if (panel.hidden) panel.querySelector('video')?.pause();
+        if (!panel.hidden && animated && motion.matches) {
+          void import('motion/mini').then(({ animate }) => {
+            if (!panel.hidden && motion.matches) animate(panel, { opacity: [.55, 1], transform: ['translateY(4px)', 'translateY(0)'] }, { duration: .23 });
+          }).catch(() => {});
+        }
+      }
+    }
+    const fromHash = entries.find((entry) => entry.hash === location.hash);
+    select((fromHash ?? entries[0])?.dataset.choice);
+    for (const entry of entries) {
+      entry.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        select(entry.dataset.choice, true);
+      });
+    }
+  }
+</script>
