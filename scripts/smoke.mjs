@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-const base = new URL(process.argv[2] ?? 'http://127.0.0.1:4391');
+const base = new URL(process.argv[2] ?? 'http://127.0.0.1:4395');
 
 async function check(path, status, marker) {
   const url = new URL(path, base);
@@ -16,6 +16,10 @@ async function check(path, status, marker) {
 
 await Promise.all([
   check('/', 200, 'Luis Farfán'),
+  check('/', 200, 'data-workbench'),
+  check('/en/', 200, 'Explore projects'),
+  check('/writing/', 200, '<h1>Blog</h1>'),
+  check('/writing/', 200, 'data-search-control'),
   check('/projects/proxima/', 200, '214store'),
   check('/en/projects/nivuki/', 200, '/media/nivuki-demo.mp4'),
   check('/writing/verifiable-code-changes/', 200, 'hreflang="en"'),

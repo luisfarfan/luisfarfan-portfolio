@@ -8,7 +8,7 @@ const es = lang === 'es';
 <div class="workbench" data-workbench>
   <nav aria-label={es ? 'Vistas previas' : 'Project previews'} class="workbench-nav">
     {projects.map((project) =>
-      <a href={`#preview-${slug(project)}`} data-choice={slug(project)}>
+      <a href={`#preview-${slug(project)}`} data-choice={slug(project)} aria-controls={`preview-${slug(project)}`}>
         <span>{project.data.title}</span>
         <span class="workbench-category">{project.data.category}</span>
         <span class="link-arrow" aria-hidden="true">↗</span>

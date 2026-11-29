@@ -63,7 +63,7 @@ p { text-wrap: pretty; }
 
 .flagship { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: clamp(1rem, 4vw, 2.8rem); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(1rem, 3vw, 1.6rem); background: var(--soft); overflow: hidden; }
 .flagship:hover { color: var(--body); background: var(--surface); }
-.flagship h3 { margin: .32rem 0 .38rem; font: 625 clamp(1.85rem, 3.6vw, 2.55rem)/1.05 var(--sans); letter-spacing: -.075em; }
+.flagship h2 { margin: .32rem 0 .38rem; font: 625 clamp(1.85rem, 3.6vw, 2.55rem)/1.05 var(--sans); letter-spacing: -.075em; }
 .flagship-copy > p:not(.meta) { max-width: 34ch; }
 .flagship-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--accent); font-size: .875rem; font-weight: 590; margin-top: .8rem; }
 .flagship-link span, .row-arrow { transition: transform .23s var(--ease); }
@@ -259,7 +259,12 @@ p { text-wrap: pretty; }
 .prose { font-size: clamp(1.055rem, 1.7vw, 1.17rem); line-height: 1.77; }
 .prose h2 { font-weight: 680; }
 .prose h3 { font-weight: 650; }
-.prose a { color: var(--accent); }
+.prose a, .text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
 .diagram { width: fit-content; max-width: 100%; min-width: min(18rem, 100%); margin-inline: auto; }
 .diagram-scroll-hint { display: none; color: var(--muted); font-size: .8rem; margin: .28rem .25rem 0; }
 .diagram:has(.diagram-stage[tabindex]) .diagram-scroll-hint { display: block; }
@@ -319,7 +324,7 @@ p { text-wrap: pretty; }
 
 .flagship { grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); padding: 0; background: var(--soft); border-radius: .8rem; }
 .flagship-copy { padding: clamp(1.3rem, 4.4vw, 3.1rem); }
-.flagship h3 { font-size: clamp(2.4rem, 5vw, 4.35rem); font-weight: 695; letter-spacing: -.065em; }
+.flagship h2 { font-size: clamp(2.4rem, 5vw, 4.35rem); font-weight: 540; letter-spacing: -.03em; }
 .flagship-art { border-radius: 0; background: var(--surface); align-self: stretch; display: grid; align-items: center; padding: clamp(.8rem, 2.6vw, 1.8rem) 0 clamp(.8rem, 2.6vw, 1.8rem) clamp(.7rem, 2vw, 1.4rem); }
 .flagship-art img { border-radius: .44rem 0 0 .44rem; aspect-ratio: 1.85; box-shadow: 0 .6rem 1.6rem #18212420; }
 .flagship:is(:hover,:focus-visible) img { transform: translateX(-.25rem); }
