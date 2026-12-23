@@ -6,8 +6,8 @@ area: agents
 status: open-source
 group: project
 category: "Ingeniería con agentes"
-tagline: "Para que tus agentes de IA no te saturen la computadora."
-description: "Tenía cinco agentes en la misma tarea y cada uno corría todas las pruebas por su cuenta. Mi MacBook ya no se daba abasto. Con FORJEN esperan su turno, y lo que ya se probó no se vuelve a probar."
+tagline: "Revisa cada cambio que hacen tus agentes de IA y te avisa si malogró tu código."
+description: "Un agente te dice «listo, los tests pasaron», pero no sabes si dejó el código peor o si esos tests prueban algo. FORJEN lo comprueba. También pone en fila a los agentes para que no saturen tu máquina y lleva las mismas reglas a todos tus repositorios."
 stack: [Rust, GPUI, PRISM UI]
 cover: forjen-live
 media: [forjen-overview, forjen-certification, forjen-flow, forjen-runs]
@@ -23,13 +23,35 @@ origin:
 - "Llevaba ocho meses programando con agentes de IA y ya tenía como veinte proyectos. Los proyectos estaban bien, pero todo lo demás era un desorden: el CI/CD disperso, las skills mal repartidas, unas reglas para lo personal y otras para el trabajo."
 - "Lo peor era cuando ponía cinco agentes en una tarea. Cada uno corría el CI completo sin saber que los otros estaban haciendo lo mismo, y mi MacBook no se daba abasto. Iba demasiado rápido para seguir trabajando así, y por eso hice FORJEN."
 solution:
-- "Ahora los agentes le piden turno a FORJEN antes de correr algo pesado. Si la máquina aguanta, pasan. Si no, esperan. Y si otro agente ya probó ese mismo código, no lo prueban de nuevo."
-- "Las reglas y las skills las escribo una sola vez y FORJEN las lleva a todos los repositorios. Puedo tener las personales y las del trabajo por separado."
-capabilities:
-- "Compara el código con la versión anterior y te dice qué función empeoró y cómo arreglarla. Así el mismo agente la puede corregir."
-- "Reconoce una función aunque la hayas movido o le hayas cambiado el nombre."
-- "Si una actualización de las reglas no te gusta, la puedes deshacer."
-- "Tiene una app de escritorio donde ves qué está haciendo cada agente y en qué se va el tiempo."
+- "FORJEN es un programa que instalas en tu computadora. No escribe código ni usa IA: mide lo que cambió, lo compara con lo que había y corre las pruebas. Cuando un agente termina, ejecuta <code>forjen verify</code> y recibe algo así:"
+demo: |
+  $ forjen verify
+  forjen verify: FAIL
+    - 1 finding(s) the change introduced
+
+  Findings this change introduced:
+    x src/pricing.py:4  apply_pricing
+      cyclomatic 19 (limit 15), was 2 and within the limit
+
+  Checks:
+    ok   test   passed in 0.3s, output shows 84 unit(s) of work
+
+  How to fix:
+    return early for the cases that end the function…
+demoText: "En este ejemplo los tests pasaron, pero la función se enredó muchísimo: antes tenía 2 caminos posibles y ahora tiene 19. Por eso el cambio no pasa. El agente lee la respuesta, lo corrige y recién ahí te lo entrega."
+powers:
+- name: "Sabe si el cambio empeoró tu código"
+  text: "Compara cada función con cómo estaba antes, aunque la hayan movido, renombrado o partido en varias. Si tu proyecto ya tenía código feo, no te bloquea por eso, solo si lo dejas peor. También detecta código repetido y advertencias que alguien silenció para que no molesten."
+- name: "Comprueba que tus tests prueben algo"
+  text: "Un test puede salir en verde sin revisar nada. FORJEN mete un error a propósito en una copia de tu proyecto y corre los tests ahí. Si nadie se da cuenta del error, ese resultado no cuenta. También vale que la salida muestre cuántas pruebas corrieron de verdad."
+- name: "No repite lo que ya se probó"
+  text: "Cada prueba que pasa queda guardada junto con el código exacto que se probó. Si otro agente llega con ese mismo código, usa el resultado y no espera de nuevo. Si cambió algo que esa prueba revisa, se vuelve a correr."
+- name: "Pone en fila a los agentes"
+  text: "Puedes tener varios agentes trabajando en la misma computadora. Antes de correr algo pesado piden turno, y FORJEN los deja pasar según lo que la máquina aguanta en ese momento. Todo queda en un historial: qué corrió, cuánto demoró y cómo terminó."
+- name: "Lleva tus reglas a todos tus repositorios"
+  text: "Escribes las reglas, skills y comandos una sola vez y FORJEN los reparte. En PROXIMA los uso así en unos veinte repositorios. Si editaste un archivo a mano, no te lo pisa, y si una actualización salió mal, la deshaces. Lo personal y lo del trabajo van separados."
+- name: "Te muestra en qué se va el tiempo"
+  text: "Lee las sesiones de Claude Code y Codex y saca qué se repite, qué falla y qué demora más. No guarda lo que escribiste ni lo que te respondieron. Con esos datos puede proponer cambios a tus skills, pero los aprueba una persona."
 diagrams:
 - id: forjen-queue
   title: "Cómo se turnan los agentes"
@@ -41,7 +63,7 @@ architecture:
 - "Está hecho en Rust y lo único que necesita es Git. Corre en tu máquina, no manda datos a ningún lado y no usa modelos de IA para revisar."
 - "Si un agente quiere subir un límite para que su cambio pase, FORJEN lo reporta y sigue usando el límite anterior."
 verified:
-- "Lo uso todos los días en PROXIMA. Al 9 de diciembre de 2026 ya había pasado por más de 9,400 ejecuciones."
+- "Lo uso todos los días para hacer PROXIMA. Al 23 de diciembre de 2026, el historial ya tenía más de 39,000 ejecuciones entre mi Mac y los servidores donde corren las pruebas."
 - "También lo probé con 20 repositorios de ejemplo y los configuró todos en 2.4 segundos."
 limits:
 - "Todavía no llega a la versión 1.0 y por ahora solo lo usa una organización."

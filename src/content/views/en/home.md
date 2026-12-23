@@ -1,8 +1,8 @@
 ---
 lang: en
 title: "Luis Farfán"
-description: "I'm Luis Farfán, a software engineer in Lima. Here you'll find PROXIMA, my tools for programming with AI and the other projects I'm working on."
-statement: "Hi, I'm Luis and I make software in Lima."
+description: "I'm Luis Farfán, a software engineer and the founder of PROXIMA. Here you'll find my tools for programming with AI and the other projects I'm working on."
+statement: "Hi, I'm Luis Farfán."
 areas:
 - id: "commerce"
   title: "Commerce"
@@ -18,6 +18,6 @@ areas:
   text: "Smaller things I made to try something out. One is already archived."
 ---
 
-I've been doing this since 2013. I founded [PROXIMA](/en/projects/proxima/), a system for businesses in Peru to sell in their shop and online.
+I've been a software engineer since 2013 and I founded [PROXIMA](/en/projects/proxima/), a system for businesses in Peru to sell in their shop and online without anyone having to train them.
 
-I program with several AI agents at once, and along the way I ended up making my own tools. I'm also making an app for going live, a program for creating typefaces and a game for TikTok.
+In the last eight months I made about twenty projects programming with AI agents. Almost all of them came from a problem I ran into along the way, and in each one I tell you what it was.

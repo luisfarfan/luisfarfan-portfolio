@@ -1,7 +1,7 @@
 ---
 lang: en
 title: "About"
-description: "Luis Farfán, software engineer since 2013 and founder of PROXIMA. He worked at INEI, NTT DATA and Encora, and now builds his own products in Lima."
+description: "Luis Farfán, software engineer since 2013 and founder of PROXIMA. He worked at INEI, NTT DATA and Encora, and now builds his own products."
 statement: "I've been a software engineer since 2013. I have worked for the government, for companies in Peru, Spain and Chile, and now I have my own product too."
 principles:
 - name: "I look at the problem first"
@@ -45,6 +45,6 @@ I founded [PROXIMA](/en/projects/proxima/) because the sales systems I know are 
 
 AI agents write much of PROXIMA's code. I decide what gets built and what gets published. That way, in eight months I ended up with about twenty projects, and everything around them became a mess.
 
-That's why I made [FORJEN](/en/projects/forjen/), so the agents don't overload my machine. [AEGIS](/en/projects/aegis/) came about because my keys were all over the place. With [REIN](/en/projects/rein/) the agents look at the code before touching it, and [PRISM UI](/en/projects/prism-ui/) has the buttons and tables I use in my desktop apps.
+That's why I made [FORJEN](/en/projects/forjen/), which checks what the agents do and makes them take turns so they don't overload my machine. [AEGIS](/en/projects/aegis/) came about because my keys were all over the place. With [REIN](/en/projects/rein/) the agents look at the code before touching it, and [PRISM UI](/en/projects/prism-ui/) has the buttons and tables I use in my desktop apps.
 
 I'm also making [MOTIVE](/en/projects/motive/), for going live, and [FORMA](/en/projects/forma/), for creating typefaces.

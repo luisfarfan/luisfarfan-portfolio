@@ -10,8 +10,8 @@ category: "Software for businesses"
 tagline: "So a shop in Peru can sell at the counter and online with one system."
 description: "The sales systems I know have thousands of options nobody understands. In PROXIMA you paste your product list, it suggests photos and specs, you check them and publish your online store."
 stack: [FastAPI, PostgreSQL, Astro, TypeScript, Tauri]
-cover: proxima-catalog
-media: [proxima-pos, proxima-store, proxima-receipt, proxima-today, proxima-ask, proxima-whatsapp]
+cover: proxima-today
+media: [proxima-catalog, proxima-store, proxima-pos, proxima-receipt, proxima-ask, proxima-whatsapp]
 links:
 - { name: proxima.pe, url: "https://proxima.pe/" }
 - { name: "Example store", url: "https://celulares.proxima.pe/" }

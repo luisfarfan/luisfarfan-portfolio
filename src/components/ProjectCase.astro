@@ -78,9 +78,15 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       <h2>{t.solution}</h2>
       <div>
         {data.solution.map((paragraph) => <p set:html={paragraph} />)}
+        {data.demo && <pre class="case-demo" tabindex="0"><code>{data.demo.trimEnd()}</code></pre>}
+        {data.demoText && <p set:html={data.demoText} />}
         {data.capabilities.length > 0 && <ul class="case-list">{data.capabilities.map((item) => <li set:html={item} />)}</ul>}
       </div>
     </section>
+
+    {data.powers.length > 0 && <section class="case-powers">
+      {data.powers.map(({ name, text }) => <div><h3>{name}</h3><p>{text}</p></div>)}
+    </section>}
 
     {data.diagrams.length > 0 && <section class="case-section case-how">
       <h2>{t.how}</h2>

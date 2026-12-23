@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "Sobre mí"
-description: "Luis Farfán, ingeniero de software desde 2013 y fundador de PROXIMA. Trabajó en el INEI, NTT DATA y Encora, y hoy construye sus propios productos en Lima."
+description: "Luis Farfán, ingeniero de software desde 2013 y fundador de PROXIMA. Trabajó en el INEI, NTT DATA y Encora, y hoy construye sus propios productos."
 statement: "Soy ingeniero de software desde 2013. He trabajado para el Estado, para empresas de Perú, España y Chile, y ahora también tengo mi propio producto."
 principles:
 - name: "Veo el problema primero"
@@ -45,6 +45,6 @@ Fundé [PROXIMA](/projects/proxima/) porque los sistemas de ventas que conozco s
 
 Gran parte del código de PROXIMA lo escriben agentes de IA. Yo decido qué se hace y qué se publica. Así, en ocho meses llegué a tener como veinte proyectos, y todo lo que había alrededor se me desordenó.
 
-Por eso hice [FORJEN](/projects/forjen/), para que los agentes no me saturen la máquina. [AEGIS](/projects/aegis/) salió porque tenía las claves por todos lados. Con [REIN](/projects/rein/) los agentes revisan el código antes de tocarlo, y [PRISM UI](/projects/prism-ui/) tiene los botones y tablas que uso en mis apps de escritorio.
+Por eso hice [FORJEN](/projects/forjen/), que revisa lo que hacen los agentes y los pone en fila para que no me saturen la máquina. [AEGIS](/projects/aegis/) salió porque tenía las claves por todos lados. Con [REIN](/projects/rein/) los agentes revisan el código antes de tocarlo, y [PRISM UI](/projects/prism-ui/) tiene los botones y tablas que uso en mis apps de escritorio.
 
 También estoy haciendo [MOTIVE](/projects/motive/), para lives, y [FORMA](/projects/forma/), para crear tipografías.

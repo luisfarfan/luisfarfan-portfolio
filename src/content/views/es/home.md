@@ -1,8 +1,8 @@
 ---
 lang: es
 title: "Luis Farfán"
-description: "Soy Luis Farfán, ingeniero de software en Lima. Acá están PROXIMA, mis herramientas para programar con IA y los otros proyectos que estoy haciendo."
-statement: "Hola, soy Luis y hago software en Lima."
+description: "Soy Luis Farfán, ingeniero de software y fundador de PROXIMA. Acá están mis herramientas para programar con IA y los otros proyectos que estoy haciendo."
+statement: "Hola, soy Luis Farfán."
 areas:
 - id: "commerce"
   title: "Comercio"
@@ -18,6 +18,6 @@ areas:
   text: "Cosas más chicas que hice para probar. Una ya la archivé."
 ---
 
-Trabajo en esto desde 2013. Fundé [PROXIMA](/projects/proxima/), un sistema para que los negocios del Perú vendan en su local y por internet.
+Soy ingeniero de software desde 2013 y fundé [PROXIMA](/projects/proxima/), un sistema para que los negocios del Perú vendan en su local y por internet, sin que alguien tenga que capacitarlos.
 
-Programo con varios agentes de IA a la vez, y en el camino me fui haciendo mis propias herramientas. También estoy haciendo una app para lives, un programa para crear tipografías y un juego para TikTok.
+En los últimos ocho meses hice como veinte proyectos programando con agentes de IA. Casi todos nacieron de un problema que tuve en el camino, y en cada uno te cuento cuál fue.

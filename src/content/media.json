@@ -31,14 +31,14 @@
     "kind": "image",
     "src": "/media/proxima/store.webp",
     "width": 1700,
-    "height": 1000,
+    "height": 730,
     "alt": {
-      "es": "Portada de una tienda web hecha con PROXIMA con laptops y un monitor destacados",
-      "en": "Home page of an online store built with PROXIMA featuring laptops and a monitor"
+      "es": "Portada de la tienda de ejemplo celulares.proxima.pe con un Xiaomi destacado",
+      "en": "Home page of the sample store celulares.proxima.pe featuring a Xiaomi phone"
     },
     "caption": {
-      "es": "La tienda web. Usa los mismos productos y el mismo stock que la caja.",
-      "en": "The online store. It uses the same products and stock as the register."
+      "es": "celulares.proxima.pe, la tienda de ejemplo. Puedes entrar y probar el carrito.",
+      "en": "celulares.proxima.pe, the sample store. You can go in and try the cart."
     }
   },
   "proxima-receipt": {

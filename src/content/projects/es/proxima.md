@@ -10,8 +10,8 @@ category: "Software para comercios"
 tagline: "Para que una tienda peruana venda en su local y por internet con un solo sistema."
 description: "Los sistemas de ventas que conozco tienen miles de opciones que nadie entiende. En PROXIMA pegas tu lista de productos, te propone las fotos y las fichas, tú las revisas y publicas tu tienda web."
 stack: [FastAPI, PostgreSQL, Astro, TypeScript, Tauri]
-cover: proxima-catalog
-media: [proxima-pos, proxima-store, proxima-receipt, proxima-today, proxima-ask, proxima-whatsapp]
+cover: proxima-today
+media: [proxima-catalog, proxima-store, proxima-pos, proxima-receipt, proxima-ask, proxima-whatsapp]
 links:
 - { name: proxima.pe, url: "https://proxima.pe/" }
 - { name: "Tienda de ejemplo", url: "https://celulares.proxima.pe/" }
