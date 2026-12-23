@@ -2,16 +2,14 @@
 lang: es
 title: "Sobre mí"
 description: "Luis Farfán, ingeniero de software desde 2013 y fundador de PROXIMA. Trabajó en el INEI, NTT DATA y Encora, y hoy construye sus propios productos en Lima."
-statement: "Soy ingeniero de software desde 2013. He hecho sistemas para el Estado, para empresas y, ahora, para mis propios productos."
+statement: "Soy ingeniero de software desde 2013. He trabajado para el Estado, para empresas de Perú, España y Chile, y ahora también tengo mi propio producto."
 principles:
-- name: "Primero entiendo el problema"
-  text: "Empiezo por una situación concreta, como una venta en el mostrador, y de ahí sale qué construir."
-- name: "Pruebo antes de decir «listo»"
-  text: "Si no pude comprobar algo, lo digo. No es lo mismo que haberlo comprobado."
+- name: "Veo el problema primero"
+  text: "Antes de programar trato de entender cómo pasa en la vida real. Por ejemplo, qué hace el que atiende cuando se va el internet y hay gente esperando para pagar."
+- name: "Lo pruebo de verdad"
+  text: "Una prueba unitaria puede pasar aunque el flujo no funcione. Prefiero usarlo como lo usaría cualquiera."
 - name: "Digo lo que falta"
-  text: "En cada proyecto de este sitio encontrarás una lista de lo que todavía no hace."
-- name: "Uso IA, pero decido yo"
-  text: "Los agentes escriben buena parte del código. Qué se construye y qué se publica es decisión mía."
+  text: "En cada proyecto vas a encontrar qué cosas todavía no hace."
 career:
 - period: "2023–hoy"
   role: "Full Stack Developer"
@@ -35,22 +33,18 @@ career:
   text: "Aplicaciones y APIs del Instituto Nacional de Estadística e Informática del Perú, entre ellas sistemas para el Censo Nacional de 2017."
 ---
 
-Empecé en 2013 en el INEI, el instituto de estadística del Perú, donde trabajé en sistemas para el Censo Nacional de 2017. Desde entonces he trabajado con equipos de Perú, España y Chile.
+Empecé en 2013 en el INEI, haciendo sistemas para el instituto de estadística. Ahí me tocó trabajar en los del Censo Nacional de 2017.
 
-## De programar a diseñar sistemas
+Después entré a Gestyde, en Madrid, donde hice la web, la app y el backend de una plataforma de paquetes turísticos. En NTT DATA me metí más en arquitectura: había una web de ventas enorme y ayudé a separarla para que cada equipo pudiera publicar su parte. En Encora lideré el frontend de un equipo. Hoy trabajo con Zentagroup para CMPC, en aplicaciones internas y servicios en Google Cloud.
 
-En Gestyde, en Madrid, hice la web, la app móvil y el backend de una plataforma de paquetes turísticos. En NTT DATA pasé a la arquitectura: ayudé a dividir una web de ventas muy grande en partes que varios equipos podían publicar por separado.
+## PROXIMA
 
-En Encora lideré el frontend de un equipo. Hoy, con Zentagroup, trabajo para CMPC en aplicaciones internas y servicios en Google Cloud.
+Fundé [PROXIMA](/projects/proxima/) porque los sistemas de ventas que conozco son muy difíciles de entender. Tienen miles de opciones y los negocios terminan usándolos solo para vender y mandar comprobantes a SUNAT. Yo quiero que PROXIMA sea como un amigo que te ayuda con el negocio, y que puedas empezar sin que nadie te capacite.
 
-## Mi propio producto
+## Cómo programo ahora
 
-Fundé [PROXIMA](/projects/proxima/) porque los sistemas de ventas que conozco son muy difíciles de entender. Tienen miles de opciones, y los negocios terminan usándolos solo para vender y emitir comprobantes. Quiero que PROXIMA sea como un amigo que te resuelve las cosas, y que un negocio pueda empezar sin que nadie lo capacite.
+Gran parte del código de PROXIMA lo escriben agentes de IA. Yo decido qué se hace y qué se publica. Así, en ocho meses llegué a tener como veinte proyectos, y todo lo que había alrededor se me desordenó.
 
-## Programar con agentes de IA
+Por eso hice [FORJEN](/projects/forjen/), para que los agentes no me saturen la máquina. [AEGIS](/projects/aegis/) salió porque tenía las claves por todos lados. Con [REIN](/projects/rein/) los agentes revisan el código antes de tocarlo, y [PRISM UI](/projects/prism-ui/) tiene los botones y tablas que uso en mis apps de escritorio.
 
-Construyo PROXIMA con agentes que escriben buena parte del código. En ocho meses llegué a tener unos veinte proyectos, y mi forma de trabajar no aguantó ese ritmo: cinco agentes corrían el CI completo a la vez y mi MacBook no se daba abasto.
-
-Cada herramienta que publico salió de un problema así. [FORJEN](/projects/forjen/) ordena las pruebas y las reglas de todos mis proyectos. [AEGIS](/projects/aegis/) reúne mis claves, que estaban dispersas. [REIN](/projects/rein/) les da a los agentes un método de trabajo, y [PRISM UI](/projects/prism-ui/) es la base visual de las apps de escritorio.
-
-También exploro lo creativo: video en vivo con [MOTIVE](/projects/motive/) y tipografías con [FORMA](/projects/forma/).
+También estoy haciendo [MOTIVE](/projects/motive/), para lives, y [FORMA](/projects/forma/), para crear tipografías.

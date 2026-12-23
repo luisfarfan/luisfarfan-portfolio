@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Antes de PROXIMA, Lucho Ecommerce"
-description: "Una nota sobre el nombre original del proyecto y la decisión de diseñar para todo lo que pasa después de vender."
+description: "PROXIMA se llamaba Lucho Ecommerce. Esto era lo que me preguntaba cuando recién empezaba."
 date: "2026-04-25"
 tags: ["commerce", "product"]
 archive: true
@@ -10,14 +10,12 @@ series: building-proxima
 projects: [proxima]
 ---
 
-En abril de 2026, el proyecto aparecía en mis notas como Lucho Ecommerce. El cambio de nombre a PROXIMA quedó registrado el 29 de abril. Quise conservar esta nota por la pregunta que atravesó ese cambio de nombre.
+En abril de 2026 PROXIMA todavía se llamaba Lucho Ecommerce. Así está en mis notas. El cambio de nombre quedó registrado el 29 de abril.
 
-## La pregunta original
+## Lo que me preguntaba entonces
 
-¿Qué pasa justo después de una venta? Se mueve el stock, puede cambiar lo que muestra la tienda y, si corresponde, hay que emitir un comprobante. Si el pedido llegó por WhatsApp y el pago se hizo en el local, alguien tiene que unir esos hechos para cerrar la operación.
+¿Qué pasa justo después de vender? Baja el stock, puede cambiar lo que se ve en la tienda y, si corresponde, hay que emitir el comprobante. Y si el pedido llegó por WhatsApp pero pagaron en el local, alguien tiene que juntar todo eso.
 
-Esa secuencia me da una manera concreta de describir [PROXIMA](/projects/proxima/). La tienda web importa, y también importa que una venta se pueda seguir después del botón de cobrar. En [La última unidad del inventario](/writing/shared-inventory/) tomé un caso de esa secuencia y lo reduje a dos pedidos que compiten por una sola unidad.
+Eso es lo que hace hoy [PROXIMA](/projects/proxima/). No se queda solo en la tienda web, también se encarga de lo que viene después de cobrar. En [La última unidad del inventario](/writing/shared-inventory/) cuento uno de esos casos, cuando dos personas quieren el mismo producto.
 
-## Alcance de esta nota
-
-La publicación original conserva su fecha. Para ver lo que existe hoy, el [sitio oficial de PROXIMA](https://proxima.pe/) describe el catálogo, la venta y los módulos que los negocios pueden sumar.
+Esta nota es de esa época, por eso le dejé su fecha. Lo que PROXIMA hace ahora está en [proxima.pe](https://proxima.pe/).

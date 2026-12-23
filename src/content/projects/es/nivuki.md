@@ -6,8 +6,8 @@ area: creation
 status: prototype
 group: project
 category: "Mundos 3D interactivos"
-tagline: "Un juego en 3D para lives de TikTok, donde el público participa escribiendo en el chat."
-description: "NIVUKI es un experimento: un juego que ocurre dentro de un live de TikTok. Los personajes viven su propia rutina y, cuando alguien pide algo en el chat, sucede en la escena."
+tagline: "Un juego para lives de TikTok que la gente juega desde el chat."
+description: "Quería probar cómo se hace un juego interactivo dentro de un live. Es un puesto de anticuchos: alguien pide en el chat, aparece un cliente en la cola y Vivi le cocina."
 stack: [Three.js, TypeScript, Godot, GDScript]
 cover: nivuki-demo
 media: []
@@ -16,27 +16,20 @@ facts:
 - { label: Formato, value: "Vertical, para transmisiones en vivo" }
 - { label: Código, value: "Privado" }
 origin:
-- "Quería probar cómo se hace un juego interactivo dentro de un live de TikTok: que la gente no solo mire, sino que juegue desde el chat."
-- "NIVUKI nació como esa prueba."
-problem:
-- "En una transmisión, el público escribe y casi nunca pasa nada. El mensaje sube por la pantalla y desaparece."
-- "Los juegos que responden al chat tienen el problema contrario: cuando nadie escribe, se quedan quietos y aburren."
+- "Quería probar cómo se hace un juego interactivo dentro de un live de TikTok, y que la gente pudiera jugar escribiendo en el chat. NIVUKI es esa prueba."
 solution:
-- "En La Brasita, el puesto de anticuchos del video, un pedido del chat se convierte en un cliente que llega, hace cola y espera mientras Vivi cocina."
-- "Si nadie escribe, el puesto sigue funcionando. Llegan clientes, Vivi cocina y la fila avanza. El chat le suma vida a un mundo que ya la tiene."
+- "En el video se ve La Brasita, un puesto de anticuchos. Cuando alguien pide en el chat, llega un cliente, hace su cola y espera mientras Vivi cocina."
+- "Si nadie escribe, igual siguen llegando clientes, para que el live no se quede parado."
 diagrams:
 - id: nivuki-loop
-  title: "De un mensaje a la escena"
-  text: "Los pedidos llegan desde TikTok, todavía de forma experimental, o desde un simulador que uso para ensayar. La escena los trata igual."
+  title: "Del chat al puesto"
+  text: "Los pedidos pueden venir de TikTok, que todavía es experimental, o de un simulador que uso para probar."
 architecture:
-- name: "El mundo y el chat van por separado"
-  text: "La cocina, la cola y los clientes avanzan solos. El chat solo agrega pedidos, así que si se corta la conexión, la escena sigue."
-- name: "Se puede ensayar"
-  text: "El simulador repite siempre la misma secuencia de pedidos, y así puedo corregir un detalle y volver a verlo."
-- name: "Dos pruebas distintas"
-  text: "La Brasita está hecha con Three.js. Little Burger Club, otra cocina, la estoy explorando en Godot."
+- "La cocina y el chat van por separado. Si se cae la conexión con TikTok, el puesto sigue funcionando."
+- "El simulador repite siempre los mismos pedidos. Así corrijo algo y lo vuelvo a ver igual."
+- "La Brasita está hecha con Three.js. También estoy probando otra cocina, Little Burger Club, en Godot."
 limits:
 - "Es un prototipo y el código no es público."
-- "El video muestra una simulación, sin público real."
+- "Lo del video es una simulación. Todavía no hay gente real jugando."
 - "La conexión con TikTok es experimental."
 ---

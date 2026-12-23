@@ -1,5 +1,5 @@
 ---
 lang: en
 title: "Lab"
-description: "Smaller projects: experiments, utilities and one I have archived."
+description: "Smaller things I made to try something out. One is already archived."
 ---

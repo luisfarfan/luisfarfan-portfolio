@@ -7,12 +7,12 @@ date: "2026-12-22"
 
 ## PROXIMA
 
-Sign-up is open. I'm improving a business's first day: pasting its product list, publishing its store and taking its first payment. You can see an example store at [celulares.proxima.pe](https://celulares.proxima.pe/).
+Sign-up is open. Now I'm improving the first steps, so a new business can paste its product list, publish its store and make its first sale without getting stuck. There's an example store at [celulares.proxima.pe](https://celulares.proxima.pe/).
 
-## Tools for programming with AI
+## My tools
 
-In December I released new versions of [FORJEN](/en/projects/forjen/), [AEGIS](/en/projects/aegis/), [REIN](/en/projects/rein/) and [PRISM UI](/en/projects/prism-ui/). The [changelog](/en/changelog/) says what changed in each one.
+In December I released new versions of [FORJEN](/en/projects/forjen/), [AEGIS](/en/projects/aegis/), [REIN](/en/projects/rein/) and [PRISM UI](/en/projects/prism-ui/). What changed in each one is in the [changelog](/en/changelog/).
 
-## Video and typography
+## FORMA and MOTIVE
 
-In [FORMA](/en/projects/forma/) I'm making typefaces from pictures of alphabets and starting on the visual side of the editor. In [MOTIVE](/en/projects/motive/) I still have to fix a captured window that sometimes freezes when you switch apps. Once that is solved, the beta can come out.
+In [FORMA](/en/projects/forma/) I'm making typefaces from pictures, and I'm only just starting on the editor's window. In [MOTIVE](/en/projects/motive/) there's a bug I still have to fix: a window's picture sometimes freezes when you switch apps. Once that's done, the beta comes out.

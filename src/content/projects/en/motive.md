@@ -6,8 +6,8 @@ area: creation
 status: experimental
 group: project
 category: "Live production"
-tagline: "A live streaming studio that is easy to run, and made for your AI agent to use too."
-description: "MOTIVE is a Mac app for recording and live streaming. It brings scenes, audio, graphics and chat into one studio, and you can run it yourself or ask your AI agent to."
+tagline: "A Mac app for recording and going live."
+description: "I found OBS very complicated to run, and it isn't made for an AI agent to use. In MOTIVE you build your scenes, see the TikTok chat and can ask your agent to switch scenes."
 stack: [Rust, GPUI, GPUI Kit, libobs, VideoToolbox]
 cover: motive-studio
 media: [motive-program, motive-layouts]
@@ -20,50 +20,35 @@ facts:
 - { label: Platform, value: "macOS · Apple silicon" }
 - { label: Video engine, value: "OBS Studio 33.0.1" }
 origin:
-- "I wanted to stream, and I found OBS very complicated to run. It also isn't designed to be controlled by an AI agent, which is how I work every day."
-- "That is how MOTIVE started: a studio an agent can run just as I do. And I wanted it to do more. Chat from TikTok, YouTube and other platforms should arrive in the same app, and anyone should be able to create their own designs and share them."
-problem:
-- "To stream you need one program for the video, another to gather the chats and another for the alerts. You have to learn to set up each one and get them to work together."
-- "And once you're live, you talk, switch scenes, watch the audio and read the comments all at once. An agent could help, but those programs aren't made for one."
+- "OBS was very complicated to run. And I work with AI agents every day, so I wanted a program they could use too."
+- "I also wanted the TikTok and YouTube chat in the same app, and for people to be able to create their own designs and share them. That's what I'm putting together with MOTIVE."
 solution:
-- "MOTIVE puts it all in one app: you build your scenes, see what the audience writes and create your own alerts and titles."
-- "In MOTIVE, you and the agent run the same production. Ask it to “switch to the interview scene” and you see the change in your window right away. It sees what you do, too."
-- "The agent can't read your stream key. Going live to the outside always takes your confirmation in the app."
+- "You and the agent run the same stream. You say “go to the interview” and watch the scene change on your screen. If you move something, it sees that too."
+- "What it can't do is see your stream key or put you live on its own. You always confirm that."
 capabilities:
-- name: "Build scenes"
-  text: "Combine a window, your screen, the camera, text and images. Drag and arrange everything on the canvas."
-- name: "Receive the chat"
-  text: "Messages, follows, likes and gifts from TikTok reach the studio and can trigger an alert. Twitch and YouTube come next."
-- name: "Create your designs"
-  text: "Make your own titles, alerts and countdowns, and save them in a package to share."
-- name: "Mix the audio"
-  text: "Microphone and app sound kept separate, each with its own volume and meter."
-- name: "Horizontal or vertical"
-  text: "Each format has its own layout, up to 1080p and 60 frames per second."
-- name: "Record and stream together"
-  text: "Stop the stream and the recording carries on."
+- "You build scenes by dragging in your screen, a window, the camera, text or images."
+- "You get TikTok messages, likes and gifts, and can use them to trigger an alert."
+- "You can make your own titles, alerts and countdowns."
+- "The microphone and each app's sound have their own volume."
+- "It works for horizontal and vertical video, up to 1080p and 60 frames per second."
+- "If you stop the stream, the recording carries on."
 diagrams:
-- id: "motive-live"
-  title: "The audience enters the studio"
-  text: "What happens in the chat reaches MOTIVE. You read it right there, it can trigger an on-screen alert, and your agent sees it too."
-- id: "motive-engine"
-  title: "Three ways to control it, one studio"
-  text: "The app, the terminal and the agent change the same production. There are no separate versions to fall out of sync."
+- id: motive-live
+  title: "What happens with the chat"
+  text: "What people write reaches MOTIVE. You read it there, it can bring up an alert on screen, and your agent sees it too."
+- id: motive-engine
+  title: "How you control it"
+  text: "You can use the app, the terminal or your agent. All three move the same thing."
 architecture:
-- name: "OBS's engine inside"
-  text: "Capture and mixing use libobs, the engine behind OBS Studio, which has years of use behind it. My part is the app and the controls on top."
-- name: "Native to the Mac"
-  text: "The interface is written in Rust, with no web page inside."
-- name: "If something fails, it tells you"
-  text: "When a microphone or camera disconnects, MOTIVE warns you and waits for your decision. It restarts nothing on its own."
+- "Inside it uses libobs, the same engine as OBS Studio, to capture and mix. I make the app and the controls."
+- "The app is written in Rust. It isn't a web page inside a window."
+- "If the microphone or camera disconnects, it tells you and waits for you to decide what to do."
 verified:
-- name: "An hour without cuts"
-  text: "On November 20, 2026 I tested recording and streaming together for an hour, with a windowed game. Both files came out complete."
-- name: "What is left to solve"
-  text: "Sometimes the picture of a captured window freezes when you switch to another app. That is why there is no beta yet."
+- "On November 20, 2026 I recorded and streamed at the same time for an hour, with a game in a window. Both files came out complete."
+- "What I still have to fix is that a window's picture sometimes freezes when you switch to another app. That's why the beta isn't out yet."
 limits:
-- "It is experimental: you have to compile it from source. I don't recommend it yet for a stream that matters."
-- "Chat works with TikTok, unofficially, and that add-on isn't public yet. The Twitch connection is built, but I haven't tried it on a real channel. YouTube is still to be done."
-- "Designs can already be packaged, but they can't be installed from the app yet."
+- "It's experimental and you have to compile it yourself. I wouldn't use it yet for a stream that matters."
+- "Chat works with TikTok, but not officially, and that part isn't public yet. Twitch is connected, though I haven't tried it on a real channel. YouTube is missing."
+- "Designs can already be packaged, but not installed from the app yet."
 - "It only works on Macs with Apple silicon."
 ---

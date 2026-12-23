@@ -1,18 +1,18 @@
 ---
 lang: es
 title: "Ahora"
-description: "En qué estoy trabajando estos días."
+description: "En qué estoy metido estos días."
 date: "2026-12-22"
 ---
 
 ## PROXIMA
 
-El registro está abierto. Estoy mejorando el primer día de un negocio: que pueda pegar su lista de productos, publicar su tienda y cobrar su primera venta. Puedes ver una tienda de ejemplo en [celulares.proxima.pe](https://celulares.proxima.pe/).
+Ya está abierto el registro. Ahora estoy mejorando los primeros pasos: que un negocio nuevo pueda pegar su lista de productos, publicar su tienda y hacer su primera venta sin trabarse. Si quieres ver una tienda de ejemplo, está en [celulares.proxima.pe](https://celulares.proxima.pe/).
 
-## Herramientas para programar con IA
+## Mis herramientas
 
-En diciembre publiqué versiones nuevas de [FORJEN](/projects/forjen/), [AEGIS](/projects/aegis/), [REIN](/projects/rein/) y [PRISM UI](/projects/prism-ui/). En [Versiones](/changelog/) está qué cambió en cada una.
+En diciembre saqué versiones nuevas de [FORJEN](/projects/forjen/), [AEGIS](/projects/aegis/), [REIN](/projects/rein/) y [PRISM UI](/projects/prism-ui/). Lo que cambió en cada una está en [Versiones](/changelog/).
 
-## Video y tipografía
+## FORMA y MOTIVE
 
-En [FORMA](/projects/forma/) estoy creando tipografías a partir de imágenes de alfabetos y empezando la parte visual del editor. En [MOTIVE](/projects/motive/) falta resolver que la imagen de una ventana a veces se congela al cambiar de app. Cuando eso esté listo, podrá salir la beta.
+En [FORMA](/projects/forma/) estoy creando tipografías a partir de imágenes, y recién empiezo con la ventana del editor. En [MOTIVE](/projects/motive/) hay un error que me falta arreglar: a veces la imagen de una ventana se congela cuando cambias de app. Cuando salga eso, saco la beta.

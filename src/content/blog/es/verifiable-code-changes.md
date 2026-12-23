@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Qué necesito ver antes de aceptar código de un agente"
-description: "Un agente te dice que terminó. Esto es lo que reviso antes de aceptar su cambio."
+description: "Un agente te dice que terminó. Estas son las tres cosas que miro antes de aceptar su cambio."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
 format: note
@@ -9,18 +9,18 @@ series: agentic-engineering
 projects: [rein]
 ---
 
-Cuando un agente dice «listo», lo útil es poder abrir el diff y saber qué comportamiento cambió. Estoy construyendo [REIN](/projects/rein/) alrededor de ese momento. Si la entrega consiste en una lista de archivos y un resumen seguro de sí mismo, la parte más difícil de la revisión todavía está por hacerse.
+Un agente termina y te dice «listo», con un resumen muy seguro de todo lo que hizo. Con el resumen no me alcanza. Hay tres cosas que quiero ver antes, y [REIN](/projects/rein/) lo estoy haciendo para que sea más fácil verlas.
 
-## ¿Qué comportamiento cambió?
+## ¿Qué cambió?
 
-En un editor de escenas, la prueba puede empezar con una situación concreta. El operador cambia una capa, y un agente envía después una edición con la revisión anterior. ¿La edición se rechaza? ¿Queda la capa tal como la dejó el operador? Son preguntas con respuestas observables. «Mejoré la concurrencia» queda abierto a interpretación.
+«Mejoré la concurrencia» no me dice nada. Prefiero un caso. Digamos que en un editor yo muevo una capa y, justo después, el agente manda un cambio que preparó sobre la versión anterior. ¿Se rechaza? ¿La capa se queda donde la puse? Eso sí lo puedo comprobar.
 
-## ¿Qué prueba distingue el resultado?
+## ¿La prueba sirve para eso?
 
-Vale la pena comprobar si la prueba habría fallado antes del cambio. En el ejemplo de la capa, editar desde la interfaz y desde el agente en dos revisiones distintas reproduce el orden del problema. Un test de que el editor abre sirve para otra cosa. Para la entrega pediría el comando, el resultado y el escenario que cubre, de manera que un revisor pueda repetirlo.
+Me fijo si esa prueba habría fallado antes del cambio. Si pasaba igual, no demuestra nada. En el ejemplo de la capa, la prueba tiene que hacer los dos cambios en ese orden. Comprobar que el editor abre no sirve.
 
-## ¿Quién revisó los supuestos?
+También pido el comando y el resultado, para poder correrlo yo.
 
-Si después de la aprobación cambia un archivo revisado, la decisión corresponde a una versión anterior del código. REIN registra el estado al que se refiere la revisión y permite advertir cuando dejó de aplicar. El [ejemplo público de la revisión que caduca](https://github.com/luisfarfan/rein-agentic-kit#how-review-stays-attached-to-the-work) se puede ejecutar con pruebas locales.
+## ¿Lo que se revisó es lo que hay ahora?
 
-El listón que me interesa es sencillo: que una persona que recién llega al cambio pueda decir qué conducta observó, cómo volver a verla y qué queda por resolver.
+Pasa que alguien aprueba un cambio y después se edita uno de los archivos. Esa aprobación era para otro código. REIN guarda qué versión se revisó y avisa cuando ya no es la misma. Hay un [ejemplo](https://github.com/luisfarfan/rein-agentic-kit#how-review-stays-attached-to-the-work) que puedes correr en tu máquina.

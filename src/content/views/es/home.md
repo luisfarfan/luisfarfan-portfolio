@@ -1,23 +1,23 @@
 ---
 lang: es
 title: "Luis Farfán"
-description: "Luis Farfán, ingeniero de software en Lima y fundador de PROXIMA. Conoce mis productos y las herramientas de código abierto que hago para programar con IA."
-statement: "Construyo productos. Y las herramientas para construirlos."
+description: "Soy Luis Farfán, ingeniero de software en Lima. Acá están PROXIMA, mis herramientas para programar con IA y los otros proyectos que estoy haciendo."
+statement: "Hola, soy Luis y hago software en Lima."
 areas:
 - id: "commerce"
   title: "Comercio"
-  text: "El sistema que fundé para que un negocio peruano venda sin complicarse."
+  text: "Un sistema de ventas para negocios del Perú."
 - id: "agents"
   title: "Mis herramientas para programar con IA"
-  text: "Las hice porque las necesitaba. Mis agentes saturaban la computadora, cada proyecto tenía sus propias reglas y mis claves estaban por todos lados. Son de código abierto y puedes usar cada una por separado."
+  text: "Llegué a tener cinco agentes en una misma tarea y mi MacBook no se daba abasto. Encima tenía las claves regadas y cada proyecto con sus propias reglas. De ahí salieron estas herramientas. Están en GitHub y las puedes usar."
 - id: "creation"
-  title: "Video, letras y mundos 3D"
-  text: "Mis proyectos creativos. En MOTIVE y FORMA trabajas junto a un agente de IA y tú tienes la última palabra. En NIVUKI, quien interviene es el público."
+  title: "Video, tipografías y un juego"
+  text: "A estos todavía les falta, pero ya se puede ver de qué van."
 - id: "lab"
   title: "Laboratorio"
-  text: "Proyectos más chicos: experimentos, utilidades y uno que ya archivé."
+  text: "Cosas más chicas que hice para probar. Una ya la archivé."
 ---
 
-Soy Luis Farfán, ingeniero de software en Lima. Fundé [PROXIMA](/projects/proxima/), un sistema de ventas que un negocio puede usar sin que nadie se lo explique.
+Trabajo en esto desde 2013. Fundé [PROXIMA](/projects/proxima/), un sistema para que los negocios del Perú vendan en su local y por internet.
 
-Programo con varios agentes de IA a la vez, tan rápido que mi MacBook no se daba abasto. Para ordenar ese trabajo hice mis propias herramientas, y las publico como código abierto.
+Programo con varios agentes de IA a la vez, y en el camino me fui haciendo mis propias herramientas. También estoy haciendo una app para lives, un programa para crear tipografías y un juego para TikTok.

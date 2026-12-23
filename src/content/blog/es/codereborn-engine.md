@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Antes de preguntarle al modelo, lee el repositorio"
-description: "Lo que CodeReborn puede descubrir con un escaneo local y qué preguntas todavía requieren revisar cómo funciona el sistema."
+description: "Hay cosas de un repositorio que un programa puede ver sin gastar en un modelo de IA. Eso probé en CodeReborn, y hasta acá llegué."
 date: "2026-04-20"
 tags: ["engineering", "ai", "architecture"]
 archive: true
@@ -9,9 +9,9 @@ repositories: [{"name": "CodeReborn Engine", "url": "https://github.com/luisfarf
 series: deep-dives
 ---
 
-Si un repositorio tiene un `package.json` con React, puedo detectarlo sin pedirle a un modelo que lea todo el árbol. Encontrar esa dependencia y saber qué papel cumple son preguntas diferentes. CodeReborn Engine empezó con la primera.
+Si un repositorio tiene un `package.json` con React, no necesito que un modelo de IA lea todo para saberlo. Lo puede ver un programa. Con esa idea empecé CodeReborn Engine.
 
-## Separar detección e interpretación
+## Primero lo que se puede ver sin IA
 
 ```mermaid
 flowchart TD
@@ -22,10 +22,10 @@ flowchart TD
   C --> D[Consulta al modelo]
 ```
 
-El detector usa `@specfy/stack-analyser` para encontrar lenguajes y frameworks. El motor en Python normaliza el resultado, estima el ámbito del proyecto y guarda un informe en PostgreSQL. Ese informe sirve de punto de partida para revisar los archivos que dieron origen a la detección.
+Uso `@specfy/stack-analyser` para detectar los lenguajes y los frameworks. Después, un motor en Python ordena el resultado, calcula más o menos de qué tamaño es el proyecto y guarda un informe en PostgreSQL.
 
-Por ejemplo, ver React y FastAPI en un monorepo ayuda a ubicar qué revisar primero. Todavía queda por comprobar si ese frontend llama a esa API o si son dos aplicaciones independientes. Para contestar eso miraría los puntos de entrada, las llamadas del cliente y las pruebas que ejercitan el contrato.
+Eso no responde todo. Si en un monorepo aparecen React y FastAPI, sé por dónde empezar a mirar, pero no sé si ese frontend usa esa API o si son dos cosas separadas. Para eso hay que ver los puntos de entrada, las llamadas y las pruebas.
 
-## Estado del trabajo
+## En qué quedó
 
-El [repositorio archivado](https://github.com/luisfarfan/codereborn-engine#-pipeline-status) dejó el detector implementado. El mapa de sistemas y el análisis de deuda quedaron como ideas de la siguiente etapa. La decisión que conservaría para otra herramienta es empezar por una pregunta barata y repetible. Cada hallazgo concreto le da a la revisión posterior un lugar por donde entrar.
+El [repositorio está archivado](https://github.com/luisfarfan/codereborn-engine#-pipeline-status). El detector quedó hecho. El mapa de sistemas y el análisis de deuda técnica se quedaron en ideas. Si hiciera otra herramienta parecida, empezaría igual: primero lo barato y repetible, y después el modelo.

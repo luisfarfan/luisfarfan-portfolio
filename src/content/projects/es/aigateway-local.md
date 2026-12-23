@@ -6,8 +6,8 @@ area: lab
 status: experimental
 group: lab
 category: "IA local"
-tagline: "Pone en fila las tareas de IA de tu computadora para que no la saturen."
-description: "aigateway-local es un servicio para usar modelos de IA instalados en tu propia máquina. Tus programas le envían tareas de texto, audio, imagen o video, y él decide cuándo corre cada una."
+tagline: "Hace esperar su turno a los modelos de IA que corren en tu computadora."
+description: "Si le pides a tu computadora un audio, una imagen y un texto a la vez, se pone lentísima o se cae. Con aigateway-local cada cosa espera su turno."
 stack: [Python, FastAPI, PostgreSQL, Redis]
 media: []
 links:
@@ -15,16 +15,14 @@ links:
 facts:
 - { label: API, value: "Compatible con OpenAI" }
 problem:
-- "Si en tu computadora pides a la vez transcribir un audio, generar una imagen y responder una pregunta, los tres modelos pelean por la misma memoria de video. Todo se vuelve lento o se cae."
+- "Cuando corres varios modelos de IA en tu propia máquina, todos quieren la misma memoria de video. Si transcribes un audio mientras generas una imagen, todo se pone lento o se cae."
 solution:
-- "aigateway-local recibe todas las tareas y las pone en cola según su prioridad. Por ejemplo, puede permitir una sola imagen a la vez. Tu programa no se queda esperando: ve el avance en vivo y recoge el resultado cuando está listo."
-- "Si cambias un modelo por otro, lo cambias aquí una vez. Tus programas no se enteran."
+- "Tus programas le mandan las tareas y aigateway-local las pone en cola según la prioridad. Le puedes decir, por ejemplo, que haga una sola imagen a la vez. Mientras tanto ves el avance y recoges el resultado cuando está."
+- "Si cambias de modelo, lo cambias solo aquí."
 architecture:
-- name: "Compatible con OpenAI"
-  text: "Un programa hecho para la API de OpenAI puede apuntar a tu máquina con pocos cambios."
-- name: "Los resultados se guardan"
-  text: "Los archivos generados quedan disponibles para recogerlos más tarde."
+- "Es compatible con la API de OpenAI, así que un programa hecho para OpenAI puede usarlo con pocos cambios."
+- "Los archivos que genera se quedan guardados para recogerlos después."
 limits:
-- "Es un experimento que tienes que instalar y mantener tú."
-- "El repositorio todavía no declara una licencia."
+- "Es un experimento, y lo tienes que instalar y mantener tú."
+- "El repositorio todavía no tiene licencia."
 ---

@@ -5,7 +5,6 @@ import { dateLabel, entryPath, href, media, slug, type Locale } from '../lib/con
 import Arrow from './Arrow.astro';
 import Diagram from './Diagram.astro';
 import EntryList from './EntryList.astro';
-import ExitCodes from './ExitCodes.astro';
 import Media from './Media.astro';
 
 interface Props {
@@ -19,9 +18,9 @@ const t = ui[lang];
 const { Content } = await render(entry);
 const cover = data.cover ? await media(data.cover) : undefined;
 const portrait = !!cover && cover.height > cover.width;
-// Two projects show something other than a capture: REIN its exit codes, FORMA a picture and the typeface made from it.
+// FORMA shows a picture and the typeface made from it instead of a capture.
 const specimens = id === 'forma' ? data.media.slice(0, 2) : [];
-const flat = id === 'rein' || specimens.length > 0;
+const flat = specimens.length > 0;
 const gallery = data.media.filter((item) => item !== data.cover && !specimens.includes(item));
 const releases = updates.filter((update) => update.data.project === id).slice(0, 4);
 const posts = writing.filter((post) => post.data.projects.includes(id)).slice(0, 3);
@@ -35,7 +34,8 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       <div class="case-intro">
         <a class="back" href={href(lang, index)}><Arrow kind="back" /> {t.nav[index]}</a>
         <h1>{data.title}</h1>
-        <p class="case-deck">{data.description}</p>
+        <p class="case-deck">{data.tagline}</p>
+        <p class="case-lead">{data.description}</p>
         <dl class="case-facts">
           <div><dt>{lang === 'es' ? 'Estado' : 'Status'}</dt><dd>{t.status[data.status]}</dd></div>
           {data.facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -45,8 +45,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
         </p>}
       </div>
       {cover ? <div class="case-cover"><Media id={data.cover!} lang={lang} descriptive priority /></div>
-        : specimens.length ? <div class="case-cover case-cover-flat specimens">{specimens.map((item) => <Media id={item} lang={lang} caption priority />)}</div>
-        : id === 'rein' && <div class="case-cover case-cover-flat"><ExitCodes lang={lang} /></div>}
+        : specimens.length > 0 && <div class="case-cover case-cover-flat specimens">{specimens.map((item) => <Media id={item} lang={lang} caption priority />)}</div>}
     </div>
   </header>
 
@@ -70,23 +69,18 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       </ol>
     </section>}
 
-    <section class="case-ps">
+    {data.problem.length > 0 && <section class="case-origin">
+      <h2>{t.problem}</h2>
+      <div>{data.problem.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>}
+
+    <section class="case-origin">
+      <h2>{t.solution}</h2>
       <div>
-        <h2>{t.problem}</h2>
-        {data.problem.map((paragraph) => <p set:html={paragraph} />)}
-      </div>
-      <div>
-        <h2>{t.solution}</h2>
         {data.solution.map((paragraph) => <p set:html={paragraph} />)}
+        {data.capabilities.length > 0 && <ul class="case-list">{data.capabilities.map((item) => <li set:html={item} />)}</ul>}
       </div>
     </section>
-
-    {data.capabilities.length > 0 && <section class="case-section">
-      <h2>{t.capabilities}</h2>
-      <dl class="case-caps">
-        {data.capabilities.map(({ name, text }) => <div><dt>{name}</dt><dd set:html={text} /></div>)}
-      </dl>
-    </section>}
 
     {data.diagrams.length > 0 && <section class="case-section case-how">
       <h2>{t.how}</h2>
@@ -103,24 +97,17 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       </div>
     </section>}
 
-    <section class="case-section">
+    <section class="case-section case-origin case-notes">
       <h2>{t.architecture}</h2>
-      <dl class="case-rows">
-        {data.architecture.map(({ name, text }) => <div><dt>{name}</dt><dd set:html={text} /></div>)}
-      </dl>
+      <div>{data.architecture.map((paragraph) => <p set:html={paragraph} />)}</div>
     </section>
-
-    {(data.verified.length > 0 || data.limits.length > 0) && <section class="case-section case-evidence">
-      {data.verified.length > 0 && <div>
-        <h2>{t.verified}</h2>
-        <dl class="case-verified">
-          {data.verified.map(({ name, text }) => <div><dt>{name}</dt><dd set:html={text} /></div>)}
-        </dl>
-      </div>}
-      {data.limits.length > 0 && <div>
-        <h2>{t.limits}</h2>
-        <ul class="case-limits">{data.limits.map((limit) => <li set:html={limit} />)}</ul>
-      </div>}
+    {data.verified.length > 0 && <section class="case-origin case-notes">
+      <h2>{t.verified}</h2>
+      <div>{data.verified.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>}
+    {data.limits.length > 0 && <section class="case-origin case-notes">
+      <h2>{t.limits}</h2>
+      <ul class="case-list">{data.limits.map((limit) => <li set:html={limit} />)}</ul>
     </section>}
 
     {entry.body?.trim() && <section class="case-section case-story prose"><Content /></section>}

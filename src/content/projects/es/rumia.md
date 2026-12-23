@@ -6,8 +6,8 @@ area: lab
 status: experimental
 group: lab
 category: "Conocimiento personal"
-tagline: "Para volver a encontrar todo eso que guardas en redes y nunca vuelves a ver."
-description: "Rumia es una memoria personal. Le envías enlaces, videos, imágenes o notas de voz por Telegram, extrae lo que dicen y te deja buscarlos después con tus propias palabras."
+tagline: "Para encontrar todo eso que guardas en redes y nunca ves."
+description: "Veía algo bueno en TikTok o Instagram, me lo mandaba a mi WhatsApp para otro día y nunca lo veía. A Rumia se lo mandas por Telegram y después lo buscas con tus palabras."
 stack: [Python, Next.js, PostgreSQL, Whisper]
 media: []
 links:
@@ -15,19 +15,16 @@ links:
 facts:
 - { label: Entrada, value: "Un bot de Telegram" }
 origin:
-- "Veía algo bueno en TikTok, Instagram u otra red y me lo mandaba a mi propio WhatsApp para verlo otro día. Ese otro día nunca llegaba."
-- "Se me iban juntando enlaces que ya ni recordaba. Rumia nació para organizar todo eso que apuntaba y me olvidaba de ver."
-problem:
-- "Guardar es fácil. Lo difícil es volver. Semanas después recuerdas la idea, pero no dónde la viste, y en tu chat hay cien enlaces que no dicen qué tienen dentro."
+- "Veía algo bueno en TikTok, Instagram o donde sea y me lo mandaba a mi propio WhatsApp para verlo otro día. Pero nunca lo veía. Se iban juntando los enlaces y después ya ni me acordaba de qué eran."
+- "Hice Rumia para organizar todo eso que apuntaba y me olvidaba de ver."
 solution:
-- "Rumia lee el contenido por ti. De un video transcribe el audio y el texto que aparece en pantalla, y de un artículo saca el texto limpio. Después puedes buscar «esa receta con palta» y encontrarla aunque el título no lo mencione."
-- "Cada resultado conserva el enlace original. El resumen lo escribe una IA, así que conviene revisar la fuente antes de citarlo."
+- "Le mandas un enlace, un video, una imagen o una nota de voz por Telegram. Si es un video, saca lo que dicen y lo que sale escrito en pantalla. Si es un artículo, saca el texto."
+- "Después buscas algo como «esa receta con palta» y te aparece, aunque el título no lo diga. Siempre guarda el enlace original."
 architecture:
-- name: "Un tratamiento para cada tipo de enlace"
-  text: "De YouTube, TikTok y Vimeo procesa el video. De Instagram, X y Threads solo alcanza a leer la vista previa. Nunca te pide iniciar sesión."
-- name: "Busca por significado"
-  text: "Compara ideas y no palabras exactas, en español y en inglés."
+- "Busca por significado, así que no tienes que acordarte de la palabra exacta. Funciona en español y en inglés."
+- "De YouTube, TikTok y Vimeo procesa el video. De Instagram, X y Threads solo llega a leer la vista previa. Nunca te pide tu cuenta."
+- "El resumen lo escribe una IA y se puede equivocar. Si vas a citar algo, mira la fuente."
 limits:
-- "Para usarla hay que instalar y configurar varios servicios."
-- "Guarda los PDF, pero todavía no los lee. Reddit no funciona."
+- "Para usarla tienes que instalar y configurar varios servicios."
+- "Guarda los PDF, pero todavía no los lee. Con Reddit no funciona."
 ---

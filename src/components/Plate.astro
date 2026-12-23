@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
 import { entryPath, href, media, slug, version, type Locale } from '../lib/content';
 import Arrow from './Arrow.astro';
-import ExitCodes from './ExitCodes.astro';
 import Media from './Media.astro';
 
 interface Props {
@@ -25,12 +24,14 @@ const still = cover?.kind === 'video' ? cover.poster : data.cover;
   <div class="plate-copy">
     <Heading class="plate-name"><a href={href(lang, entryPath(project))}>{data.title}</a></Heading>
     <p class="plate-tagline">{data.tagline}</p>
-    {variant !== 'portrait' && <p class="plate-text">{data.description}</p>}
+    <p class="plate-text">{data.description}</p>
     <p class="plate-meta"><span>{t.status[data.status]}</span>{release && <span class="num">{release}</span>}</p>
     <p class="plate-link" aria-hidden="true">{t.readCase} <Arrow /></p>
   </div>
   <div class="plate-art">
-    {id === 'rein' ? <ExitCodes lang={lang} />
+    {data.versions.length > 0 ? <ol class="clean plate-versions">
+        {data.versions.map(({ name, date, short }) => <li><strong>{name}</strong><span class="plate-version-date">{date}</span><span>{short}</span></li>)}
+      </ol>
       : art.length ? <div class="specimens">{art.map((item) => <Media id={item} lang={lang} />)}</div>
       : still && <Media id={still} lang={lang} priority={priority} />}
   </div>

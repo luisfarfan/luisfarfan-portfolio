@@ -3,32 +3,6 @@ import { t, type DiagramSpec } from './types';
 // Canvas units are CSS pixels at full width. Lay nodes out on a 10-unit grid and keep
 // 40 units or more between columns, so an edge label has room to sit on its line.
 
-const toolchain: DiagramSpec = {
-  width: 1040, height: 330,
-  description: t(
-    'Una persona les da una tarea a sus agentes. Los agentes siguen el método de REIN y usan otros servicios a través de AEGIS, que nunca les muestra las claves. FORJEN ordena las pruebas y revisa cada cambio. PRISM UI es la interfaz de las apps de FORJEN y AEGIS. Así se construye PROXIMA.',
-    'A person gives their agents a task. The agents follow REIN’s method and use other services through AEGIS, which never shows them the keys. FORJEN queues the tests and checks each change. PRISM UI is the interface of the FORJEN and AEGIS apps. PROXIMA is built this way.',
-  ),
-  nodes: [
-    { id: 'you', x: 20, y: 30, w: 170, h: 64, kind: 'actor', title: t('Tú', 'You'), sub: t('decides y apruebas', 'decide and approve') },
-    { id: 'agents', x: 20, y: 226, w: 170, h: 64, kind: 'actor', title: t('Agentes', 'Agents'), sub: t('Claude Code · Codex', 'Claude Code · Codex') },
-    { id: 'rein', x: 280, y: 20, w: 210, h: 84, title: t('REIN', 'REIN'), sub: t('cómo trabajan: mirar,\nplanificar, comprobar', 'how they work: look,\nplan, check') },
-    { id: 'forjen', x: 580, y: 20, w: 210, h: 84, title: t('FORJEN', 'FORJEN'), sub: t('ordena las pruebas y\nrevisa cada cambio', 'queues the tests and\nchecks each change') },
-    { id: 'aegis', x: 280, y: 216, w: 210, h: 84, title: t('AEGIS', 'AEGIS'), sub: t('usa tus claves sin\nmostrárselas al agente', 'uses your keys without\nshowing the agent') },
-    { id: 'prism', x: 580, y: 216, w: 210, h: 84, title: t('PRISM UI', 'PRISM UI'), sub: t('la interfaz de las apps\nde FORJEN y AEGIS', 'the interface of the\nFORJEN and AEGIS apps') },
-    { id: 'proxima', x: 870, y: 110, w: 150, h: 100, kind: 'core', title: t('PROXIMA', 'PROXIMA'), sub: t('el producto que\nconstruyo así', 'the product I\nbuild this way') },
-  ],
-  edges: [
-    { from: 'you', to: 'agents', label: t('una tarea', 'a task') },
-    { from: 'agents', to: 'rein', fromSide: 'right', toSide: 'left', fromShift: -14, toShift: 14 },
-    { from: 'agents', to: 'aegis', fromSide: 'right', toSide: 'left', fromShift: 14, toShift: 14, label: t('usa', 'uses') },
-    { from: 'rein', to: 'forjen', label: t('el cambio', 'the change') },
-    { from: 'prism', to: 'forjen', dashed: true, fromSide: 'top', toSide: 'bottom' },
-    { from: 'prism', to: 'aegis', dashed: true },
-    { from: 'forjen', to: 'proxima', fromSide: 'right', toSide: 'top' },
-  ],
-};
-
 const proximaPlatform: DiagramSpec = {
   width: 960, height: 470,
   description: t(
@@ -348,7 +322,6 @@ const nivukiLoop: DiagramSpec = {
 };
 
 export const diagrams = {
-  toolchain,
   'proxima-platform': proximaPlatform,
   'proxima-offline': proximaOffline,
   'forjen-queue': forjenQueue,

@@ -6,8 +6,8 @@ area: agents
 status: open-source
 group: project
 category: "Ingeniería con agentes"
-tagline: "Reúne tus claves y deja que tus agentes de IA las usen sin verlas."
-description: "AEGIS encuentra las claves que tienes repartidas en tus proyectos, las guarda cifradas en tu computadora y deja que tus agentes de IA las usen sin mostrárselas."
+tagline: "Para que tus agentes de IA usen tus claves sin llegar a verlas."
+description: "Tenía un montón de contraseñas y claves regadas entre mis proyectos, y mis agentes no podían usarlas. AEGIS las junta, las guarda cifradas en tu computadora y hace la llamada por el agente."
 stack: [Rust, GPUI, PRISM UI, MCP, age]
 cover: aegis-overview
 media: [aegis-secrets, aegis-graph, aegis-agents, aegis-audit]
@@ -20,46 +20,31 @@ facts:
 - { label: Plataformas, value: "macOS · Linux" }
 - { label: Auditoría externa, value: "Todavía no" }
 origin:
-- "Tenía muchísimos <code>.env</code>, claves y contraseñas dispersos entre mis proyectos, sin un lugar donde verlos juntos."
-- "Y mis agentes no podían acceder a ellos. Podían escribir el código para conectarse a un servicio, pero no usarlo. Necesitaba darles acceso sin entregarles las claves, y por eso hice AEGIS."
-problem:
-- "Un agente sin la clave se queda a mitad del trabajo. La salida fácil es pegársela en el chat o dejar que abra el <code>.env</code>. Pero entonces queda escrita en la conversación y ya no controlas dónde termina."
-- "Un gestor de contraseñas tampoco lo resuelve: protege la clave hasta que alguien la pide, y entonces la entrega."
+- "Tenía muchísimos <code>.env</code>, claves y contraseñas por todos lados, y ningún sitio donde verlos juntos."
+- "Encima, mis agentes no podían usarlos. Me escribían el código para conectarse a un servicio y ahí se quedaban, porque les faltaba la clave. Y si la pegas en el chat, queda escrita en la conversación y ya no sabes a dónde va a parar. Por eso hice AEGIS."
 solution:
-- "Primero, AEGIS busca en las carpetas que le indiques y te muestra qué claves tienes, dónde están y cuáles aparecen repetidas o sin proteger."
-- "Después, el agente ya no pide la clave, pide la acción: «consulta los pagos de hoy en este servicio». AEGIS revisa si tiene permiso, agrega la clave, hace la llamada y le devuelve solo la respuesta. Si la clave aparece ahí, la borra."
+- "Primero le dices en qué carpetas buscar y te muestra qué claves tienes, dónde están y cuáles se repiten."
+- "Después, cuando un agente necesita algo, se lo pide a AEGIS. Por ejemplo: «consulta los pagos de hoy». AEGIS ve si le diste permiso, pone la clave, hace la llamada y le pasa la respuesta. Si la clave viene en la respuesta, la borra antes."
 capabilities:
-- name: "Encuentra tus claves"
-  text: "Revisa archivos <code>.env</code>, Docker Compose, GitHub Actions, Terraform y otros. Anota nombres y ubicaciones, no valores."
-- name: "Señala los problemas"
-  text: "Claves repetidas con distinto nombre, referencias que no llevan a nada y contraseñas a la vista."
-- name: "Las guarda cifradas"
-  text: "En tu computadora. Importarlas no modifica tus archivos originales."
-- name: "Pide tu permiso"
-  text: "Todo está bloqueado hasta que lo autorizas. Puedes aprobar una sola acción y quitar el acceso cuando quieras."
-- name: "Deja registro de todo"
-  text: "Cada llamada queda anotada en un historial que delata si alguien lo altera."
-- name: "Tiene app de escritorio"
-  text: "AEGIS Studio muestra tus claves, quién las usa y qué pidió cada agente."
+- "Busca en archivos <code>.env</code>, Docker Compose, GitHub Actions, Terraform y otros."
+- "Tus archivos originales no los toca."
+- "Todo empieza bloqueado. Tú decides qué puede hacer cada agente y le quitas el permiso cuando quieras."
+- "Cada llamada queda anotada, y si alguien cambia ese historial, se nota."
+- "Tiene una app de escritorio para ver tus claves y qué pidió cada agente."
 diagrams:
 - id: aegis-gateway
-  title: "Cómo se usa una clave sin verla"
-  text: "El agente habla con AEGIS y no con el servicio. Entre las herramientas que recibe no existe ninguna para leer una clave."
+  title: "Cómo usa una clave el agente"
+  text: "El agente habla solo con AEGIS, y AEGIS no tiene ninguna función para mostrarle una clave."
 architecture:
-- name: "Todo queda en tu máquina"
-  text: "No hay una cuenta ni un servidor de AEGIS. También lee configuraciones de AWS, GitHub y Cloudflare, sin escribir claves en ellas."
-- name: "No depende de que el agente se porte bien"
-  text: "El agente no puede darse permisos, aprobar su propia solicitud ni elegir a qué dirección se envía la clave."
-- name: "Dos niveles de protección"
-  text: "En el modo simple, un agente con acceso a la terminal podría llegar a los archivos de AEGIS. En el modo estricto corre con otro usuario y el sistema operativo se lo impide."
+- "Todo se queda en tu computadora. No hay que crear una cuenta ni existe un servidor de AEGIS."
+- "Puede leer configuraciones de AWS, GitHub y Cloudflare, pero no escribe claves ahí."
+- "Hay dos modos. En el simple, un agente que tenga acceso a la terminal podría llegar a los archivos de AEGIS. En el estricto, AEGIS corre con otro usuario y el sistema operativo no lo deja entrar."
 verified:
-- name: "Buscando fugas"
-  text: "Para la versión 2.3.0 planté 626 claves falsas y las busqué en los registros, los respaldos y las conversaciones. No apareció ninguna."
-- name: "Casi no se nota"
-  text: "En las mediciones de la versión 1.1.0 agregaba cerca de un milisegundo a cada llamada."
+- "Para la versión 2.3.0 puse 626 claves falsas y las busqué después en los registros, los respaldos y las conversaciones. No se filtró ninguna."
+- "Cuando medí la versión 1.1.0, le sumaba más o menos un milisegundo a cada llamada."
 limits:
-- "<strong>Ninguna empresa externa ha auditado su seguridad.</strong> Hasta que eso pase, no debería ser la única protección de claves críticas."
-- "Si un servicio devuelve la clave transformada, AEGIS podría no reconocerla y no la borraría."
-- "El modo estricto está comprobado en Linux. En Mac sigue pendiente."
-- "Las conexiones con AWS, GitHub y similares se probaron con simuladores, no con cuentas reales."
+- "<strong>Ninguna empresa externa ha auditado su seguridad.</strong> Si tienes claves muy delicadas, no lo uses como única protección."
+- "Si un servicio devuelve la clave cambiada de alguna forma, puede que AEGIS no la reconozca y no la borre."
+- "El modo estricto está comprobado en Linux. En Mac todavía falta."
+- "AWS, GitHub y los demás los probé con simuladores, todavía no con cuentas reales."
 ---

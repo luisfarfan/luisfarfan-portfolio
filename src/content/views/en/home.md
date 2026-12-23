@@ -1,23 +1,23 @@
 ---
 lang: en
 title: "Luis Farfán"
-description: "Luis Farfán, software engineer in Lima and founder of PROXIMA. See my products and the open source tools I make for programming with AI."
-statement: "I build products. And the tools to build them."
+description: "I'm Luis Farfán, a software engineer in Lima. Here you'll find PROXIMA, my tools for programming with AI and the other projects I'm working on."
+statement: "Hi, I'm Luis and I make software in Lima."
 areas:
 - id: "commerce"
   title: "Commerce"
-  text: "The system I founded so a Peruvian business can sell without the hassle."
+  text: "A sales system for businesses in Peru."
 - id: "agents"
   title: "My tools for programming with AI"
-  text: "I made them because I needed them. My agents overloaded the computer, every project had its own rules and my keys were all over the place. They are open source and each one works on its own."
+  text: "I got to the point of having five agents on one task, and my MacBook couldn't keep up. On top of that, my keys were all over the place and every project had its own rules. That's where these tools came from. They're on GitHub and you can use them."
 - id: "creation"
-  title: "Video, letters and 3D worlds"
-  text: "My creative projects. In MOTIVE and FORMA you work alongside an AI agent and have the last word. In NIVUKI, the audience is the one that steps in."
+  title: "Video, typefaces and a game"
+  text: "These still need work, but you can already see what they're about."
 - id: "lab"
   title: "Lab"
-  text: "Smaller projects: experiments, utilities and one I have archived."
+  text: "Smaller things I made to try something out. One is already archived."
 ---
 
-I'm Luis Farfán, a software engineer in Lima. I founded [PROXIMA](/en/projects/proxima/), a sales system a business can use without anyone explaining it.
+I've been doing this since 2013. I founded [PROXIMA](/en/projects/proxima/), a system for businesses in Peru to sell in their shop and online.
 
-I program with several AI agents at once, so fast that my MacBook couldn't keep up. To bring order to that work I made my own tools, and I publish them as open source.
+I program with several AI agents at once, and along the way I ended up making my own tools. I'm also making an app for going live, a program for creating typefaces and a game for TikTok.

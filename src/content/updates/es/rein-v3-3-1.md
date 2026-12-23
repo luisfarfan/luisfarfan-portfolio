@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "REIN 3.3.1"
-description: "Corrige un error al revisar cambios pequeños: daba por suficientes unas pruebas que el revisor todavía necesitaba ampliar."
+description: "Arreglé un error en los cambios chicos: daba por suficientes unas pruebas que el revisor todavía tenía que ampliar."
 date: 2026-12-12
 project: rein
 kind: release

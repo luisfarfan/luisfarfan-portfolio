@@ -6,8 +6,8 @@ area: creation
 status: experimental
 group: project
 category: "Producción en directo"
-tagline: "Un estudio para transmitir en vivo, fácil de usar y pensado también para tu agente de IA."
-description: "MOTIVE es una app de Mac para grabar y transmitir en vivo. Reúne las escenas, el audio, los gráficos y el chat en un solo estudio, y lo manejas tú o se lo pides a tu agente de IA."
+tagline: "Una app de Mac para grabar y hacer lives."
+description: "OBS me pareció muy complicado de manejar, y no está hecho para que lo use un agente de IA. En MOTIVE armas tus escenas, ves el chat de TikTok y le puedes pedir a tu agente que cambie de escena."
 stack: [Rust, GPUI, GPUI Kit, libobs, VideoToolbox]
 cover: motive-studio
 media: [motive-program, motive-layouts]
@@ -20,50 +20,35 @@ facts:
 - { label: Plataforma, value: "macOS · Apple silicon" }
 - { label: Motor de video, value: "OBS Studio 33.0.1" }
 origin:
-- "Quería transmitir y OBS me resultaba muy complicado de manejar. Tampoco está pensado para que lo controle un agente de IA, que es como yo trabajo todos los días."
-- "Así nació MOTIVE: un estudio que un agente pueda manejar igual que yo. Y quise que fuera más completo. Que el chat de TikTok, YouTube y otras plataformas llegue a la misma app, y que cualquiera pueda crear sus diseños y compartirlos."
-problem:
-- "Para transmitir necesitas un programa para el video, otro para juntar los chats y otro para las alertas. Tienes que aprender a configurar cada uno y lograr que funcionen juntos."
-- "Y ya en vivo, hablas, cambias de escena, cuidas el audio y lees los comentarios a la vez. Un agente podría ayudarte, pero esos programas no están hechos para él."
+- "OBS era muy complicado de manejar. Y yo trabajo todos los días con agentes de IA, así que quería un programa que ellos también pudieran usar."
+- "También quería tener el chat de TikTok y YouTube en la misma app, y que cada uno pudiera crear sus propios diseños y compartirlos. Eso es lo que estoy armando con MOTIVE."
 solution:
-- "MOTIVE junta todo en una sola app: armas tus escenas, ves lo que escribe el público y creas tus propias alertas y rótulos."
-- "En MOTIVE, el agente y tú manejan la misma producción. Si le pides «pasa a la escena de la entrevista», ves el cambio en tu ventana al instante. Y lo que haces tú, él también lo ve."
-- "El agente no puede leer tu clave de transmisión. Para salir en vivo hacia fuera, siempre tienes que confirmarlo tú en la app."
+- "Tú y el agente manejan la misma transmisión. Le dices «pasa a la entrevista» y ves cómo cambia la escena en tu pantalla. Si tú mueves algo, él también lo ve."
+- "Lo que no puede hacer es ver tu clave de transmisión ni ponerte en vivo por su cuenta. Eso siempre lo confirmas tú."
 capabilities:
-- name: "Arma escenas"
-  text: "Combina una ventana, tu pantalla, la cámara, textos e imágenes. Arrastra y ordena todo sobre el lienzo."
-- name: "Recibe el chat"
-  text: "Los mensajes, seguidores, likes y regalos de TikTok llegan al estudio y pueden activar una alerta. Twitch y YouTube vienen después."
-- name: "Crea tus diseños"
-  text: "Haz tus propios rótulos, alertas y cuentas regresivas, y guárdalos en un paquete para compartirlos."
-- name: "Mezcla el audio"
-  text: "Micrófono y sonido de las apps por separado, cada uno con su volumen y su medidor."
-- name: "Horizontal o vertical"
-  text: "Cada formato tiene su propia composición, hasta 1080p y 60 cuadros por segundo."
-- name: "Graba y transmite a la vez"
-  text: "Si detienes la transmisión, la grabación sigue."
+- "Armas las escenas arrastrando tu pantalla, una ventana, la cámara, textos o imágenes."
+- "Te llegan los mensajes, likes y regalos de TikTok, y con ellos puedes lanzar una alerta."
+- "Puedes crear tus rótulos, alertas y cuentas regresivas."
+- "El micrófono y el sonido de cada app tienen su propio volumen."
+- "Sirve para video horizontal y vertical, hasta 1080p y 60 cuadros por segundo."
+- "Si cortas la transmisión, la grabación sigue."
 diagrams:
-- id: "motive-live"
-  title: "El público entra al estudio"
-  text: "Lo que pasa en el chat llega a MOTIVE. Tú lo lees ahí mismo, puede activar una alerta en pantalla y tu agente también lo ve."
-- id: "motive-engine"
-  title: "Tres formas de controlarlo, un solo estudio"
-  text: "La app, la terminal y el agente cambian la misma producción. No hay versiones distintas que puedan desincronizarse."
+- id: motive-live
+  title: "Qué pasa con el chat"
+  text: "Lo que escribe la gente te llega a MOTIVE. Lo lees ahí, puede salir una alerta en pantalla y tu agente también lo ve."
+- id: motive-engine
+  title: "Cómo se controla"
+  text: "Puedes usar la app, la terminal o tu agente. Los tres mueven lo mismo."
 architecture:
-- name: "El motor de OBS por dentro"
-  text: "La captura y la mezcla usan libobs, el motor de OBS Studio, que lleva años en uso. Lo mío es la app y el control por encima."
-- name: "Nativa de Mac"
-  text: "La interfaz está hecha en Rust, sin una página web por dentro."
-- name: "Si algo falla, te lo dice"
-  text: "Cuando se desconecta un micrófono o una cámara, MOTIVE avisa y espera tu decisión. No reinicia nada por su cuenta."
+- "Por dentro usa libobs, el mismo motor de OBS Studio, para capturar y mezclar. Yo hago la app y los controles."
+- "La app está hecha en Rust, no es una página web metida en una ventana."
+- "Si se desconecta el micrófono o la cámara, te avisa y espera a que decidas qué hacer."
 verified:
-- name: "Una hora sin cortes"
-  text: "El 20 de noviembre de 2026 probé grabar y transmitir a la vez durante una hora, con un juego en ventana. Los dos archivos quedaron completos."
-- name: "Lo que falta resolver"
-  text: "A veces la imagen de una ventana capturada se congela cuando cambias a otra app. Por eso todavía no publico una beta."
+- "El 20 de noviembre de 2026 grabé y transmití a la vez durante una hora, con un juego en ventana. Los dos archivos salieron completos."
+- "Lo que me falta arreglar es que a veces la imagen de una ventana se congela cuando cambias a otra app. Por eso todavía no saco la beta."
 limits:
-- "Es experimental: hay que compilarla desde el código. No la recomiendo todavía para una transmisión importante."
-- "El chat funciona con TikTok, de forma no oficial, y ese complemento aún no es público. La conexión con Twitch está hecha, pero no la he probado en un canal real. La de YouTube falta hacerla."
+- "Es experimental y tienes que compilarla tú. Para una transmisión importante todavía no la usaría."
+- "El chat funciona con TikTok, pero no de forma oficial, y esa parte aún no es pública. Twitch ya está conectado, aunque no lo he probado en un canal real. YouTube falta."
 - "Los diseños ya se pueden empaquetar, pero todavía no se instalan desde la app."
-- "Funciona solo en Mac con Apple silicon."
+- "Solo funciona en Mac con Apple silicon."
 ---

@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "cicd v0.1.0"
-description: "Primera versión: cinco acciones para preparar Rust, guardar archivos, revisar dependencias y reintentar trabajos que nunca arrancaron."
+description: "La primera versión, con cinco acciones: preparar Rust, guardar archivos, revisar dependencias y relanzar trabajos que no arrancaron."
 date: 2026-12-13
 project: cicd
 kind: release

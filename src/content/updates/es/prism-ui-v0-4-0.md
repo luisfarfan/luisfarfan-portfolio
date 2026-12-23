@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "PRISM UI 0.4.0"
-description: "Una herramienta nueva dibuja cada pantalla y avisa si hay texto cortado, botones encimados o poco contraste. También trae más componentes."
+description: "Agregué más componentes y una herramienta que dibuja cada pantalla y avisa si hay texto cortado o botones encimados."
 date: 2026-12-14
 project: prism-ui
 kind: release

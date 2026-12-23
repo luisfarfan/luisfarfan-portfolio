@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../lib/content';
-import Diagram from './Diagram.astro';
 import Plate from './Plate.astro';
 import ProjectRows from './ProjectRows.astro';
 
@@ -28,7 +27,6 @@ const shape = (project: CollectionEntry<'projects'>, index: number, total: numbe
     <Heading>{group('agents')?.title}</Heading>
     <p>{group('agents')?.text}</p>
   </header>
-  <Diagram id="toolchain" lang={lang} />
   <div class="plates">
     {agents.map((project, index) => <Plate project={project} lang={lang} level={inner} variant={shape(project, index, agents.length)} />)}
   </div>

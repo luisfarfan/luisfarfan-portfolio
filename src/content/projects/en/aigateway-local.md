@@ -6,8 +6,8 @@ area: lab
 status: experimental
 group: lab
 category: "Local AI"
-tagline: "Lines up the AI jobs on your computer so they don't overload it."
-description: "aigateway-local is a service for using AI models installed on your own machine. Your programs send it text, audio, image or video jobs, and it decides when each one runs."
+tagline: "Makes the AI models running on your computer wait their turn."
+description: "Ask your computer for audio, an image and some text at once and it gets really slow or crashes. With aigateway-local each thing waits its turn."
 stack: [Python, FastAPI, PostgreSQL, Redis]
 media: []
 links:
@@ -15,16 +15,14 @@ links:
 facts:
 - { label: API, value: "OpenAI-compatible" }
 problem:
-- "Ask your computer to transcribe audio, generate an image and answer a question at the same time, and the three models fight over the same video memory. Everything slows down or crashes."
+- "When you run several AI models on your own machine, they all want the same video memory. Transcribe audio while you generate an image and everything slows down or crashes."
 solution:
-- "aigateway-local takes every job and queues it by priority. It can allow only one image at a time, for example. Your program isn't left waiting: it sees live progress and picks up the result when it is ready."
-- "When you swap one model for another, you do it here once. Your programs don't notice."
+- "Your programs send it the jobs and aigateway-local queues them by priority. You can tell it to make only one image at a time, for example. Meanwhile you see the progress and pick up the result when it's ready."
+- "If you change models, you only change it here."
 architecture:
-- name: "Compatible with OpenAI"
-  text: "A program written for the OpenAI API can point at your machine with few changes."
-- name: "Results are kept"
-  text: "Generated files stay available to collect later."
+- "It's compatible with the OpenAI API, so a program written for OpenAI can use it with few changes."
+- "The files it generates are kept so you can pick them up later."
 limits:
-- "It is an experiment you have to install and maintain yourself."
-- "The repository doesn't declare a license yet."
+- "It's an experiment, and you have to install and maintain it yourself."
+- "The repository has no license yet."
 ---

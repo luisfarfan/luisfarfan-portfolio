@@ -1,21 +1,21 @@
 ---
 lang: "es"
 title: "FuZo: el marcador también tiene historia"
-description: "Un ejercicio de producto sobre qué pasa con la tabla y el historial cuando corriges el resultado de un partido amateur."
+description: "Se jugó la pichanga, quedó 3–1 y un equipo dice que fue 2–1. Un prototipo para pensar qué guardar cuando se corrige un resultado."
 date: "2026-04-18"
 tags: ["product", "architecture"]
 archive: true
 format: experiment
 ---
 
-Una convocatoria puede quedar en un chat y el marcador aparecer en otro. Para hacer la tabla al final del mes, alguien tiene que reconstruir qué partidos se jugaron y cuáles resultados quedaron confirmados. Esa era una de las preguntas que exploraba FuZo.
+La pichanga se arma en un chat y el resultado se queda en otro. A fin de mes alguien quiere la tabla y tiene que buscar qué partidos se jugaron y cómo quedaron. FuZo fue un prototipo para pensar cómo resolver eso.
 
-## Qué conviene guardar
+## Qué guardar
 
-Imagina que se anuncia un domingo a las 4, se presentan dos equipos y alguien registra un 3–1. Son tres cosas distintas: la convocatoria, el partido jugado y el resultado que acabará contando en la tabla. Cada una cambia por razones diferentes. Cancelar la convocatoria y corregir un gol tampoco tienen el mismo efecto.
+Digamos que el partido es el domingo a las 4, juegan dos equipos y alguien anota 3–1. Ahí hay tres cosas: la convocatoria, el partido y el resultado que va a la tabla. Conviene guardarlas por separado, porque cancelar una convocatoria no es lo mismo que corregir un gol.
 
-## Qué probar primero
+## Qué probaría primero
 
-Tomaría un caso de prueba pequeño. El resultado confirmado fue 3–1, pero el equipo señala que era 2–1. En la tabla deben reflejarse los goles correctos y el historial debe permitir explicar cuándo se hizo la corrección. La asistencia y las estadísticas pueden construirse a partir de los mismos partidos. Las ideas de gamificación de la exploración tenían más sentido después de resolver ese registro básico.
+El resultado quedó 3–1, pero un equipo reclama que fue 2–1. La tabla tiene que mostrar los goles corregidos, y también tiene que quedar anotado cuándo se cambió.
 
-Esta nota conserva la pregunta de diseño de un prototipo. Es un ejemplo de cómo una corrección corriente puede revelar qué información vale la pena guardar desde el comienzo.
+La asistencia y las estadísticas pueden salir de esos mismos partidos. También había ideas de gamificación, pero eso lo dejaría para después de tener bien los resultados.

@@ -6,8 +6,8 @@ area: lab
 status: open-source
 group: lab
 category: "Continuous integration"
-tagline: "The GitHub Actions steps my projects kept repeating, now in one place."
-description: "cicd is a set of GitHub Actions I share across my repositories: setting up Rust, storing build files, checking dependencies and retrying jobs that never started."
+tagline: "The GitHub Actions steps that kept repeating in my projects, in one place."
+description: "When you fix something in one project, the others keep the old version. So I put those steps in one repository and the rest use them from there."
 stack: [GitHub Actions, Rust, S3]
 media: []
 links:
@@ -16,16 +16,14 @@ facts:
 - { label: Version, value: "v0.1.0" }
 - { label: License, value: "Apache-2.0" }
 problem:
-- "The same steps end up copied into every project. When you fix a bug in one, the rest keep the old version."
+- "The same steps end up copied into every project. You fix a bug in one and the others stay as they were."
 solution:
-- "I gathered those steps into five actions that all my repositories use. A fix is made once."
-- "One of them handles an annoying case: sometimes GitHub can't find a machine and the job never starts. The action launches it again, but only then. If a test ran and failed, it isn't repeated to hide the error."
+- "I put them into five actions: they set up Rust, store files, check dependencies and relaunch jobs that never started. If I fix something, I fix it once."
+- "The one that relaunches jobs exists because sometimes GitHub can't find a machine and the job never even starts. It only acts in that case. If a test ran and failed, it isn't repeated."
 architecture:
-- name: "Fixed versions"
-  text: "Each project points to an exact version, so a change here breaks nobody by surprise."
-- name: "Files with a proven origin"
-  text: "Before a build file is used, the process that created it is verified."
+- "Each project uses a fixed version, so when I change something here nobody's build breaks."
+- "Before using a build file, it checks where it came from."
 limits:
-- "File storage was tested with MinIO. Cloudflare R2 and AWS S3 are still to be tested."
-- "It is meant for private repositories. In a public one, GitHub already includes that storage."
+- "I tested file storage with MinIO. Cloudflare R2 and AWS S3 are still to be tested."
+- "It's for private repositories. In public ones, GitHub already gives you that storage."
 ---

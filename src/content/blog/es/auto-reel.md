@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Un video se puede renderizar más de una vez"
-description: "La separación entre preparar voz, imágenes y subtítulos y componer el MP4 en Auto-reel, con un ejemplo de qué trabajo conviene repetir."
+description: "Cambiar la plantilla de un video no debería obligarte a generar la voz de nuevo. Así separé las partes en Auto-reel."
 date: "2026-04-26"
 tags: ["architecture", "ai"]
 archive: true
@@ -9,18 +9,18 @@ repositories: [{"name": "Auto-reel", "url": "https://github.com/luisfarfan/auto-
 series: deep-dives
 ---
 
-Imagina que ya tienes el guion, la narración y los subtítulos de un video. Pruebas la plantilla y el texto tapa el código. Lo que quieres volver a ejecutar es la composición. En Auto-reel, una extensión del proyecto [MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2), separé esa parte del trabajo que prepara el material.
+Digamos que ya tienes el guion, la voz y los subtítulos de un video. Pruebas la plantilla y el texto tapa el código. Quieres cambiar la plantilla sin generar la voz otra vez. Por eso en Auto-reel, que es una extensión de [MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2), separé preparar el material de armar el video.
 
-## <span id="qué-cruza-cada-frontera"></span>Qué le llega al render
+## <span id="qué-cruza-cada-frontera"></span>Quién hace qué
 
 | Parte | Qué entrega |
 | --- | --- |
-| Panel en React | La configuración del trabajo y una vista de su progreso. |
+| Panel en React | La configuración del video y cómo va avanzando. |
 | FastAPI y los workers | El guion, la voz, las imágenes y los tiempos de los subtítulos. |
-| Remotion | El MP4 que resulta de componer ese material con una plantilla. |
+| Remotion | El MP4, armado con ese material y una plantilla. |
 
-El [flujo publicado](https://github.com/luisfarfan/auto-reel#tech-video-pipeline) genera la narración y luego obtiene marcas de tiempo por palabra antes del render. Esa separación aclara qué repetir. Un cambio de plantilla puede reutilizar los insumos. Un cambio de voz puede mover las pausas y obliga a recalcular los tiempos antes de renderizar.
+Primero se genera la voz, después se saca en qué momento va cada palabra y recién ahí se arma el video. Está en el [flujo publicado](https://github.com/luisfarfan/auto-reel#tech-video-pipeline). Si cambias la plantilla, puedes usar todo lo anterior. Si cambias la voz, cambian las pausas y hay que calcular los tiempos de nuevo.
 
-## <span id="hasta-dónde-llega-la-evidencia"></span>Qué deja este experimento
+## <span id="hasta-dónde-llega-la-evidencia"></span>Lo que faltaría
 
-Separar servicios apenas es el comienzo. Para que un reintento sea barato, necesitas saber qué archivos guardaste, de qué versión del guion salieron y cuáles quedaron fuera de fecha. El repositorio muestra el reparto del trabajo. El costo y el tiempo dependen de los modelos y del equipo donde lo ejecutes.
+Separar las partes no alcanza para que repetir salga barato. También hay que saber qué archivos guardaste, de qué guion salieron y cuáles ya no sirven. Y cuánto demora depende de los modelos y de la máquina que uses.

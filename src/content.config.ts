@@ -30,14 +30,15 @@ export const collections = {
       origin: z.array(z.string()).default([]),
       // Major versions, oldest first: what each one set out to fix, what it gained and what it left open.
       versions: z.array(z.object({
-        name: z.string(), date: z.string(), problem: z.string(), gain: z.string(), gap: z.string(),
+        name: z.string(), date: z.string(), short: z.string(), problem: z.string(), gain: z.string(), gap: z.string(),
       })).default([]),
-      problem: z.array(z.string()).min(1),
+      // Only for projects without an origin: the origin already tells the problem.
+      problem: z.array(z.string()).default([]),
       solution: z.array(z.string()).min(1),
-      capabilities: z.array(named).default([]),
+      capabilities: z.array(z.string()).default([]),
       diagrams: z.array(z.object({ id: z.enum(diagramIds), title: z.string(), text: z.string() })).default([]),
-      architecture: z.array(named).min(2),
-      verified: z.array(named).default([]),
+      architecture: z.array(z.string()).min(1),
+      verified: z.array(z.string()).default([]),
       limits: z.array(z.string()).default([]),
     }),
   }),

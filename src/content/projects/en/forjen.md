@@ -6,11 +6,11 @@ area: agents
 status: open-source
 group: project
 category: "Engineering with agents"
-tagline: "Keeps things in order when several AI agents work on your projects at once."
-description: "FORJEN is a command-line tool for people who program with several AI agents at once. It queues the tests so they don't overload your machine, gives all your projects the same rules and checks that no change makes the code worse."
+tagline: "So your AI agents don't overload your computer."
+description: "I had five agents on the same task and each one ran every test on its own. My MacBook couldn't keep up. With FORJEN they wait their turn, and what was already tested isn't tested again."
 stack: [Rust, GPUI, PRISM UI]
-cover: forjen-overview
-media: [forjen-live, forjen-certification, forjen-flow, forjen-runs]
+cover: forjen-live
+media: [forjen-overview, forjen-certification, forjen-flow, forjen-runs]
 links:
 - { name: GitHub, url: "https://github.com/luisfarfan/forjen" }
 - { name: Releases, url: "https://github.com/luisfarfan/forjen/releases" }
@@ -20,50 +20,31 @@ facts:
 - { label: License, value: "Apache-2.0" }
 - { label: Platforms, value: "macOS · Linux" }
 origin:
-- "I had spent eight months building with AI agents and had about twenty projects. Each one was well made. The mess was in everything around them."
-- "Five agents would work on a single task, and each one ran the full CI on its own. My MacBook couldn't keep up. I had one set of rules for my personal projects and another for work, the agents' skills were badly organized, and CI/CD was scattered across every repository. Shipping became complicated."
-- "I was moving too fast for that way of working. That is where FORJEN came from."
-problem:
-- "An agent doesn't know there are four others on the same machine. It starts every test even if another agent just passed them on the same code, and the computer is overloaded."
-- "It doesn't know the rules you follow in your other projects either. And when it says it is done, you still have to find out whether it left the code better or worse."
+- "I had been programming with AI agents for eight months and already had about twenty projects. The projects were fine, but everything else was a mess: CI/CD all over the place, skills badly organized, one set of rules for personal work and another for my job."
+- "The worst part was putting five agents on one task. Each ran the full CI without knowing the others were doing the same, and my MacBook couldn't keep up. I was going too fast to keep working like that, so I made FORJEN."
 solution:
-- "With FORJEN, agents take turns. Heavy tests queue according to what the machine can handle, and anything already tested on the same code isn't run again."
-- "Rules and skills are written once and shared with all your repositories. Personal projects and work can be kept apart."
-- "At the end it compares each change with the previous version. If something got worse, it tells you which function and how to fix it, and the same agent can repair it."
+- "Now agents ask FORJEN for a turn before running anything heavy. If the machine can take it, they go. If not, they wait. And if another agent already tested that same code, they don't test it again."
+- "I write the rules and skills once and FORJEN takes them to every repository. I can keep the personal ones and the work ones apart."
 capabilities:
-- name: "Keeps agents in line"
-  text: "When several agents share a machine, they queue for the heavy tests instead of overloading it."
-- name: "Remembers what already passed"
-  text: "If the code didn't change, tests don't run again. If one line changed, they do."
-- name: "The same rules in every repository"
-  text: "Define a standard once and share it. Any update can be undone."
-- name: "Compares before and after"
-  text: "It recognizes a function even if you moved, renamed or split it."
-- name: "Explains the fix"
-  text: "Each finding names the function, what it measured before, what it measures now and what to do."
-- name: "Has a desktop app"
-  text: "FORJEN Desktop shows what is being checked, what failed and where the time goes."
+- "It compares the code with the previous version and tells you which function got worse and how to fix it, so the same agent can correct it."
+- "It recognizes a function even if you moved or renamed it."
+- "If you don't like an update to the rules, you can undo it."
+- "It has a desktop app where you see what each agent is doing and where the time goes."
 diagrams:
 - id: forjen-queue
-  title: "Five agents, one machine"
-  text: "Before, every agent ran the full CI on its own. Now they all ask FORJEN for a turn. It looks at the capacity left and lets through only what the machine can handle."
+  title: "How agents take turns"
+  text: "FORJEN looks at how much capacity the machine has left before letting the next one through."
 - id: forjen-verify
-  title: "From a change to an answer"
-  text: "<code>forjen verify</code> is one command with three possible answers: the change is fine, the change made something worse, or it could not be checked. The third one matters: “I couldn't check it” never counts as “it's fine”."
+  title: "How it checks a change"
+  text: "<code>forjen verify</code> tells you whether the change is fine or made something worse. If it couldn't check it, it says so and doesn't approve it."
 architecture:
-- name: "One program, nothing else"
-  text: "It is made in Rust and only needs Git. It uses no servers, sends no data and calls no AI model."
-- name: "No scores"
-  text: "“78 out of 100” doesn't tell you what to do. FORJEN points at specific problems, one by one."
-- name: "Nobody rewrites the rules to pass"
-  text: "If a change tries to raise a limit so it can get through, FORJEN reports it. The rule that was already approved wins."
+- "It's written in Rust and all it needs is Git. It runs on your machine, sends no data anywhere and uses no AI models to check code."
+- "If an agent tries to raise a limit so its change gets through, FORJEN reports it and keeps using the old limit."
 verified:
-- name: "Daily use"
-  text: "By December 9, 2026 it had supervised more than 9,400 runs at the first organization to adopt it."
-- name: "Quick to set up across repositories"
-  text: "In a test with 20 sample repositories, configuring all of them took 2.4 seconds."
+- "I use it every day on PROXIMA. By December 9, 2026 more than 9,400 runs had gone through it."
+- "I also tried it on 20 sample repositories and it set them all up in 2.4 seconds."
 limits:
-- "It hasn't reached version 1.0, and a single organization uses it."
-- "It runs on Macs with Apple silicon and on Linux. There is no Windows version."
-- "It analyzes Python, TypeScript, JavaScript and Rust."
+- "It hasn't reached version 1.0 and only one organization uses it for now."
+- "It works on Macs with Apple silicon and on Linux. There is nothing for Windows."
+- "It checks Python, TypeScript, JavaScript and Rust."
 ---

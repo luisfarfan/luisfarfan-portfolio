@@ -7,8 +7,8 @@ status: launch
 group: project
 featured: true
 category: "Software para comercios"
-tagline: "Un sistema de ventas que se entiende solo, con una tienda web hecha como las caras."
-description: "PROXIMA le da a un negocio peruano su tienda web, su caja, su inventario y sus boletas electrónicas en un solo sistema. Está pensado para usarse sin capacitación y para hacer por el dueño todo el trabajo que pueda."
+tagline: "Para que una tienda peruana venda en su local y por internet con un solo sistema."
+description: "Los sistemas de ventas que conozco tienen miles de opciones que nadie entiende. En PROXIMA pegas tu lista de productos, te propone las fotos y las fichas, tú las revisas y publicas tu tienda web."
 stack: [FastAPI, PostgreSQL, Astro, TypeScript, Tauri]
 cover: proxima-catalog
 media: [proxima-pos, proxima-store, proxima-receipt, proxima-today, proxima-ask, proxima-whatsapp]
@@ -21,52 +21,36 @@ facts:
 - { label: Planes, value: "Gratis · Emprende S/ 69 al mes" }
 - { label: Caja, value: "Windows y Mac" }
 origin:
-- "Los sistemas de ventas que conozco son muy difíciles de entender. Tienen miles de opciones y dependen de capacitaciones y soporte. Al final, el negocio los usa para vender y emitir comprobantes a SUNAT, y casi nada más."
-- "Yo quería lo contrario: que PROXIMA fuera como un amigo que te resuelve las cosas. Que un negocio pueda empezar solo, sin llamar a nadie para que le explique, y que el sistema haga el trabajo pesado."
-- "Y que además le deje una tienda web bien hecha, como si hubiera pagado miles de dólares por ella."
-problem:
-- "Imagina una tienda de cómputo en una galería de Lima. Recibe pedidos por WhatsApp, cobra en el mostrador, lleva su stock en un Excel y emite las boletas en otro programa. Cada venta se anota varias veces, a mano."
-- "La tienda web queda siempre para después. Una buena cuesta mucho, y hay que cargar cientos de productos uno por uno, con foto y descripción."
+- "He visto varios sistemas de ventas y casi todos son difíciles de entender. Tienen miles de opciones, necesitas que alguien te capacite y, al final, el negocio los usa solo para vender y mandar los comprobantes a SUNAT."
+- "Yo quería que PROXIMA fuera como un amigo que te ayuda con el negocio. Que entres, lo uses y no tengas que llamar a nadie para que te explique. Y que de paso te deje una tienda web bien hecha, como si hubieras pagado miles de dólares por ella."
 solution:
-- "El dueño pega su lista de productos, aunque solo tenga los nombres. PROXIMA propone la foto y las especificaciones de cada uno, y él revisa antes de publicar su tienda."
-- "Desde ahí todo está conectado. Si vende un teclado en el local, deja de estar disponible en la web, y la boleta sale de esa misma venta."
-- "No tiene que aprenderse los menús. Escribe con sus palabras lo que necesita y PROXIMA lo lleva a la pantalla correcta. Y en «Hoy» ve qué falta atender y qué conviene reponer."
+- "Empiezas pegando tu lista de productos, así tengas solo los nombres. PROXIMA le busca foto y especificaciones a cada uno y tú revisas antes de publicar."
+- "Después, lo que vendes en el local se descuenta también en la web, y la boleta sale de esa misma venta. Si no sabes dónde está algo, lo escribes con tus palabras y te lleva a la pantalla."
 capabilities:
-- name: "Tienda web"
-  text: "Lista para vender en <code>tunegocio.proxima.pe</code> o en tu propio dominio, con un diseño según el rubro."
-- name: "Caja para el local"
-  text: "Se instala en Windows o Mac y sigue cobrando aunque se corte internet."
-- name: "Boletas y facturas electrónicas"
-  text: "Se emiten ante SUNAT desde la misma venta, igual que las guías de remisión."
-- name: "El negocio desde WhatsApp"
-  text: "Desde un menú en su WhatsApp, el dueño consulta cuánto vendió, qué stock le queda y qué pedidos tiene. También puede sumar stock."
-- name: "Inventario en varios almacenes"
-  text: "Todos los pedidos, vengan de la web, de WhatsApp o del local, llegan a una sola bandeja."
-- name: "Un resumen de cada día"
-  text: "La pantalla «Hoy» muestra lo vendido, lo que está pendiente y lo que conviene reponer."
+- "Tu tienda queda en <code>tunegocio.proxima.pe</code> o en tu propio dominio."
+- "La caja se instala en Windows o Mac y sigue cobrando aunque se vaya el internet."
+- "Emite boletas, facturas y guías de remisión ante SUNAT."
+- "Desde tu WhatsApp puedes ver cuánto vendiste, qué pedidos tienes y cuánto stock queda. También puedes sumar stock."
+- "Puedes manejar varios almacenes, y todos los pedidos te llegan a una sola bandeja."
+- "Al entrar ves lo que vendiste hoy, qué te falta atender y qué te conviene reponer."
 diagrams:
 - id: proxima-platform
-  title: "Todo entra al mismo lugar"
-  text: "La web, la caja y WhatsApp no tienen cada uno su copia del stock. Leen y escriben en el mismo sistema, y por eso los números coinciden."
+  title: "La web, la caja y WhatsApp usan el mismo stock"
+  text: "Si vendes algo en el local, la web ya lo sabe. No tienes que actualizar nada en otro lado."
 - id: proxima-offline
-  title: "Qué pasa si se corta internet"
-  text: "La caja guarda la venta en la computadora y puede imprimir una constancia para el cliente. Cuando vuelve la conexión, la venta se envía sola y se emite la boleta."
+  title: "Qué pasa si se va el internet"
+  text: "La venta se guarda en la computadora y le puedes dar una constancia al cliente. Cuando vuelve la conexión, la venta se envía sola y recién ahí sale la boleta."
 architecture:
-- name: "Un solo backend para todos los canales"
-  text: "Reservar una unidad o cerrar un pedido se programa una sola vez. Si cambio una regla, cambia en la web, en la caja y en WhatsApp al mismo tiempo."
-- name: "Los datos de cada negocio, separados"
-  text: "Todos los comercios usan la misma plataforma, hecha con FastAPI y PostgreSQL, pero cada uno ve únicamente lo suyo."
-- name: "La IA propone y el dueño decide"
-  text: "La IA completa fichas de productos y entiende preguntas. Las cifras salen de las ventas registradas, y por WhatsApp nada cambia hasta que el dueño toca «Confirmar»."
+- "Está hecho con FastAPI y PostgreSQL. La web, la caja y WhatsApp pasan por el mismo backend, así que si cambio una regla, cambia para los tres."
+- "Todos los negocios usan la misma plataforma, pero cada uno ve solo sus datos."
+- "La IA completa las fichas y entiende lo que preguntas. Los números salen de tus ventas registradas, y por WhatsApp nada se mueve hasta que tocas «Confirmar»."
 verified:
-- name: "Puedes usarla hoy"
-  text: "El registro está abierto en <a href=\"https://proxima.pe/\">proxima.pe</a>. Hay un plan gratis y uno de S/ 69 al mes, sin comisión por venta."
-- name: "Puedes recorrer una tienda"
-  text: "<a href=\"https://celulares.proxima.pe/\">celulares.proxima.pe</a> es una tienda de ejemplo, con pedidos de demostración."
+- "El registro ya está abierto en <a href=\"https://proxima.pe/\">proxima.pe</a>. Hay un plan gratis y otro de S/ 69 al mes, y no cobramos comisión por venta."
+- "Si quieres ver cómo queda una tienda, entra a <a href=\"https://celulares.proxima.pe/\">celulares.proxima.pe</a>. Es de ejemplo y sus pedidos son de prueba."
 limits:
-- "Está pensada solo para Perú: soles, SUNAT y ventas por WhatsApp."
-- "La app para celular todavía está en desarrollo."
-- "Las capturas muestran un negocio ficticio, Cómputo Andino."
+- "Por ahora es solo para Perú."
+- "La app para celular todavía la estamos haciendo."
+- "Cómputo Andino, el negocio de las capturas, no existe. Lo usamos de ejemplo."
 ---
 
-En [La última unidad del inventario](/writing/shared-inventory/) explico con código qué pasa cuando dos personas intentan comprar el último producto al mismo tiempo.
+En [La última unidad del inventario](/writing/shared-inventory/) cuento, con código, qué pasa cuando dos personas quieren comprar el último producto a la vez.

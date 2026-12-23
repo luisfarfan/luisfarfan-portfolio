@@ -6,8 +6,8 @@ area: lab
 status: open-source
 group: lab
 category: "Integración continua"
-tagline: "Los pasos de GitHub Actions que se repetían en mis proyectos, ahora en un solo lugar."
-description: "cicd es un conjunto de acciones para GitHub Actions que comparto entre mis repositorios: preparar Rust, guardar archivos generados, revisar dependencias y reintentar trabajos que no arrancaron."
+tagline: "Los pasos de GitHub Actions que se repetían en mis proyectos, en un solo sitio."
+description: "Cuando arreglas algo en un proyecto, los demás se quedan con la versión vieja. Por eso junté esos pasos en un repositorio y los demás los usan desde ahí."
 stack: [GitHub Actions, Rust, S3]
 media: []
 links:
@@ -16,16 +16,14 @@ facts:
 - { label: Versión, value: "v0.1.0" }
 - { label: Licencia, value: "Apache-2.0" }
 problem:
-- "Los mismos pasos terminan copiados en cada proyecto. Cuando corriges un error en uno, los demás se quedan con la versión vieja."
+- "Los mismos pasos terminan copiados en todos los proyectos. Corriges un error en uno y los otros se quedan como estaban."
 solution:
-- "Reuní esos pasos en cinco acciones que todos mis repositorios usan. Una corrección se hace una vez."
-- "Una de ellas resuelve un caso molesto: a veces GitHub no consigue una máquina y el trabajo nunca empieza. La acción lo vuelve a lanzar, pero solo en ese caso. Si una prueba corrió y falló, no la repite para esconder el error."
+- "Los junté en cinco acciones: preparan Rust, guardan archivos, revisan dependencias y relanzan trabajos que no arrancaron. Si corrijo algo, lo corrijo una vez."
+- "La que relanza trabajos existe porque a veces GitHub no consigue una máquina y el trabajo ni empieza. Solo actúa en ese caso. Si una prueba corrió y falló, no la repite."
 architecture:
-- name: "Versiones fijas"
-  text: "Cada proyecto apunta a una versión exacta, así un cambio aquí no rompe a nadie por sorpresa."
-- name: "Archivos con origen comprobado"
-  text: "Antes de usar un archivo generado, se verifica qué proceso lo creó."
+- "Cada proyecto usa una versión fija, así que si cambio algo aquí no se le rompe a nadie."
+- "Antes de usar un archivo generado, revisa de dónde salió."
 limits:
-- "El guardado de archivos se probó con MinIO. Falta probarlo con Cloudflare R2 y AWS S3."
-- "Está pensado para repositorios privados. En uno público, GitHub ya incluye ese almacenamiento."
+- "Lo de guardar archivos lo probé con MinIO. Me falta probarlo con Cloudflare R2 y AWS S3."
+- "Es para repositorios privados. En los públicos, GitHub ya te da ese almacenamiento."
 ---
