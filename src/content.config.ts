@@ -35,8 +35,6 @@ export const collections = {
       // Only for projects without an origin: the origin already tells the problem.
       problem: z.array(z.string()).default([]),
       solution: z.array(z.string()).min(1),
-      // What the tool prints, trimmed, and what it means. Shown right after the solution.
-      demo: z.string().optional(), demoText: z.string().optional(),
       capabilities: z.array(z.string()).default([]),
       // For a project that does several distinct things: each one explained, in place of the list.
       powers: z.array(named).default([]),

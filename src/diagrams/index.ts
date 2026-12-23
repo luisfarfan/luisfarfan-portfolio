@@ -64,58 +64,6 @@ const proximaOffline: DiagramSpec = {
   ],
 };
 
-const forjenQueue: DiagramSpec = {
-  width: 1000, height: 400,
-  description: t(
-    'Cinco agentes trabajan en la misma máquina y le piden turno a FORJEN. Lo que cabe corre ahora, lo demás espera en la fila, y lo que ya se probó con el mismo código no se repite.',
-    'Five agents work on the same machine and ask FORJEN for a turn. What fits runs now, the rest waits in the queue, and what was already tested on the same code isn’t run again.',
-  ),
-  nodes: [
-    ...[1, 2, 3, 4, 5].map((n) => ({
-      id: `agent${n}`, x: 20, y: 20 + (n - 1) * 74, w: 170, h: 60, kind: 'actor' as const,
-      title: t(`Agente ${n}`, `Agent ${n}`),
-    })),
-    { id: 'queue', x: 370, y: 146, w: 210, h: 104, kind: 'core', title: t('FORJEN', 'FORJEN'), sub: t('mira cuánta capacidad\nle queda a la máquina', 'looks at the capacity\nthe machine has left') },
-    { id: 'now', x: 760, y: 40, w: 220, h: 76, kind: 'good', title: t('Corre ahora', 'Runs now'), sub: t('lo que la máquina aguanta', 'what the machine can handle') },
-    { id: 'wait', x: 760, y: 160, w: 220, h: 76, kind: 'warn', title: t('Espera su turno', 'Waits its turn'), sub: t('entra cuando hay lugar', 'goes in when there is room') },
-    { id: 'reused', x: 760, y: 280, w: 220, h: 76, kind: 'store', title: t('No se repite', 'Isn’t repeated'), sub: t('ya pasó con el mismo código', 'already passed on the same code') },
-  ],
-  edges: [
-    ...[1, 2, 3, 4, 5].map((n) => ({
-      from: `agent${n}`, to: 'queue', fromSide: 'right' as const, toSide: 'left' as const, toShift: (n - 3) * 16,
-    })),
-    { from: 'queue', to: 'now', fromSide: 'right', toSide: 'left', fromShift: -18 },
-    { from: 'queue', to: 'wait' , fromSide: 'right', toSide: 'left' },
-    { from: 'queue', to: 'reused', fromSide: 'right', toSide: 'left', fromShift: 18 },
-  ],
-};
-
-const forjenVerify: DiagramSpec = {
-  width: 1000, height: 380,
-  description: t(
-    'FORJEN compara cada función con su versión anterior y revisa que las pruebas de verdad detecten errores. El resultado puede ser: está bien, empeoró, o no se pudo revisar.',
-    'FORJEN compares each function with its previous version and checks that the tests really catch errors. The result can be: it’s fine, it got worse, or it couldn’t be checked.',
-  ),
-  nodes: [
-    { id: 'change', x: 20, y: 150, w: 160, h: 80, kind: 'actor', title: t('Un cambio', 'A change'), sub: t('de una persona\no de un agente', 'by a person\nor an agent') },
-    { id: 'ratchet', x: 250, y: 50, w: 230, h: 88, title: t('El código', 'The code'), sub: t('compara cada función\ncon su versión anterior', 'compares each function\nwith its previous version') },
-    { id: 'checks', x: 250, y: 242, w: 230, h: 88, title: t('Las pruebas', 'The tests'), sub: t('cuentan si demostraron\nque detectan errores', 'they count once they have\nproven they catch errors') },
-    { id: 'verify', x: 560, y: 150, w: 170, h: 80, kind: 'core', title: t('forjen verify', 'forjen verify') },
-    { id: 'pass', x: 800, y: 30, w: 180, h: 76, kind: 'good', title: t('Está bien', 'It’s fine'), sub: t('queda registrado', 'and it is recorded') },
-    { id: 'worse', x: 800, y: 152, w: 180, h: 76, kind: 'bad', title: t('Empeoró', 'It got worse'), sub: t('dice qué y cómo arreglarlo', 'says what and how to fix it') },
-    { id: 'unknown', x: 800, y: 274, w: 180, h: 76, kind: 'warn', title: t('No se pudo revisar', 'Couldn’t be checked'), sub: t('no cuenta como aprobado', 'doesn’t count as a pass') },
-  ],
-  edges: [
-    { from: 'change', to: 'ratchet', fromSide: 'right', toSide: 'left', fromShift: -14 },
-    { from: 'change', to: 'checks', fromSide: 'right', toSide: 'left', fromShift: 14 },
-    { from: 'ratchet', to: 'verify', fromSide: 'right', toSide: 'left', toShift: -14 },
-    { from: 'checks', to: 'verify', fromSide: 'right', toSide: 'left', toShift: 14 },
-    { from: 'verify', to: 'pass', fromSide: 'right', toSide: 'left', fromShift: -18 },
-    { from: 'verify', to: 'worse' },
-    { from: 'verify', to: 'unknown', fromSide: 'right', toSide: 'left', fromShift: 18 },
-  ],
-};
-
 const aegisGateway: DiagramSpec = {
   width: 960, height: 400,
   description: t(
@@ -324,8 +272,6 @@ const nivukiLoop: DiagramSpec = {
 export const diagrams = {
   'proxima-platform': proximaPlatform,
   'proxima-offline': proximaOffline,
-  'forjen-queue': forjenQueue,
-  'forjen-verify': forjenVerify,
   'aegis-gateway': aegisGateway,
   'rein-method': reinMethod,
   'prism-materials': prismMaterials,

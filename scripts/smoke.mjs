@@ -21,7 +21,7 @@ await Promise.all([
   check('/writing/', 200, '<h1>Blog</h1>'),
   check('/writing/', 200, 'data-search-control'),
   check('/projects/proxima/', 200, 'celulares.proxima.pe'),
-  check('/projects/forjen/', 200, 'class="d-node'),
+  check('/projects/forjen/', 200, 'class="story'),
   check('/en/projects/aegis/', 200, 'AEGIS gateway'),
   check('/en/projects/aigateway-local/', 200, 'aigateway-local'),
   check('/en/projects/nivuki/', 200, '/media/nivuki-demo.mp4'),

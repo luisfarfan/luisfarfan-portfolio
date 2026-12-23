@@ -5,6 +5,8 @@ import { dateLabel, entryPath, href, media, slug, type Locale } from '../lib/con
 import Arrow from './Arrow.astro';
 import Diagram from './Diagram.astro';
 import EntryList from './EntryList.astro';
+import ForjenFlow from './ForjenFlow.astro';
+import ForjenStory from './ForjenStory.astro';
 import Media from './Media.astro';
 
 interface Props {
@@ -20,7 +22,9 @@ const cover = data.cover ? await media(data.cover) : undefined;
 const portrait = !!cover && cover.height > cover.width;
 // FORMA shows a picture and the typeface made from it instead of a capture.
 const specimens = id === 'forma' ? data.media.slice(0, 2) : [];
-const flat = specimens.length > 0;
+// FORJEN opens with where it came from, drawn, and shows a session it really ran.
+const story = id === 'forjen';
+const flat = specimens.length > 0 || story;
 const gallery = data.media.filter((item) => item !== data.cover && !specimens.includes(item));
 const releases = updates.filter((update) => update.data.project === id).slice(0, 4);
 const posts = writing.filter((post) => post.data.projects.includes(id)).slice(0, 3);
@@ -44,7 +48,8 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
           {data.links.map(({ name, url }, position) => <a class={position === 0 ? 'button' : 'text-cta'} href={url}>{name} <Arrow kind="out" /></a>)}
         </p>}
       </div>
-      {cover ? <div class="case-cover"><Media id={data.cover!} lang={lang} descriptive priority /></div>
+      {story ? <div class="case-cover case-cover-flat"><ForjenStory lang={lang} /></div>
+        : cover ? <div class="case-cover"><Media id={data.cover!} lang={lang} descriptive priority /></div>
         : specimens.length > 0 && <div class="case-cover case-cover-flat specimens">{specimens.map((item) => <Media id={item} lang={lang} caption priority />)}</div>}
     </div>
   </header>
@@ -78,8 +83,6 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
       <h2>{t.solution}</h2>
       <div>
         {data.solution.map((paragraph) => <p set:html={paragraph} />)}
-        {data.demo && <pre class="case-demo" tabindex="0"><code>{data.demo.trimEnd()}</code></pre>}
-        {data.demoText && <p set:html={data.demoText} />}
         {data.capabilities.length > 0 && <ul class="case-list">{data.capabilities.map((item) => <li set:html={item} />)}</ul>}
       </div>
     </section>
@@ -87,6 +90,8 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
     {data.powers.length > 0 && <section class="case-powers">
       {data.powers.map(({ name, text }) => <div><h3>{name}</h3><p>{text}</p></div>)}
     </section>}
+
+    {story && <ForjenFlow lang={lang} />}
 
     {data.diagrams.length > 0 && <section class="case-section case-how">
       <h2>{t.how}</h2>

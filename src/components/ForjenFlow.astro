@@ -1,0 +1,87 @@
+---
+import type { Locale } from '../lib/content';
+// A real session of FORJEN 0.13.0 on a sample repository (2026-12-23). Outputs are trimmed, times are the ones it measured.
+const { lang } = Astro.props as { lang: Locale };
+const es = lang === 'es';
+const before = `def precio_final(precio, cliente, pago):
+    if cliente == "mayorista":
+        if pago == "yape":
+            precio = precio * 0.8
+        elif pago == "efectivo":
+            precio = precio * 0.82
+        elif pago == "tarjeta":
+            precio = precio * 0.85
+    elif cliente == "empresa":
+        if pago == "yape":
+            precio = precio * 0.85
+        elif …`;
+const after = `DESCUENTOS = {
+  "mayorista": {"yape": 0.8, "efectivo": 0.82, "tarjeta": 0.85},
+  "empresa": {"yape": 0.85, "efectivo": 0.87, "tarjeta": 0.9},
+  "frecuente": {"yape": 0.93, "efectivo": 0.94, "tarjeta": 0.95},
+  "nuevo": {"yape": 0.95, "efectivo": 0.96, "tarjeta": 0.97},
+}
+
+def precio_final(precio, cliente, pago):
+    return precio * DESCUENTOS.get(cliente, {}).get(pago, 1)`;
+const total = 17.4;
+const agents = [
+  { at: 0, wait: .1, run: 4.2 }, { at: .4, wait: 4.0, run: 4.2 }, { at: .8, wait: 8.0, run: 0 },
+  { at: 1.2, wait: 7.7, run: 4.2 }, { at: 1.6, wait: 11.6, run: 4.2 },
+];
+const pct = (seconds: number) => `${(seconds / total) * 100}%`;
+const s = (n: number) => `${n.toFixed(1)} s`;
+---
+<section class="case-section flow">
+  <h2>{es ? 'Un cambio de verdad' : 'A real change'}</h2>
+  <p class="flow-intro">{es
+    ? 'Hice un repositorio de prueba, corrí FORJEN ahí y copié lo que respondió, recortando lo que no hacía falta.'
+    : 'I made a sample repository, ran FORJEN there and copied what it answered, trimming what wasn’t needed.'}</p>
+  <ol class="clean">
+    <li>
+      <h3>{es ? 'Llega un cambio que funciona, pero está enredado' : 'A change arrives that works but is tangled'}</h3>
+      <p>{es
+        ? 'Había que agregar descuentos y todo se resolvió con un if dentro de otro. FORJEN lo compara con la versión anterior y lo frena: la función tenía 2 caminos posibles y ahora tiene 17.'
+        : 'Discounts had to be added, and it was all solved with one if inside another. FORJEN compares it with the previous version and stops it: the function had 2 possible paths and now has 17.'}</p>
+      <div class="flow-pair">
+        <pre tabindex="0"><code>{before}</code></pre>
+        <pre class="flow-out flow-bad" tabindex="0"><code><b>forjen verify: FAIL</b>{`
+
+x precio_final
+  cyclomatic 17 (limit 15), was 2
+
+How to fix:
+  replace a chain of if x == …
+  with a lookup table`}</code></pre>
+      </div>
+    </li>
+    <li>
+      <h3>{es ? 'Se corrige y pasa' : 'It gets fixed and passes'}</h3>
+      <p>{es
+        ? 'FORJEN recomienda usar una tabla en vez de tantos if. Con ese arreglo los descuentos son los mismos y el cambio pasa. En estos dos pasos FORJEN solo revisó el código. Los tests los corrí aparte y pasaron en las dos versiones.'
+        : 'FORJEN recommends a table instead of so many ifs. With that fix the discounts are the same and the change passes. In these two steps FORJEN only checked the code. I ran the tests separately and they passed in both versions.'}</p>
+      <div class="flow-pair">
+        <pre tabindex="0"><code>{after}</code></pre>
+        <pre class="flow-out flow-good" tabindex="0"><code><b>forjen verify: PASS</b></code></pre>
+      </div>
+    </li>
+    <li>
+      <h3>{es ? 'Cinco agentes quieren correr sus tests a la vez' : 'Five agents want to run their tests at once'}</h3>
+      <p>{es
+        ? 'Para la prueba lancé cinco pedidos casi juntos y les puse que no corrieran al mismo tiempo. El 2 y el 3 tenían el mismo código, así que el 3 esperó al 2 y usó su resultado sin volver a correr nada.'
+        : 'For this test I launched five requests almost together and set them not to run at the same time. Numbers 2 and 3 had the same code, so 3 waited for 2 and used its result without running anything again.'}</p>
+      <ul class="clean flow-queue">
+        {agents.map(({ at, wait, run }, i) => <li>
+          <span class="flow-agent">{es ? 'Agente' : 'Agent'} {i + 1}</span>
+          <span class="flow-track" aria-hidden="true">
+            <span class="flow-wait" style={`left:${pct(at)};width:${pct(wait)}`} />
+            {run > 0 ? <span class="flow-run" style={`left:${pct(at + wait)};width:${pct(run)}`} /> : <span class="flow-reused" style={`left:${pct(at + wait)}`} />}
+          </span>
+          <span class="flow-time">{run > 0
+            ? (es ? `esperó ${s(wait)}, corrió ${s(run)}` : `waited ${s(wait)}, ran ${s(run)}`)
+            : (es ? `esperó ${s(wait)}, no tuvo que correr` : `waited ${s(wait)}, didn’t need to run`)}</span>
+        </li>)}
+      </ul>
+    </li>
+  </ol>
+</section>
