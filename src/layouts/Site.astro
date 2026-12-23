@@ -1,9 +1,9 @@
 ---
-import '../styles/global.css';
-import '../styles/modern-engineering.css';
-import '../styles/editorial.css';
-import '@fontsource-variable/geist';
+import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource-variable/geist-mono/index.css';
+import '../styles/base.css';
+import '../styles/work.css';
+import '../styles/reading.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { identity, ui } from '../config/identity';
 import { href, locales, type Locale, type Section } from '../lib/content';
@@ -17,7 +17,7 @@ interface Props {
 const { lang, path = '', title, description, section, alternate = true, noindex, kind, date, keywords, image = identity.image } = Astro.props;
 const t = ui[lang];
 const other = lang === 'es' ? 'en' : 'es';
-const primary = ['writing', 'projects', 'lab', 'about'] as const;
+const primary = ['projects', 'writing', 'lab', 'about'] as const;
 const secondary = ['now', 'changelog', 'contact'] as const;
 const url = (p: string) => new URL(p, Astro.site!).href;
 const canonical = url(href(lang, path));
@@ -30,7 +30,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   { '@type': kind ?? 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: lang,
     ...(kind === 'Article' ? { headline: title, datePublished: date?.toISOString(), image: url(image.src), author: { '@id': personId }, keywords, mainEntityOfPage: canonical } : {}),
     ...(kind === 'AboutPage' ? { mainEntity: { '@id': personId } } : {}),
-    ...(kind === 'CreativeWork' ? { creator: { '@id': personId } } : {}),
+    ...(kind === 'CreativeWork' ? { creator: { '@id': personId }, image: url(image.src) } : {}),
   },
 ]};
 ---
@@ -41,7 +41,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titleTag}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f9fa" />
+    <meta name="theme-color" content="#f1f2f5" />
     <script is:inline>
       (() => {
         let theme;
@@ -76,9 +76,9 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
-    <header class="site-header shell">
-      <div class="header-inner">
-        <a class="wordmark" href={href(lang)} aria-current={!path ? 'page' : undefined}><span class="sign-initial" aria-hidden="true">LF</span>{identity.name}</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href={href(lang)} aria-current={!path ? 'page' : undefined}>{identity.name}</a>
         <nav aria-label={t.primary} class="main-nav">
           {primary.map((key) => <a href={href(lang, key)} aria-current={section === key ? path === key ? 'page' : 'location' : undefined}>{t.nav[key]}</a>)}
         </nav>
@@ -89,12 +89,42 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       </div>
     </header>
     <main id="content"><slot /></main>
-    <footer class="site-footer shell">
-      <span>{identity.name} <span aria-hidden="true">·</span> {t.city}</span>
-      <nav aria-label={t.footer} class="footer-links">
-        {secondary.map((key) => <a href={href(lang, key)}>{t.nav[key]}</a>)}
-        <a href={`${href(lang)}rss.xml`} aria-label={t.rss}>RSS</a>
-      </nav>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-talk">
+          <h2>{t.talk}</h2>
+          <p>{t.talkText}</p>
+          <a class="footer-mail" href={`mailto:${identity.email}`}>{identity.email}</a>
+        </div>
+        <nav aria-label={t.footer} class="footer-links">
+          <ul class="clean">
+            {secondary.map((key) => <li><a href={href(lang, key)}>{t.nav[key]}</a></li>)}
+            <li><a href={`${href(lang)}rss.xml`} aria-label={t.rss}>RSS</a></li>
+          </ul>
+          <ul class="clean">
+            {identity.profiles.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
+          </ul>
+        </nav>
+        <p class="footer-sign">{identity.name} · {t.city}</p>
+      </div>
     </footer>
+    <script>
+      // Looping clips play only while they are on screen, and never for a visitor who asked for less motion.
+      const clips = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+      if (clips.length) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          clips.forEach((clip) => { clip.controls = true; });
+        } else {
+          const watch = new IntersectionObserver((entries) => {
+            for (const { target, isIntersecting } of entries) {
+              const clip = target as HTMLVideoElement;
+              if (isIntersecting) void clip.play().catch(() => { clip.controls = true; });
+              else clip.pause();
+            }
+          }, { threshold: 0.35 });
+          clips.forEach((clip) => watch.observe(clip));
+        }
+      }
+    </script>
   </body>
 </html>

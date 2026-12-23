@@ -1,5 +1,5 @@
 ---
 lang: es
 title: "Contacto"
-description: "Escríbeme si quieres conversar sobre PROXIMA, un proyecto abierto o una idea de producto."
+description: "¿Una pregunta sobre un proyecto, o una idea que quieras conversar? Escríbeme."
 ---

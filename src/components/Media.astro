@@ -1,15 +1,24 @@
 ---
 import { media, type Locale } from '../lib/content';
 import { ui } from '../config/identity';
-interface Props { id: string; lang: Locale; caption?: boolean; descriptive?: boolean; priority?: boolean }
+interface Props { id: string; lang: Locale; caption?: boolean; descriptive?: boolean; priority?: boolean; sizes?: string }
 const { id, lang, caption = false, descriptive = false, priority = false } = Astro.props;
 const item = await media(id);
 const poster = item.kind === 'video' ? await media(item.poster) : undefined;
+const alt = item.kind === 'image' && (caption || descriptive) ? item.alt[lang] : '';
+const loading = priority ? 'eager' : 'lazy';
 ---
-<figure class:list={['media', { 'media-video': item.kind === 'video' }]}>
+<figure class:list={['media', { 'media-video': item.kind === 'video', 'media-loop': item.kind === 'video' && item.loop }]}>
   {item.kind === 'image' ? (
-    <img src={item.src} width={item.width} height={item.height} alt={caption || descriptive ? item.alt[lang] : ''}
-      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+    <>
+      <img class:list={{ 'only-light': !!item.dark }} src={item.src} width={item.width} height={item.height} alt={alt}
+        loading={loading} fetchpriority={priority && !item.dark ? 'high' : 'auto'} decoding="async" />
+      {item.dark && <img class="only-dark" src={item.dark} width={item.width} height={item.height} alt={alt} loading={loading} decoding="async" />}
+    </>
+  ) : item.loop ? (
+    <video width={item.width} height={item.height} poster={poster?.src} muted loop playsinline preload="none" data-loop aria-label={item.caption[lang]}>
+      <source src={item.src} type="video/mp4" />
+    </video>
   ) : (
     <>
       <video width={item.width} height={item.height} poster={poster?.src} controls playsinline preload="none" aria-label={item.caption[lang]}>

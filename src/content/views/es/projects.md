@@ -1,5 +1,5 @@
 ---
 lang: es
 title: "Proyectos"
-description: "Lo que estoy construyendo, desde una plataforma para comercios peruanos hasta herramientas de streaming, tipografía e ingeniería con agentes."
+description: "Un sistema de ventas para negocios peruanos, herramientas para programar con IA y proyectos de video, tipografía y 3D."
 ---

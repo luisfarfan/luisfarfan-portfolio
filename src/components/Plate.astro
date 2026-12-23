@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../config/identity';
+import { entryPath, href, media, slug, version, type Locale } from '../lib/content';
+import Arrow from './Arrow.astro';
+import ExitCodes from './ExitCodes.astro';
+import Media from './Media.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>; lang: Locale;
+  variant?: 'feature' | 'wide' | 'tall' | 'portrait'; level?: 2 | 3; priority?: boolean;
+}
+const { project, lang, variant = 'tall', level = 3, priority = false } = Astro.props;
+const { data } = project;
+const id = slug(project);
+const t = ui[lang];
+const Heading = `h${level}` as 'h2' | 'h3';
+const release = version(project);
+const art = id === 'forma' ? ['forma-sheet', 'forma-neon'] : [];
+// A clip is shown by its poster here: the plate is a link, so it cannot hold controls.
+const cover = data.cover ? await media(data.cover) : undefined;
+const still = cover?.kind === 'video' ? cover.poster : data.cover;
+---
+<article class:list={['plate', `plate-${variant}`]} data-project={id}>
+  <div class="plate-copy">
+    <Heading class="plate-name"><a href={href(lang, entryPath(project))}>{data.title}</a></Heading>
+    <p class="plate-tagline">{data.tagline}</p>
+    {variant !== 'portrait' && <p class="plate-text">{data.description}</p>}
+    <p class="plate-meta"><span>{t.status[data.status]}</span>{release && <span class="num">{release}</span>}</p>
+    <p class="plate-link" aria-hidden="true">{t.readCase} <Arrow /></p>
+  </div>
+  <div class="plate-art">
+    {id === 'rein' ? <ExitCodes lang={lang} />
+      : art.length ? <div class="specimens">{art.map((item) => <Media id={item} lang={lang} />)}</div>
+      : still && <Media id={still} lang={lang} priority={priority} />}
+  </div>
+</article>

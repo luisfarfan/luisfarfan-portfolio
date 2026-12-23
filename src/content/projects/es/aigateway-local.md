@@ -1,27 +1,30 @@
 ---
 lang: es
 title: aigateway-local
-order: 70
+order: 90
+area: lab
 status: experimental
 group: lab
 category: "IA local"
-description: "Un experimento para enviar tareas de texto, audio, imagen y video a modelos locales sin que todas intenten usar la GPU al mismo tiempo."
-stack: [Python, FastAPI, Redis]
-architecture:
-- name: "Una API para varias modalidades"
-  text: "FastAPI recibe tareas de texto, audio, imagen y video con un contrato común."
-- name: "Cola y concurrencia"
-  text: "Los trabajos tienen prioridades y cada modalidad puede limitar cuántos avanzan a la vez."
-- name: "Progreso y resultados"
-  text: "La API publica eventos de progreso y conserva el archivo generado para recuperarlo después."
+tagline: "Pone en fila las tareas de IA de tu computadora para que no la saturen."
+description: "aigateway-local es un servicio para usar modelos de IA instalados en tu propia máquina. Tus programas le envían tareas de texto, audio, imagen o video, y él decide cuándo corre cada una."
+stack: [Python, FastAPI, PostgreSQL, Redis]
+media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/aigateway-local
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/aigateway-local" }
+facts:
+- { label: API, value: "Compatible con OpenAI" }
+problem:
+- "Si en tu computadora pides a la vez transcribir un audio, generar una imagen y responder una pregunta, los tres modelos pelean por la misma memoria de video. Todo se vuelve lento o se cae."
+solution:
+- "aigateway-local recibe todas las tareas y las pone en cola según su prioridad. Por ejemplo, puede permitir una sola imagen a la vez. Tu programa no se queda esperando: ve el avance en vivo y recoge el resultado cuando está listo."
+- "Si cambias un modelo por otro, lo cambias aquí una vez. Tus programas no se enteran."
+architecture:
+- name: "Compatible con OpenAI"
+  text: "Un programa hecho para la API de OpenAI puede apuntar a tu máquina con pocos cambios."
+- name: "Los resultados se guardan"
+  text: "Los archivos generados quedan disponibles para recogerlos más tarde."
+limits:
+- "Es un experimento que tienes que instalar y mantener tú."
+- "El repositorio todavía no declara una licencia."
 ---
-
-## Una API con recursos finitos
-
-En una máquina local, transcribir audio, generar una imagen y pedirle una respuesta a un modelo pueden competir por la misma memoria. En aigateway-local exploro cómo darles una entrada común y decidir cuándo corre cada trabajo. Los clientes envían una tarea y pueden seguir su progreso sin quedarse bloqueados hasta que termine el modelo.
-
-La cola permite separar prioridades y limitar la concurrencia por modalidad. El motor que procesa cada tarea está detrás de una interfaz de proveedor. Eso deja la decisión de cambiar de modelo del lado del servicio en lugar de repetirla en cada cliente. El [repositorio público](https://github.com/luisfarfan/aigateway-local) documenta la arquitectura y el entorno de desarrollo. Es un experimento para ejecutar por cuenta propia.

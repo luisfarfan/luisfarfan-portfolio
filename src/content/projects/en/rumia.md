@@ -1,32 +1,33 @@
 ---
 lang: en
 title: Rumia
-order: 60
+order: 80
+area: lab
 status: experimental
 group: lab
-featured: false
-category: "Personal knowledge tools"
-description: "A personal knowledge base for finding ideas you saved in links, videos, images, and voice notes."
-stack:
-- Python
-- Next.js
-- PostgreSQL
-architecture:
-- name: "Format-aware ingestion"
-  text: "Articles provide text. For accessible videos, Rumia combines transcription with a reading of selected frames."
-- name: "Search with a source"
-  text: "Extracted material becomes searchable. Entries retain the original link so you can check the source."
+category: "Personal knowledge"
+tagline: "For finding all those things you save on social media and never look at again."
+description: "Rumia is a personal memory. You send it links, videos, images or voice notes on Telegram, it pulls out what they say and lets you search for them later in your own words."
+stack: [Python, Next.js, PostgreSQL, Whisper]
 media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/rumia
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/rumia" }
+facts:
+- { label: Input, value: "A Telegram bot" }
+origin:
+- "I would see something good on TikTok, Instagram or another network and send it to my own WhatsApp to watch another day. That other day never came."
+- "The links kept piling up until I no longer remembered them. Rumia was born to organize everything I saved and forgot to watch."
+problem:
+- "Saving is easy. Going back is hard. Weeks later you remember the idea but not where you saw it, and your chat holds a hundred links that don't say what is inside."
+solution:
+- "Rumia reads the content for you. From a video it transcribes the audio and the text on screen, and from an article it takes the clean text. Later you can search for “that recipe with avocado” and find it even if the title never says so."
+- "Each result keeps the original link. An AI writes the summary, so check the source before quoting it."
+architecture:
+- name: "A treatment for each kind of link"
+  text: "For YouTube, TikTok and Vimeo it processes the video. For Instagram, X and Threads it can only read the preview. It never asks you to log in."
+- name: "Searches by meaning"
+  text: "It compares ideas rather than exact words, in Spanish and English."
+limits:
+- "Using it means installing and configuring several services."
+- "It stores PDFs but can't read them yet. Reddit doesn't work."
 ---
-
-## <span id="finding-what-you-saved"></span><span id="keeping-the-connection-to-the-source"></span>Saving a link is the easy part
-
-Rumia is an experiment in finding an idea when all you remember is a fragment. It might have been in an article, something someone said in a video, or a line of text on an image. You send the material through Telegram, and Rumia makes an entry you can look up on the web.
-
-What comes back depends on the source. An article can yield its text. An accessible video can yield a transcript and selected frames. For some networks, the preview image and accompanying text are all that’s available. Keeping the original link lets you check whether the generated entry did the source justice.
-
-The [prototype is public](https://github.com/luisfarfan/rumia#límites-conocidos) and needs several services to run. PDFs are stored as files and text extraction for them is still out of scope. The generated entries can add context of their own, so the source is the place to check before quoting them.

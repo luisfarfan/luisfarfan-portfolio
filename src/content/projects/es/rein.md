@@ -1,39 +1,81 @@
 ---
 lang: es
 title: REIN
-order: 20
+order: 40
+area: agents
 status: open-source
 group: project
-featured: false
 category: "Ingeniería con agentes"
-description: "Una caja de herramientas de código abierto para planificar, coordinar y revisar cambios de software hechos con agentes."
-stack:
-- Python
-- Claude Code
-- Codex
-- Orca
-architecture:
-- name: "Plan y alcance"
-  text: "Las guías de REIN ayudan a encontrar el comportamiento existente y a escribir una prueba de aceptación por tarea."
-- name: "Pruebas que se pueden repetir"
-  text: "La CLI resuelve qué comandos correr en el proyecto y guarda su resultado, incluido si pudieron arrancar."
-- name: "Coordinación cuando aporta"
-  text: "Orca permite repartir tareas con dependencias, conservar el estado de una ejecución y volver a la decisión que falta."
+tagline: "Un método para que los agentes de IA entiendan el código antes de cambiarlo, sin dar vueltas de más."
+description: "REIN le da a Claude Code y a Codex una forma ordenada de trabajar: revisar el código antes de tocarlo, planificar si el cambio lo pide, comprobar el resultado y pasar por un revisor cuando hay riesgo."
+stack: [Python, Claude Code, Codex, Orca]
 media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/rein-agentic-kit
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/rein-agentic-kit" }
+- { name: PyPI, url: "https://pypi.org/project/rein-agentic-kit/" }
+facts:
+- { label: Versión, value: "3.3.1" }
+- { label: Licencia, value: MIT }
+- { label: Dependencias, value: "Ninguna" }
+- { label: Funciona con, value: "Claude Code · Codex" }
+origin:
+- "Le pedía una tarea larga a un agente y en cada paso volvía a leer todo lo anterior. Mientras más avanzaba, más gastaba. Hice REIN para ponerle rienda a eso."
+- "No me salió a la primera. Voy por la tercera versión, y cada una nació de un problema que dejó la anterior."
+versions:
+- name: "REIN 1"
+  date: "Julio de 2026"
+  problem: "Un solo agente hacía toda la tarea y arrastraba todo el historial. Gastaba muchísimo."
+  gain: "Cada parte la empezaba un agente nuevo, sin historial encima. Había un plan antes de escribir código y un revisor distinto de quien lo programó."
+  gap: "Daba demasiadas vueltas. Los revisores casi siempre llegaban al tercer intento y una tarea podía tomar cerca de dos horas. Encima confiaba en pruebas unitarias, que pueden pasar aunque el flujo real falle. Terminé conversando directamente con el agente, y me funcionaba mejor."
+- name: "REIN 2"
+  date: "Octubre de 2026"
+  problem: "Conversar directamente era más rápido, pero perdía los planes, la documentación y el rastro de lo que se hizo. Y REIN solo funcionaba con Claude."
+  gain: "Sumé a Codex. Podía repartir una tarea entre varios agentes y retomarla si algo se cortaba. La revisión pasó al final, cuando el cambio ya está completo."
+  gap: "Creció demasiado. Llegó al doble de código que la primera versión, con comandos y opciones que nadie usaba."
+- name: "REIN 3"
+  date: "Diciembre de 2026"
+  problem: "REIN se había vuelto a complicar. Tenía más pasos, comandos y opciones de los que hacían falta."
+  gain: "Quité una quinta parte del código y dejé lo que evita errores de verdad. Las pruebas que ya pasaron no se repiten: en un ensayo pequeño, el revisor bajó de 36 a 12 segundos y encontró el mismo error."
+  gap: "Todavía gasta más que dejar al agente solo. A cambio, queda registrado qué se revisó, y la aprobación se anula si alguien cambia el código después."
+problem:
+- "Le pides a un agente «agrega soporte para euros». En un proyecto eso es activar una opción. En otro, la contabilidad solo guarda dólares y el cambio dañaría los números. Si el agente empieza a escribir sin mirar, no va a notar la diferencia."
+- "Y cuando termina dice «listo». Pero «listo» a veces significa que las pruebas fallaron, o que ni siquiera llegaron a correr."
+solution:
+- "Con REIN, el agente primero revisa el código, las pruebas y qué otras partes dependen de lo que va a cambiar. Si el cambio es simple, lo hace. Si es delicado, arma un plan en el que cada tarea tiene su forma de comprobarse."
+- "Los cambios que tocan dinero, permisos, seguridad o datos pasan por un segundo agente que no participó en escribirlos. Si después alguien edita uno de esos archivos, la aprobación deja de valer."
+capabilities:
+- name: "Mira antes de tocar"
+  text: "Busca lo que ya existe y qué se rompería, antes de proponer una solución."
+- name: "Planes concretos"
+  text: "Cada tarea dice qué debe cumplir, de qué depende y qué comando lo demuestra."
+- name: "Tres respuestas, no dos"
+  text: "Pasó, falló o no se pudo comprobar. Una prueba que no corrió nunca cuenta como aprobada."
+- name: "Un revisor distinto"
+  text: "Quien revisa no es quien escribió el código."
+- name: "Reparte el trabajo"
+  text: "Puede coordinar varios agentes en paralelo y retomar donde quedó si algo se interrumpe."
+- name: "No repite trabajo"
+  text: "Lo que ya se comprobó sobre el mismo código no se vuelve a correr."
+diagrams:
+- id: rein-method
+  title: "El camino de un cambio"
+  text: "No todos los cambios recorren todo. Uno pequeño se resuelve en la conversación actual. Uno delicado termina con una revisión independiente."
+architecture:
+- name: "El mínimo proceso posible"
+  text: "Cada paso tiene que justificar su lugar. Si no evita un error real, lo quito."
+- name: "Objetivos, no guiones"
+  text: "Le dice al agente qué debe cumplirse y le deja decidir cómo hacerlo."
+- name: "Lo importante no se deja a criterio"
+  text: "Si una prueba pasó o no lo decide un programa, no la opinión del agente."
+verified:
+- name: "El mismo pedido, tres proyectos"
+  text: "Probé «agrega soporte para euros» en tres proyectos de ejemplo. En uno bastó con activar una opción. En otro lo dejó bloqueado, porque la contabilidad solo guardaba dólares. En el tercero avisó que faltaba información para saberlo."
+limits:
+- "Esos casos muestran cómo se comporta. No demuestran que siempre sea mejor que trabajar sin REIN."
+- "Un revisor también puede pasar por alto un error."
+- "Para coordinar varios agentes necesita Orca."
 ---
 
-## <span id="una-decisión-de-ingeniería-que-se-puede-revisar"></span>Qué queda cuando termina el agente
+## Cómo se instala
 
-Un agente puede entregar un diff y decir que el cambio está listo. Construyo REIN para poder seguir la historia desde la petición original hasta una prueba que otra persona pueda repetir. El problema aparece antes de escribir código: una solicitud como «agrega soporte para euros» puede ser un ajuste de configuración o un cambio que alcanza la forma de registrar importes.
-
-REIN reúne guías para Claude Code y Codex, y una CLI que lee los comandos del proyecto, ejecuta pruebas y conserva sus resultados. Cuando hay tareas que pueden repartirse de verdad, Orca añade coordinación y permite retomar una ejecución. Para cambios delicados, REIN puede pedir una revisión independiente y vincularla a los archivos revisados. Si esos archivos cambian, la revisión anterior deja de estar vigente.
-
-## <span id="la-escala-del-cambio-dicta-las-comprobaciones"></span>Un caso que puedes comprobar
-
-En los [ejemplos públicos de REIN](https://github.com/luisfarfan/rein-agentic-kit#one-request-three-different-engineering-decisions), la misma petición sobre euros se prueba en tres repositorios de muestra. Uno ya tenía soporte desactivado. Otro guardaba únicamente dólares en su registro contable. El tercero dejaba abierta una pregunta sobre el proveedor externo. Lo interesante es que cada caso pide un trabajo distinto aunque el enunciado sea idéntico.
-
-La CLI y las guías están disponibles como código abierto. En el [tutorial sobre pruebas que no arrancan](/writing/rein-verification-outcomes/) puedes verificar por tu cuenta cómo se distingue un problema de entorno de una prueba que sí se ejecutó y falló.
+En Claude Code se agrega desde el marketplace de plugins. El programa de terminal se instala con `brew install luisfarfan/tools/rein` o `uv tool install rein-agentic-kit`.

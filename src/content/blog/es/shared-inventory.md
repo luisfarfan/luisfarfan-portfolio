@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "La última unidad del inventario"
-description: "Qué pasa cuando un pedido web y una venta en caja compiten por el último producto, y qué pruebas ayudan a comprobarlo."
+description: "Queda un solo producto y dos personas lo quieren al mismo tiempo, una en la web y otra en el local. Cómo evitar venderlo dos veces."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
 featured: true

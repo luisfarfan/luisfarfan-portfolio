@@ -1,7 +1,7 @@
 ---
 lang: "en"
 title: "What I need to see before merging agent-written code"
-description: "A concrete way to review coding-agent work by looking at the changed behavior, the test that shows it, and the code that was actually reviewed."
+description: "An agent tells you it is done. These are the things I look at before accepting its change."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
 format: note

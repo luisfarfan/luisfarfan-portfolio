@@ -16,12 +16,14 @@ async function check(path, status, marker) {
 
 await Promise.all([
   check('/', 200, 'Luis Farfán'),
-  check('/', 200, 'data-workbench'),
-  check('/en/', 200, 'Explore projects'),
+  check('/', 200, 'hero-work'),
+  check('/en/', 200, 'All projects'),
   check('/writing/', 200, '<h1>Blog</h1>'),
   check('/writing/', 200, 'data-search-control'),
-  check('/projects/proxima/', 200, '214store'),
-  check('/en/projects/aigateway-local/', 200, 'One API, finite hardware'),
+  check('/projects/proxima/', 200, 'celulares.proxima.pe'),
+  check('/projects/forjen/', 200, 'class="d-node'),
+  check('/en/projects/aegis/', 200, 'AEGIS gateway'),
+  check('/en/projects/aigateway-local/', 200, 'aigateway-local'),
   check('/en/projects/nivuki/', 200, '/media/nivuki-demo.mp4'),
   check('/writing/verifiable-code-changes/', 200, 'hreflang="en"'),
   check('/writing/shared-inventory/', 200, 'data-language="sql"'),

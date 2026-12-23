@@ -4,6 +4,7 @@ import { topics, type Topic } from '../config/topics';
 import type { CollectionEntry } from 'astro:content';
 import { dateLabel, entryPath, href, media, readingMinutes, slug, type Locale } from '../lib/content';
 import InventoryCover from './InventoryCover.astro';
+import Arrow from './Arrow.astro';
 const { lang, posts: writing, updates, tag, collection, archive = false } = Astro.props as {
   lang: Locale;
   posts: CollectionEntry<'writing'>[];
@@ -32,7 +33,7 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
 ---
 <div class="engineering-wrap engineering-blog" data-preview-blog data-main={String(main)} data-result-label={es ? 'Resultados' : 'Results'}>
   <header class="blog-intro">
-    {!main && <a href={href(lang,'writing')} class="text-cta">← Blog</a>}
+    {!main && <a href={href(lang,'writing')} class="back"><Arrow kind="back" /> Blog</a>}
     <h1>{title}</h1>
     {main && <p>{es ? 'Cómo construyo software, las decisiones detrás de mis productos y lo que aprendo con IA.' : 'I write about building software, the choices behind my products, and what I’m learning from AI.'}</p>}
   </header>
@@ -62,16 +63,15 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
       </div>
     </details>
     <a href={href(lang,'writing/archive')} aria-current={archive ? 'page' : undefined}>{es ? 'Archivo' : 'Archive'}</a>
-    <a href={href(lang)+'rss.xml'} class="blog-rss" aria-label={es ? 'RSS · Suscribirse al blog' : 'RSS · Subscribe to the blog'}>RSS <span aria-hidden="true">↗</span></a>
+    <a href={href(lang)+'rss.xml'} class="blog-rss" aria-label={es ? 'RSS · Suscribirse al blog' : 'RSS · Subscribe to the blog'}>RSS <Arrow kind="out" /></a>
   </div>
   <p class="visually-hidden" role="status" data-blog-status></p>
   <p class="blog-empty" data-blog-empty hidden>{es ? 'Prueba con otro término o cambia el formato.' : 'Try a different search or change the format.'}</p>
   {feature && <section class="blog-feature" data-item data-kind={feature.data.format} data-text={searchText(feature)}>
     <a href={href(lang,entryPath(feature))} class:list={['featured-story', { 'has-cover': inventory || featuredImage?.kind === 'image' }]}>
       <div>
-        <p class="section-label">{es ? 'Lectura destacada' : 'Featured reading'}</p>
         <h2>{feature.data.title}</h2><p class="story-deck">{feature.data.description}</p>
-        <p class="story-meta">{articleMeta(feature)} <span class="link-arrow" aria-hidden="true">↗</span></p>
+        <p class="story-meta">{es ? 'Lectura destacada' : 'Featured reading'} · {articleMeta(feature)} <Arrow /></p>
       </div>
       {inventory ? <InventoryCover lang={lang} /> : featuredImage?.kind === 'image' &&
         <img class="featured-image" src={featuredImage.src} width={featuredImage.width} height={featuredImage.height} alt="" decoding="async" />}
@@ -86,11 +86,11 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
           {items.filter(({ data }) => !year || data.date.getUTCFullYear() === year).map((post) =>
             <li data-item data-kind={post.data.format} data-text={searchText(post)} data-archive={post.data.archive ? 'true' : undefined} hidden={main && post.data.archive}>
               <a href={href(lang,entryPath(post))}>
-                <div class="post-main"><p class="post-type">{formats[post.data.format][lang]}{post.data.archive && main ? (es ? ' · Archivo' : ' · Archive') : ''}</p>
+                <div class="post-main">
                   {year ? <h4>{post.data.title}</h4> : <h3>{post.data.title}</h3>}
                   <p class="story-deck">{post.data.description}</p>
                 </div>
-                <div class="post-date"><time datetime={post.data.date.toISOString().slice(0,10)}>{dateLabel(post.data.date,lang)}</time><span class="link-arrow" aria-hidden="true">↗</span></div>
+                <div class="post-date"><time datetime={post.data.date.toISOString().slice(0,10)}>{dateLabel(post.data.date,lang)}</time><span class="post-type">{formats[post.data.format][lang]}{post.data.archive && main ? (es ? ' · Archivo' : ' · Archive') : ''}</span></div>
               </a>
             </li>
           )}
@@ -100,9 +100,9 @@ const articleMeta = (entry: typeof writing[number]) => `${formats[entry.data.for
     {main && <section class="blog-release" data-group>
       <h2>{es ? 'Avances y versiones' : 'Updates and releases'}</h2>
       <ul class="clean release-list">
-        {updates.map((update) => <li data-item data-kind={update.data.kind} data-text={`${update.data.title} ${update.data.description} ${update.data.project}`}>
+        {updates.slice(0, 8).map((update) => <li data-item data-kind={update.data.kind} data-text={`${update.data.title} ${update.data.description} ${update.data.project}`}>
           <a href={`${href(lang,'changelog')}#${slug(update)}`}>
-            <p class="post-type">{formats[update.data.kind][lang]}</p><h3>{update.data.title}</h3><time datetime={update.data.date.toISOString().slice(0,10)}>{dateLabel(update.data.date,lang)}</time>
+            <h3>{update.data.title}</h3><p class="release-meta"><time datetime={update.data.date.toISOString().slice(0,10)}>{dateLabel(update.data.date,lang)}</time><span class="post-type">{formats[update.data.kind][lang]}</span></p>
           </a>
         </li>)}
       </ul>

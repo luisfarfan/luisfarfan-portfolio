@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import { identity, ui } from '../config/identity';
+import { view, type Locale } from '../lib/content';
+import Arrow from './Arrow.astro';
+
+const { lang } = Astro.props as { lang: Locale };
+const t = ui[lang];
+const page = await view(lang, 'about');
+const { Content } = await render(page);
+---
+<div class="shell about">
+  <header class="page-title">
+    <h1>{page.data.title}</h1>
+    <p class="page-deck">{page.data.statement ?? page.data.description}</p>
+  </header>
+  <div class="about-grid">
+    <article class="prose"><Content /></article>
+    <aside class="about-side">
+      <h2>{t.principles}</h2>
+      <dl class="about-principles">
+        {page.data.principles.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </aside>
+  </div>
+  <section class="about-career">
+    <h2>{t.career}</h2>
+    <ol class="clean career">
+      {page.data.career.map(({ period, role, place, text }) => <li>
+        <p class="career-period num">{period}</p>
+        <div>
+          <h3>{place}</h3>
+          <p class="career-role">{role}</p>
+          <p>{text}</p>
+        </div>
+      </li>)}
+    </ol>
+    <p class="about-links">
+      {identity.profiles.map(({ name, url }) => <a class="text-cta" href={url}>{name} <Arrow kind="out" /></a>)}
+    </p>
+  </section>
+</div>

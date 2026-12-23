@@ -1,27 +1,30 @@
 ---
 lang: en
 title: aigateway-local
-order: 70
+order: 90
+area: lab
 status: experimental
 group: lab
-category: "Local AI tooling"
-description: "An experiment in sending text, audio, image, and video jobs to local models without everything competing for the GPU at once."
-stack: [Python, FastAPI, Redis]
-architecture:
-- name: "One API for several job types"
-  text: "FastAPI accepts text, audio, image, and video jobs through one interface."
-- name: "Queuing and concurrency"
-  text: "Jobs have priorities, and each modality can limit how many run at once."
-- name: "Progress and artifacts"
-  text: "Clients can subscribe to progress and retrieve generated files when a job finishes."
+category: "Local AI"
+tagline: "Lines up the AI jobs on your computer so they don't overload it."
+description: "aigateway-local is a service for using AI models installed on your own machine. Your programs send it text, audio, image or video jobs, and it decides when each one runs."
+stack: [Python, FastAPI, PostgreSQL, Redis]
+media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/aigateway-local
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/aigateway-local" }
+facts:
+- { label: API, value: "OpenAI-compatible" }
+problem:
+- "Ask your computer to transcribe audio, generate an image and answer a question at the same time, and the three models fight over the same video memory. Everything slows down or crashes."
+solution:
+- "aigateway-local takes every job and queues it by priority. It can allow only one image at a time, for example. Your program isn't left waiting: it sees live progress and picks up the result when it is ready."
+- "When you swap one model for another, you do it here once. Your programs don't notice."
+architecture:
+- name: "Compatible with OpenAI"
+  text: "A program written for the OpenAI API can point at your machine with few changes."
+- name: "Results are kept"
+  text: "Generated files stay available to collect later."
+limits:
+- "It is an experiment you have to install and maintain yourself."
+- "The repository doesn't declare a license yet."
 ---
-
-## One API, finite hardware
-
-On a local machine, a transcription, an image generation job, and a language model can all want the same memory. I’m exploring what a shared API looks like when it has to decide when each job runs. Clients can submit a job and follow its progress without holding the request open until the model finishes.
-
-A queue handles priorities and concurrency by modality. Model providers sit behind a shared interface, which keeps the choice of engine on the service side instead of in every caller. The [public repository](https://github.com/luisfarfan/aigateway-local) describes the architecture and how to run the experiment yourself.

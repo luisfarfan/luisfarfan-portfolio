@@ -2,47 +2,71 @@
 lang: es
 title: PROXIMA
 order: 0
+area: commerce
 status: launch
 group: project
 featured: true
 category: "Software para comercios"
-description: "La plataforma que estoy construyendo para que los negocios peruanos vendan por WhatsApp, en su tienda web y en el local, con la operación en un solo lugar."
-stack:
-- FastAPI
-- PostgreSQL
-- Astro
-- TypeScript
-architecture:
-- name: "Un comercio, sus canales"
-  text: "La tienda web, WhatsApp, la caja y el panel comparten catálogo, clientes, pedidos e inventario."
-- name: "Una plataforma para muchos comercios"
-  text: "FastAPI y PostgreSQL sostienen el backend multi-tenant. Cada comercio trabaja con sus datos y permisos dentro de una plataforma compartida."
-- name: "Aplicaciones para distintos contextos"
-  text: "El escaparate usa Astro, la caja de escritorio se apoya en Tauri y la aplicación móvil se desarrolla con Flutter. La infraestructura compartida corre en AWS."
-- name: "Comprobantes e IA"
-  text: "La facturación electrónica parte de la venta. El catálogo asistido por IA y las consultas por WhatsApp se apoyan en los datos del comercio."
-media: []
+tagline: "Un sistema de ventas que se entiende solo, con una tienda web hecha como las caras."
+description: "PROXIMA le da a un negocio peruano su tienda web, su caja, su inventario y sus boletas electrónicas en un solo sistema. Está pensado para usarse sin capacitación y para hacer por el dueño todo el trabajo que pueda."
+stack: [FastAPI, PostgreSQL, Astro, TypeScript, Tauri]
+cover: proxima-catalog
+media: [proxima-pos, proxima-store, proxima-receipt, proxima-today, proxima-ask, proxima-whatsapp]
 links:
-- name: proxima.pe
-  url: https://proxima.pe/
-cover: proxima
-layout: feature
+- { name: proxima.pe, url: "https://proxima.pe/" }
+- { name: "Tienda de ejemplo", url: "https://celulares.proxima.pe/" }
+facts:
+- { label: Rol, value: "Fundador · ingeniería y producto" }
+- { label: Para, value: "Negocios en Perú" }
+- { label: Planes, value: "Gratis · Emprende S/ 69 al mes" }
+- { label: Caja, value: "Windows y Mac" }
+origin:
+- "Los sistemas de ventas que conozco son muy difíciles de entender. Tienen miles de opciones y dependen de capacitaciones y soporte. Al final, el negocio los usa para vender y emitir comprobantes a SUNAT, y casi nada más."
+- "Yo quería lo contrario: que PROXIMA fuera como un amigo que te resuelve las cosas. Que un negocio pueda empezar solo, sin llamar a nadie para que le explique, y que el sistema haga el trabajo pesado."
+- "Y que además le deje una tienda web bien hecha, como si hubiera pagado miles de dólares por ella."
+problem:
+- "Imagina una tienda de cómputo en una galería de Lima. Recibe pedidos por WhatsApp, cobra en el mostrador, lleva su stock en un Excel y emite las boletas en otro programa. Cada venta se anota varias veces, a mano."
+- "La tienda web queda siempre para después. Una buena cuesta mucho, y hay que cargar cientos de productos uno por uno, con foto y descripción."
+solution:
+- "El dueño pega su lista de productos, aunque solo tenga los nombres. PROXIMA propone la foto y las especificaciones de cada uno, y él revisa antes de publicar su tienda."
+- "Desde ahí todo está conectado. Si vende un teclado en el local, deja de estar disponible en la web, y la boleta sale de esa misma venta."
+- "No tiene que aprenderse los menús. Escribe con sus palabras lo que necesita y PROXIMA lo lleva a la pantalla correcta. Y en «Hoy» ve qué falta atender y qué conviene reponer."
+capabilities:
+- name: "Tienda web"
+  text: "Lista para vender en <code>tunegocio.proxima.pe</code> o en tu propio dominio, con un diseño según el rubro."
+- name: "Caja para el local"
+  text: "Se instala en Windows o Mac y sigue cobrando aunque se corte internet."
+- name: "Boletas y facturas electrónicas"
+  text: "Se emiten ante SUNAT desde la misma venta, igual que las guías de remisión."
+- name: "El negocio desde WhatsApp"
+  text: "Desde un menú en su WhatsApp, el dueño consulta cuánto vendió, qué stock le queda y qué pedidos tiene. También puede sumar stock."
+- name: "Inventario en varios almacenes"
+  text: "Todos los pedidos, vengan de la web, de WhatsApp o del local, llegan a una sola bandeja."
+- name: "Un resumen de cada día"
+  text: "La pantalla «Hoy» muestra lo vendido, lo que está pendiente y lo que conviene reponer."
+diagrams:
+- id: proxima-platform
+  title: "Todo entra al mismo lugar"
+  text: "La web, la caja y WhatsApp no tienen cada uno su copia del stock. Leen y escriben en el mismo sistema, y por eso los números coinciden."
+- id: proxima-offline
+  title: "Qué pasa si se corta internet"
+  text: "La caja guarda la venta en la computadora y puede imprimir una constancia para el cliente. Cuando vuelve la conexión, la venta se envía sola y se emite la boleta."
+architecture:
+- name: "Un solo backend para todos los canales"
+  text: "Reservar una unidad o cerrar un pedido se programa una sola vez. Si cambio una regla, cambia en la web, en la caja y en WhatsApp al mismo tiempo."
+- name: "Los datos de cada negocio, separados"
+  text: "Todos los comercios usan la misma plataforma, hecha con FastAPI y PostgreSQL, pero cada uno ve únicamente lo suyo."
+- name: "La IA propone y el dueño decide"
+  text: "La IA completa fichas de productos y entiende preguntas. Las cifras salen de las ventas registradas, y por WhatsApp nada cambia hasta que el dueño toca «Confirmar»."
+verified:
+- name: "Puedes usarla hoy"
+  text: "El registro está abierto en <a href=\"https://proxima.pe/\">proxima.pe</a>. Hay un plan gratis y uno de S/ 69 al mes, sin comisión por venta."
+- name: "Puedes recorrer una tienda"
+  text: "<a href=\"https://celulares.proxima.pe/\">celulares.proxima.pe</a> es una tienda de ejemplo, con pedidos de demostración."
+limits:
+- "Está pensada solo para Perú: soles, SUNAT y ventas por WhatsApp."
+- "La app para celular todavía está en desarrollo."
+- "Las capturas muestran un negocio ficticio, Cómputo Andino."
 ---
 
-## <span id="un-inventario-que-cruza-canales"></span>El trabajo que hay detrás de una venta
-
-Fundé PROXIMA para construir una plataforma comercial para pequeños y medianos negocios en Perú. Piensa en una tienda que ya toma pedidos por WhatsApp, cobra en un local y lleva parte del catálogo en Excel. Abrir una web añade un canal. El problema de fondo sigue siendo el mismo: mantener al día lo que se vende, lo que queda y lo que se le entrega al cliente.
-
-En PROXIMA, el catálogo puede empezar con esa lista de Excel y terminar en una tienda con carrito y pago en línea. El dueño puede atender pedidos, ver el historial de un cliente y consultar ventas o stock bajo desde WhatsApp. La caja está pensada para el ritmo de un local y cuenta con flujos que pueden seguir sin conexión. Cuando corresponde emitir una boleta o una factura electrónica, el comprobante se prepara desde el pedido. La operación peruana, con soles y SUNAT, es parte del producto desde el principio.
-
-## Dónde entra la IA
-
-Uso IA para reducir trabajo repetitivo. Una lista de nombres de productos es un buen punto de partida para sugerir fichas que el comercio pueda revisar antes de publicar. Las cifras de ventas y stock salen de los registros del negocio. Las operaciones de escritura por WhatsApp incluyen una confirmación. Esa frontera importa porque ayudar a completar una descripción y cambiar el inventario tienen consecuencias distintas.
-
-## <span id="decisión-de-producto"></span>Lo que comparten las aplicaciones
-
-La web, la caja y el móvil tienen formas de uso distintas. El backend compartido reúne las reglas de catálogo, inventario y pedidos, con separación por comercio. La caja puede seguir atendiendo durante un corte de Internet, así que la sincronización forma parte del problema de producto. En [La última unidad del inventario](/writing/shared-inventory/) explico una parte concreta: dos pedidos compiten por el mismo producto y el sistema tiene que decidir cuál puede confirmarse.
-
-## <span id="qué-estoy-preparando"></span>Dónde está hoy
-
-El registro está abierto y el [sitio de PROXIMA](https://proxima.pe/precios/) detalla qué incluye cada plan y qué se agrega por módulo. La aplicación móvil es una línea separada de desarrollo. [214store](https://214store.proxima.pe/) es una tienda de demostración donde puedes recorrer un catálogo realista y ver el escaparate en funcionamiento.
+En [La última unidad del inventario](/writing/shared-inventory/) explico con código qué pasa cuando dos personas intentan comprar el último producto al mismo tiempo.

@@ -1,37 +1,67 @@
 ---
 lang: es
 title: FORMA
-order: 30
+order: 60
+area: creation
 status: pre-alpha
 group: project
-featured: false
 category: "Diseño tipográfico"
-description: "Un editor de fuentes de código abierto con núcleo en Rust, construido para que una persona y un agente puedan trabajar sobre la misma tipografía."
-stack:
-- Rust
-- MCP
-- OpenType
-architecture:
-- name: "El documento"
-  text: "El modelo guarda glifos, curvas, componentes, métricas y el historial de cambios."
-- name: "Operaciones compartidas"
-  text: "La CLI y MCP usan el mismo motor. Las revisiones permiten detectar si alguien editó un glifo entre una lectura y una escritura."
-- name: "Exportación"
-  text: "El núcleo valida la geometría, renderiza especímenes y usa fontc para compilar archivos TTF y WOFF2."
-media: []
+tagline: "Le das la imagen de un alfabeto y te devuelve una tipografía completa."
+description: "FORMA es un editor libre para crear tipografías con ayuda de la IA. Convierte las letras de una imagen en una fuente que puedes instalar, y tú decides qué letras se quedan."
+stack: [Rust, MCP, SQLite, fontc]
+media: [forma-sheet, forma-neon, forma-claude, forma-codex]
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/forma
-cover: forma
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/forma" }
+- { name: "Conectar un agente", url: "https://github.com/luisfarfan/forma/blob/main/docs/guides/connect-agents.md" }
+facts:
+- { label: Versión, value: "0.0.1" }
+- { label: Licencia, value: "MIT o Apache-2.0" }
+- { label: Funciones para agentes, value: "62" }
+- { label: Editor gráfico, value: "Todavía no" }
+origin:
+- "El editor de tipografías que quería usar era de pago, y crear una letra desde cero me resultaba muy difícil."
+- "Justo en ese momento estábamos haciendo Creative Lab, la parte de PROXIMA que crea banners para las tiendas. Yo quería que tuvieran tipografías propias, de esas que sorprenden, y no las mismas que usa todo el mundo."
+- "De ahí nació FORMA: poder imaginar un alfabeto, tenerlo en una imagen y convertirlo en una tipografía de verdad."
+problem:
+- "Puedes tener un alfabeto precioso en una imagen y no poder escribir ni una palabra con él. Para usarlo hay que redibujar cada letra, agregar tildes, números y signos, y ajustar el espacio entre ellas."
+- "Es un trabajo largo, que pide experiencia y programas especializados. Por eso casi todos terminamos usando las mismas fuentes."
+solution:
+- "FORMA reconoce las letras de la imagen y las convierte en trazos editables. Después completa las tildes y los signos que faltan a partir de las letras que ya tiene, y ajusta el espacio."
+- "Tú revisas letra por letra y apruebas o rechazas. También puedes pedirle a un agente como Claude Code o Codex que dibuje o corrija. Si intenta cambiar algo que tú acabas de tocar, FORMA lo detiene."
+capabilities:
+- name: "De imagen a letras"
+  text: "Convierte la imagen de un alfabeto en letras que puedes editar."
+- name: "Completa lo que falta"
+  text: "Arma tildes y signos con el mismo estilo de las letras que ya tiene."
+- name: "Tú apruebas cada letra"
+  text: "Ves lo que hizo y decides qué se queda."
+- name: "Un agente puede dibujar"
+  text: "Claude Code y Codex usan las mismas funciones que tú, con las mismas reglas."
+- name: "Exporta fuentes reales"
+  text: "TTF y WOFF2, listas para instalar o usar en una web."
+- name: "Guarda el historial"
+  text: "Sabes quién hizo cada cambio, tú o el agente, y puedes deshacerlo."
+diagrams:
+- id: "forma-image"
+  title: "De una imagen a una tipografía"
+  text: "FORMA hace el trabajo repetitivo y se detiene para que revises. Ninguna letra se da por buena hasta que la apruebas."
+- id: "forma-engine"
+  title: "Una sola puerta de entrada"
+  text: "La terminal y el agente usan las mismas funciones y pasan por las mismas reglas. No hay un camino alternativo para saltárselas."
+architecture:
+- name: "Las reglas están en el motor"
+  text: "No dependen de que el agente sea cuidadoso. Si algo requiere tu aprobación, el motor no lo ejecuta sin ella."
+- name: "Solo ve lo que le muestras"
+  text: "El agente trabaja únicamente en las carpetas que autorizas."
+verified:
+- name: "Una tipografía completa"
+  text: "El 21 de diciembre de 2026 hice Forma Neon a partir de tres imágenes de letras y signos. Tiene 119 caracteres, con Ñ, tildes y números. Tomó 29 minutos, sin contar las imágenes, y no hubo que redibujar ninguna letra."
+- name: "Dos agentes, el mismo encargo"
+  text: "Les pedí a Claude Code y a Codex que dibujaran las letras H, O, n y o desde cero. Los dos lo lograron sin errores."
+- name: "Fuentes que funcionan"
+  text: "Las tres pasaron las pruebas de OTS, HarfBuzz y fontspector, que revisan si una fuente está bien hecha."
+limits:
+- "Está en una etapa muy temprana y hay que compilarlo desde el código."
+- "Todavía no tiene ventana ni lienzo publicado: hoy se usa desde la terminal o a través de un agente."
+- "Las fuentes variables siguen en desarrollo."
 ---
-
-## <span id="de-los-contornos-al-archivo-de-fuente"></span>Una letra tiene que funcionar dentro de una fuente
-
-En FORMA estoy construyendo un editor de tipografía de código abierto. Dibujar una «O» es solo el comienzo. También hay que cerrar sus contornos, decidir cuánto espacio deja a cada lado y comprobar cómo se lee junto con otras letras. La muestra de esta página salió de una prueba pequeña: dibujar varios glifos, corregir la geometría y exportar un TTF instalable.
-
-El motor en Rust administra el documento y sus operaciones. La terminal y los clientes MCP pueden dibujar contornos, ajustar métricas, renderizar una vista previa y exportar la fuente. Un agente edita sobre una revisión concreta. Si una persona acaba de cambiar ese glifo, el motor detecta el conflicto. El historial conserva quién hizo cada edición y permite deshacerla. Las operaciones destructivas pasan primero por una aprobación.
-
-## <span id="elegir-el-núcleo-antes-que-la-interfaz"></span>El motor está primero
-
-FORMA está en prealfa. El [repositorio](https://github.com/luisfarfan/forma#what-works-today) documenta el núcleo, la CLI y MCP, con exportación de TTF y WOFF2. El trazado de letras a partir de imágenes forma parte del trabajo en curso. La aplicación gráfica completa y los instaladores siguen en la hoja de ruta.

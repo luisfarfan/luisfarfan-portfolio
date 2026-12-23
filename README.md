@@ -2,7 +2,7 @@
 
 The bilingual personal site of Luis Farfán, a software engineer and founder of PROXIMA. The site brings together project case studies, a technical blog, experiments, and release notes.
 
-The Modern Engineering design uses Geist and Geist Mono, graphite and steel-blue tones, a project explorer with real captures, and a restrained responsive layout. Both themes follow the system until the visitor chooses a preference. Pointer effects and animated previews respect reduced motion.
+The work leads: each project has a color plate with a real capture on the home, and a case page that states the problem, the solution, how it works (as a diagram), what has been verified and what is still missing. Type is Mona Sans, with Geist Mono for code and version numbers. Both themes follow the system until the visitor chooses a preference, and motion respects reduced motion. `PRODUCT.md` and `DESIGN.md` record who the site is for and how it should look; `EDITORIAL.md` is the voice guide.
 
 ## Local development
 
@@ -46,7 +46,17 @@ Astro Content Collections validate the Markdown frontmatter in `src/content/`. S
 | Home copy, biography, and supporting pages | `src/content/views/{es,en}/` |
 | Captures, video, and localized media metadata | `public/media/` and `src/content/media.json` |
 
-To add the home portrait, place the image in `public/media/`, register its dimensions and alt text for both languages in `src/content/media.json`, and set its media ID in the `portrait` field of both `home.md` files.
+### Project pages
+
+A project is one Markdown file per language. Its frontmatter carries the whole case: `tagline`, `problem`, `solution`, `capabilities`, `diagrams`, `architecture`, `verified`, `limits` and `facts` (a fact labelled `Versión` / `Version` is the one shown on plates and lists). `area` decides where it appears: `commerce`, `agents` and `creation` on the home and on Projects, `lab` on Lab. The Markdown body is optional extra context.
+
+### Diagrams
+
+Diagrams are data, not images. Each one is a bilingual spec in `src/diagrams/index.ts` (nodes on a 10-unit grid, edges, optional groups) that `src/components/Diagram.astro` draws as inline SVG with the site's tokens, so it follows the theme and the project's color. A project page references a diagram by its `id`.
+
+### Media
+
+Place files in `public/media/<project>/` and register them in `src/content/media.json` with dimensions, alt text and a caption in both languages. An image may have a `dark` variant, shown in the dark theme. A video with `loop: true` plays muted while it is on screen and gets controls when the visitor prefers reduced motion.
 
 ## Deployment
 

@@ -1,8 +1,23 @@
 ---
 lang: en
 title: "Luis Farfán"
-description: "Luis Farfán is a software engineer and the founder of PROXIMA in Lima, Peru. Explore his products, open-source projects, and writing on engineering and AI."
-experience: "I got my start at INEI and went on to build frontend, backend, and cloud systems and lead engineering work with teams in Peru, Spain, and Chile."
+description: "Luis Farfán, software engineer in Lima and founder of PROXIMA. See my products and the open source tools I make for programming with AI."
+statement: "I build products. And the tools to build them."
+areas:
+- id: "commerce"
+  title: "Commerce"
+  text: "The system I founded so a Peruvian business can sell without the hassle."
+- id: "agents"
+  title: "My tools for programming with AI"
+  text: "I made them because I needed them. My agents overloaded the computer, every project had its own rules and my keys were all over the place. They are open source and each one works on its own."
+- id: "creation"
+  title: "Video, letters and 3D worlds"
+  text: "My creative projects. In MOTIVE and FORMA you work alongside an AI agent and have the last word. In NIVUKI, the audience is the one that steps in."
+- id: "lab"
+  title: "Lab"
+  text: "Smaller projects: experiments, utilities and one I have archived."
 ---
 
-I’ve spent more than 13 years building software. These days I’m building [PROXIMA](/en/projects/proxima/), a commerce platform for businesses in Peru. This site is where I share the products I make, the architecture decisions behind them, and what I learn from working with AI and open source.
+I'm Luis Farfán, a software engineer in Lima. I founded [PROXIMA](/en/projects/proxima/), a sales system a business can use without anyone explaining it.
+
+I program with several AI agents at once, so fast that my MacBook couldn't keep up. To bring order to that work I made my own tools, and I publish them as open source.

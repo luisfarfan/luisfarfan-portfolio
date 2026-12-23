@@ -1,7 +1,7 @@
 ---
 lang: "en"
 title: "MOTIVE developer preview"
-description: "A portable development build for test recordings and local streaming from the native studio."
+description: "The first version for developers: it lets you try recording and streaming on your own Mac."
 date: "2026-11-18"
 project: "motive"
 kind: "update"

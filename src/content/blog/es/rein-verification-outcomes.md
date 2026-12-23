@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "Cuando un test falla y cuando ni siquiera arrancó"
-description: "Prueba con el código público de REIN cómo se distinguen una aserción fallida, un problema de entorno y un proceso que agotó el tiempo."
+description: "No es lo mismo que una prueba falle a que nunca haya corrido. Un tutorial corto para distinguirlo, con ejemplos que puedes ejecutar."
 date: "2026-11-28"
 tags: [engineering, developer-tools, ai]
 format: tutorial

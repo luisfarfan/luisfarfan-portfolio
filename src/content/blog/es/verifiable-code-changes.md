@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "Qué necesito ver antes de aceptar código de un agente"
-description: "Una forma de revisar un cambio de IA usando la conducta que cambió, la prueba que lo demuestra y la revisión que queda vigente."
+description: "Un agente te dice que terminó. Esto es lo que reviso antes de aceptar su cambio."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
 format: note
