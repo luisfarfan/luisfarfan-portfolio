@@ -1,63 +1,160 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
-import { dateLabel, href, slug, type Locale } from '../lib/content';
-import Media from './Media.astro';
+import { dateLabel, entryPath, href, media, slug, type Locale } from '../lib/content';
+import Arrow from './Arrow.astro';
+import Diagram from './Diagram.astro';
 import EntryList from './EntryList.astro';
-import ReinPreview from './ReinPreview.astro';
-interface Props { entry: CollectionEntry<'projects'>; updates: CollectionEntry<'updates'>[]; writing: CollectionEntry<'writing'>[]; lang: Locale }
-const { entry, updates, writing, lang } = Astro.props;
+import ForjenFlow from './ForjenFlow.astro';
+import ForjenSystem from './ForjenSystem.astro';
+import Media from './Media.astro';
+import ReinFlow from './ReinFlow.astro';
+import ReinRun from './ReinRun.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>; projects: CollectionEntry<'projects'>[];
+  updates: CollectionEntry<'updates'>[]; writing: CollectionEntry<'writing'>[]; lang: Locale;
+}
+const { entry, projects, updates, writing, lang } = Astro.props;
 const { data } = entry;
+const id = slug(entry);
 const t = ui[lang];
 const { Content } = await render(entry);
-const parent = data.group === 'lab' ? 'lab' : 'projects';
-const primaryMedia = data.layout === 'split' ? data.media[0] ?? data.cover : data.cover;
-const gallery = data.media.filter((id) => id !== primaryMedia);
-const key = slug(entry);
-const releases = updates.filter((update) => update.data.project === key);
-const related = writing.filter((post) => post.data.projects.includes(key));
+const cover = data.cover ? await media(data.cover) : undefined;
+const portrait = !!cover && cover.height > cover.width;
+// FORMA shows a picture and the typeface made from it instead of a capture.
+const specimens = id === 'forma' ? data.media.slice(0, 2) : [];
+// FORJEN and REIN have no picture of their own: each opens with a drawing of how it works and shows a session it really ran.
+const drawing = id === 'forjen' ? { Cover: ForjenSystem, Flow: ForjenFlow } : id === 'rein' ? { Cover: ReinRun, Flow: ReinFlow } : undefined;
+const flat = specimens.length > 0 || !!drawing;
+const gallery = data.media.filter((item) => item !== data.cover && !specimens.includes(item));
+const releases = updates.filter((update) => update.data.project === id).slice(0, 4);
+const posts = writing.filter((post) => post.data.projects.includes(id)).slice(0, 3);
+const next = projects[(projects.findIndex((candidate) => candidate.id === entry.id) + 1) % projects.length];
+const index = data.group === 'lab' ? 'lab' : 'projects';
+const iso = (date: Date) => date.toISOString().slice(0, 10);
 ---
-<article class:list={['project-case', `case-${data.layout}`, `case-${key}`]}>
-  <header class="page-title case-title">
-    <a class="back quiet-link" href={href(lang, parent)}><span aria-hidden="true">←</span> {t.nav[parent]}</a>
-    <p class="meta project-kicker">{data.category} <span aria-hidden="true">·</span> {t.status[data.status]}</p>
-    <h1>{data.title}</h1>
-    <p class="page-deck">{data.description}</p>
-    {data.links.length > 0 && <div class="detail-links">
-      {data.links.map(({ name, url }) => <a class="quiet-link" href={url}>{name} <span aria-hidden="true">↗</span></a>)}
-    </div>}
+<article class:list={['case', { 'case-portrait': portrait, 'case-flat': flat, 'case-plain': !cover && !flat }]} data-project={id}>
+  <header class="case-hero">
+    <div class="shell case-hero-inner">
+      <div class="case-intro">
+        <a class="back" href={href(lang, index)}><Arrow kind="back" /> {t.nav[index]}</a>
+        <h1>{data.title}</h1>
+        <p class="case-deck">{data.tagline}</p>
+        <p class="case-lead">{data.description}</p>
+        <dl class="case-facts">
+          <div><dt>{lang === 'es' ? 'Estado' : 'Status'}</dt><dd>{t.status[data.status]}</dd></div>
+          {data.facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        {data.links.length > 0 && <p class="case-links">
+          {data.links.map(({ name, url }, position) => <a class={position === 0 ? 'button' : 'text-cta'} href={url}>{name} <Arrow kind="out" /></a>)}
+        </p>}
+      </div>
+      {drawing ? <div class="case-cover case-cover-flat"><drawing.Cover lang={lang} /></div>
+        : cover ? <div class="case-cover"><Media id={data.cover!} lang={lang} descriptive priority /></div>
+        : specimens.length > 0 && <div class="case-cover case-cover-flat specimens">{specimens.map((item) => <Media id={item} lang={lang} caption priority />)}</div>}
+    </div>
   </header>
-  <div class="case-grid">
-    <div class="case-narrative prose"><Content /></div>
-    {primaryMedia ? <div class="case-media"><Media id={primaryMedia} lang={lang} caption priority={data.layout === 'feature'} /></div> : key === 'rein' && <div class="case-media"><ReinPreview lang={lang} caption /></div>}
-    <aside class="tech-aside">
-      <h2>{t.stack}</h2>
-      <ul class="clean tags">{data.stack.map((tag) => <li>{tag}</li>)}</ul>
-    </aside>
+
+  <div class="shell case-body">
+    {data.origin.length > 0 && <section class="case-origin">
+      <h2>{t.origin}</h2>
+      <div>{data.origin.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>}
+
+    {data.versions.length > 0 && <section class="case-section case-versions">
+      <h2>{t.versions}</h2>
+      <ol>
+        {data.versions.map(({ name, date, problem, gain, gap }) => <li>
+          <h3>{name} <span>{date}</span></h3>
+          <dl>
+            <div><dt>{t.why}</dt><dd>{problem}</dd></div>
+            <div><dt>{t.gain}</dt><dd>{gain}</dd></div>
+            <div><dt>{t.gap}</dt><dd>{gap}</dd></div>
+          </dl>
+        </li>)}
+      </ol>
+    </section>}
+
+    {data.problem.length > 0 && <section class="case-origin">
+      <h2>{t.problem}</h2>
+      <div>{data.problem.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>}
+
+    <section class="case-origin">
+      <h2>{t.solution}</h2>
+      <div>
+        {data.solution.map((paragraph) => <p set:html={paragraph} />)}
+        {data.capabilities.length > 0 && <ul class="case-list">{data.capabilities.map((item) => <li set:html={item} />)}</ul>}
+      </div>
+    </section>
+
+    {data.powers.length > 0 && <section class="case-powers">
+      {data.powers.map(({ name, text }) => <div><h3>{name}</h3><p>{text}</p></div>)}
+    </section>}
+
+    {drawing && <drawing.Flow lang={lang} />}
+
+    {data.diagrams.length > 0 && <section class="case-section case-how">
+      <h2>{t.how}</h2>
+      {data.diagrams.map((diagram) => <div class="case-diagram">
+        <div class="case-diagram-copy"><h3 set:html={diagram.title} /><p set:html={diagram.text} /></div>
+        <Diagram id={diagram.id} lang={lang} />
+      </div>)}
+    </section>}
+
+    {gallery.length > 0 && <section class="case-section">
+      <h2>{t.gallery}</h2>
+      <div class:list={['case-gallery', { odd: gallery.length % 2 === 1 }]}>
+        {gallery.map((item) => <Media id={item} lang={lang} caption />)}
+      </div>
+    </section>}
+
+    <section class="case-section case-origin case-notes">
+      <h2>{t.architecture}</h2>
+      <div>{data.architecture.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>
+    {data.verified.length > 0 && <section class="case-origin case-notes">
+      <h2>{t.verified}</h2>
+      <div>{data.verified.map((paragraph) => <p set:html={paragraph} />)}</div>
+    </section>}
+    {data.limits.length > 0 && <section class="case-origin case-notes">
+      <h2>{t.limits}</h2>
+      <ul class="case-list">{data.limits.map((limit) => <li set:html={limit} />)}</ul>
+    </section>}
+
+    {entry.body?.trim() && <section class="case-section case-story prose"><Content /></section>}
+
+    <section class="case-section case-foot">
+      <div>
+        <h2>{t.stack}</h2>
+        <ul class="clean tags">{data.stack.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      {releases.length > 0 && <div>
+        <h2>{t.updates}</h2>
+        <ul class="clean case-releases">
+          {releases.map((update) => <li>
+            <a href={`${href(lang, 'changelog')}#${slug(update)}`}>
+              <span>{update.data.title}</span>
+              <time datetime={iso(update.data.date)}>{dateLabel(update.data.date, lang)}</time>
+            </a>
+          </li>)}
+        </ul>
+      </div>}
+    </section>
+
+    {posts.length > 0 && <section class="case-section">
+      <h2>{t.writingAbout}</h2>
+      <EntryList entries={posts} lang={lang} compact />
+    </section>}
   </div>
-  <section class="architecture">
-    <h2>{t.architecture}</h2>
-    <dl>
-      {data.architecture.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-  {gallery.length > 0 && <section class="project-gallery">
-    <h2>{t.footage}</h2>
-    <div class="gallery">{gallery.map((id) => <Media id={id} lang={lang} caption />)}</div>
-  </section>}
-  {releases.length > 0 && <section class="inner-section">
-    <h2>{t.recentUpdates}</h2>
-    <ul class="clean home-updates case-updates">
-      {releases.map((update) => <li>
-        <a href={`${href(lang, 'changelog')}#${slug(update)}`}>
-          <time class="meta" datetime={update.data.date.toISOString().slice(0, 10)}>{dateLabel(update.data.date, lang)} · {t.kind[update.data.kind]}</time>
-          {update.data.title} <span aria-hidden="true">↗</span>
-        </a>
-      </li>)}
-    </ul>
-  </section>}
-  {related.length > 0 && <section class="related">
-    <h2>{t.related}</h2>
-    <EntryList entries={related} lang={lang} />
-  </section>}
+
+  {next && next.id !== entry.id && <nav class="case-next" aria-label={t.next} data-project={slug(next)}>
+    <a class="shell" href={href(lang, entryPath(next))}>
+      <span class="case-next-label">{t.next}</span>
+      <span class="case-next-name">{next.data.title}</span>
+      <span class="case-next-text">{next.data.tagline}</span>
+      <Arrow />
+    </a>
+  </nav>}
 </article>

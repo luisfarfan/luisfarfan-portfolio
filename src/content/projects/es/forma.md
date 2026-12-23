@@ -1,37 +1,52 @@
 ---
 lang: es
 title: FORMA
-order: 30
+order: 60
+area: creation
 status: pre-alpha
 group: project
-featured: false
 category: "Diseño tipográfico"
-description: "Un editor de fuentes de código abierto con núcleo en Rust, construido para que una persona y un agente puedan trabajar sobre la misma tipografía."
-stack:
-- Rust
-- MCP
-- OpenType
-architecture:
-- name: "El documento"
-  text: "El modelo guarda glifos, curvas, componentes, métricas y el historial de cambios."
-- name: "Operaciones compartidas"
-  text: "La CLI y MCP usan el mismo motor. Las revisiones permiten detectar si alguien editó un glifo entre una lectura y una escritura."
-- name: "Exportación"
-  text: "El núcleo valida la geometría, renderiza especímenes y usa fontc para compilar archivos TTF y WOFF2."
-media: []
+tagline: "Le das la imagen de un alfabeto y te saca la tipografía."
+description: "Quería letras propias para los banners de PROXIMA. El editor que quería usar era de pago y dibujar una letra desde cero me costaba mucho. Con FORMA parto de una imagen y saco una fuente que se instala."
+stack: [Rust, MCP, SQLite, fontc]
+media: [forma-sheet, forma-neon, forma-claude, forma-codex]
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/forma
-cover: forma
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/forma" }
+- { name: "Conectar un agente", url: "https://github.com/luisfarfan/forma/blob/main/docs/guides/connect-agents.md" }
+facts:
+- { label: Versión, value: "0.0.1" }
+- { label: Licencia, value: "MIT o Apache-2.0" }
+- { label: Funciones para agentes, value: "62" }
+- { label: Editor gráfico, value: "Todavía no" }
+origin:
+- "El editor de tipografías que quería usar era de pago, y crear una letra desde cero me resultaba muy difícil."
+- "Justo estábamos haciendo Creative Lab, la parte de PROXIMA que crea los banners de las tiendas. Yo quería que tuvieran letras propias, de esas que sorprenden, y no las mismas de siempre. Por eso hice FORMA."
+solution:
+- "Le pasas la imagen con el alfabeto y FORMA saca cada letra. Con esas mismas letras arma las tildes y los signos que faltan, y ajusta el espacio entre ellas."
+- "Después las revisas una por una y dices cuáles quedan. Si alguna no te gusta, la corriges tú o se lo pides a Claude Code o a Codex. Si el agente quiere cambiar algo que acabas de tocar, FORMA no lo deja."
+capabilities:
+- "Exporta en TTF y WOFF2, para instalar la fuente o usarla en una web."
+- "Encuentra errores del dibujo que a simple vista no se ven, como un trazo abierto o un punto repetido, y los corrige."
+- "Ajusta solo el espacio entre cada par de letras, como la A y la V."
+- "Con las letras que ya tiene la fuente arma signos como ×, °, ™ y º."
+- "Un agente también puede dibujar letras desde cero."
+- "Queda anotado quién hizo cada cambio y lo puedes deshacer."
+diagrams:
+- id: forma-image
+  title: "De la imagen a la fuente"
+  text: "FORMA hace lo repetitivo y para cuando te toca revisar."
+- id: forma-engine
+  title: "Tú y el agente usan lo mismo"
+  text: "Los dos pasan por las mismas reglas, y ninguno se las puede saltar."
+architecture:
+- "Si algo necesita tu aprobación, el programa no lo hace hasta que se la das, por más que el agente insista."
+- "El agente solo entra a las carpetas que le permites."
+verified:
+- "El 21 de diciembre de 2026 hice Forma Neon con tres imágenes. Tiene 119 caracteres, con la Ñ, tildes y números. Tomó 29 minutos, sin contar las imágenes, y no tuve que redibujar ninguna letra."
+- "También les pedí a Claude Code y a Codex que dibujaran la H, la O, la n y la o desde cero. A los dos les salió."
+- "Las tres fuentes pasaron las revisiones de OTS, HarfBuzz y fontspector."
+limits:
+- "Está recién empezando y tienes que compilarlo tú."
+- "Todavía no tiene ventana. Se usa desde la terminal o con un agente."
+- "Las fuentes variables siguen en desarrollo."
 ---
-
-## <span id="de-los-contornos-al-archivo-de-fuente"></span>Una letra tiene que funcionar dentro de una fuente
-
-En FORMA estoy construyendo un editor de tipografía de código abierto. Dibujar una «O» es solo el comienzo. También hay que cerrar sus contornos, decidir cuánto espacio deja a cada lado y comprobar cómo se lee junto con otras letras. La muestra de esta página salió de una prueba pequeña: dibujar varios glifos, corregir la geometría y exportar un TTF instalable.
-
-El motor en Rust administra el documento y sus operaciones. La terminal y los clientes MCP pueden dibujar contornos, ajustar métricas, renderizar una vista previa y exportar la fuente. Un agente edita sobre una revisión concreta. Si una persona acaba de cambiar ese glifo, el motor detecta el conflicto. El historial conserva quién hizo cada edición y permite deshacerla. Las operaciones destructivas pasan primero por una aprobación.
-
-## <span id="elegir-el-núcleo-antes-que-la-interfaz"></span>El motor está primero
-
-FORMA está en prealfa. El [repositorio](https://github.com/luisfarfan/forma#what-works-today) documenta el núcleo, la CLI y MCP, con exportación de TTF y WOFF2. El trazado de letras a partir de imágenes forma parte del trabajo en curso. La aplicación gráfica completa y los instaladores siguen en la hoja de ruta.

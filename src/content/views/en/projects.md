@@ -1,5 +1,5 @@
 ---
 lang: en
 title: "Projects"
-description: "What I’m building, from commerce software for Peru to tools for live production, type design, and working with agents."
+description: "PROXIMA, my tools for programming with AI, and what I'm making with video, typefaces and games."
 ---

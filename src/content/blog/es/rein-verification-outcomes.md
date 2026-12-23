@@ -1,7 +1,7 @@
 ---
 lang: es
 title: "Cuando un test falla y cuando ni siquiera arrancó"
-description: "Prueba con el código público de REIN cómo se distinguen una aserción fallida, un problema de entorno y un proceso que agotó el tiempo."
+description: "Un agente te dice que falló el test y resulta que nunca corrió. Cómo darte cuenta, con un ejemplo que puedes ejecutar."
 date: "2026-11-28"
 tags: [engineering, developer-tools, ai]
 format: tutorial
@@ -10,11 +10,11 @@ projects: [rein]
 repositories: [{name: "REIN en GitHub", url: "https://github.com/luisfarfan/rein-agentic-kit"}]
 ---
 
-Una prueba que falla te da una pista sobre el código. Un ejecutable que falta te da una pista sobre el entorno. Para quien recibe una tarea de un agente, perder esa diferencia puede significar corregir una implementación que todavía no se pudo poner a prueba. En [REIN](/projects/rein/) separé esos resultados antes de resumirlos para la revisión.
+Un agente te dice «falló el test». Vas a revisar el código, buscas un rato y no encuentras nada raro. Resulta que el test nunca corrió, porque faltaba instalar algo. Para que eso no pase, en [REIN](/projects/rein/) separo las dos cosas: cuando la prueba falla y cuando ni siquiera arrancó.
 
-## Ejecutar las comprobaciones del repositorio
+## Pruébalo tú
 
-El ejemplo usa una revisión fija del repositorio y las pruebas de su módulo de verificación. Basta Python con `unittest`.
+Este ejemplo usa una versión fija del repositorio. Solo necesitas Python.
 
 ```sh
 git clone https://github.com/luisfarfan/rein-agentic-kit.git
@@ -23,9 +23,9 @@ git checkout 1406c03bab627ff7a5ba8e07dc64c144048189ae
 python3 -m unittest tests.test_verify_commands -v
 ```
 
-El [verificador de esa revisión](https://github.com/luisfarfan/rein-agentic-kit/blob/1406c03bab627ff7a5ba8e07dc64c144048189ae/plugins/rein/lib/verify.py) reconoce 126 y 127 como estados en los que el comando no pudo invocarse. Si se agota el tiempo, conserva ese resultado por separado. En una prueba que sí arrancó, la salida importa tanto como el número.
+Cuando un comando no se puede ejecutar, la terminal suele devolver 126 o 127. El [verificador](https://github.com/luisfarfan/rein-agentic-kit/blob/1406c03bab627ff7a5ba8e07dc64c144048189ae/plugins/rein/lib/verify.py) de esa versión reconoce esos dos números y también anota aparte cuando se acabó el tiempo.
 
-## Leer las señales que deja el comando
+## El número solo no alcanza
 
 ```mermaid
 flowchart LR
@@ -40,10 +40,12 @@ flowchart LR
   E --> F
 ```
 
-Piensa en `npm run` con un nombre de script que no existe. El ejecutable de npm funciona y devuelve un error, pero tu prueba jamás se ejecutó. REIN busca mensajes conocidos del wrapper, como `missing script:`. Esa señal es útil para ese caso. Si la herramienta cambia el texto o usa otro código, la salida aún requiere interpretación.
+Por ejemplo, corres `npm run` con un script que no existe. npm sí arrancó y devolvió un error, así que por el número parece que falló la prueba. Pero tu prueba nunca corrió. Por eso REIN también lee la salida y busca mensajes conocidos, como `missing script:`.
 
-## Qué acredita cada comando
+No es infalible. Si la herramienta cambia ese mensaje, toca leer la salida y ver qué pasó.
 
-`rein verify` sirve para comprobar si los comandos de un proyecto se pueden ejecutar. `rein gate` responde otra pregunta: si las comprobaciones del cambio pasaron, fallaron o quedaron sin verificar. El [README de la revisión](https://github.com/luisfarfan/rein-agentic-kit/blob/1406c03bab627ff7a5ba8e07dc64c144048189ae/README.md) documenta los códigos 0, 1 y 126 para esos resultados.
+## Qué hace cada comando
 
-Cuando una entrega dice «falló el test», el primer paso práctico es mirar qué comando corrió y qué salida dejó. Ese detalle te dice si debes abrir el código de la prueba, revisar el entorno o repetirla con un límite apropiado.
+Con `rein verify` ves si los comandos de tu proyecto se pueden ejecutar. Con `rein gate` ves si las pruebas de tu cambio pasaron (0), fallaron (1) o quedaron sin comprobar (126). Está explicado en el [README](https://github.com/luisfarfan/rein-agentic-kit/blob/1406c03bab627ff7a5ba8e07dc64c144048189ae/README.md) de esa versión.
+
+Así que, si alguien te dice que falló el test, pídele primero qué comando corrió y qué salió en la terminal. Con eso ya sabes si toca revisar el código o tu instalación.

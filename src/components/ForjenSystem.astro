@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../lib/content';
+// The whole of FORJEN as one loop. Every figure is real: PROXIMA's fleet and experiments, and the sample session in ForjenFlow.
+const { lang } = Astro.props as { lang: Locale };
+const es = lang === 'es';
+const repos = Array.from({ length: 21 });
+// Seconds: when each of the five requests asked, how long it waited and how long it ran.
+const queue = [[0, .1, 4.2], [.4, 4, 4.2], [.8, 8, 0], [1.2, 7.7, 4.2], [1.6, 11.6, 4.2]];
+const pct = (seconds: number) => `${(seconds / 17.4) * 100}%`;
+const experiments = [...Array(9).fill('kept'), ...Array(5).fill('dropped'), ...Array(5).fill('open')];
+const t = es ? {
+  label: 'FORJEN es una vuelta que no se detiene. Lleva las reglas a 21 repositorios, revisa cada cambio, reparte la máquina entre los agentes y usa lo que midió para mejorar esas reglas.',
+  rules: ['Pone las reglas', 'Llegan a los 21 repositorios de PROXIMA'],
+  check: ['Revisa cada cambio', 'Esta función tenía 2 caminos y pasó a tener 17'],
+  limit: 'límite 15', stop: 'no pasa',
+  turns: ['Reparte la máquina', 'Cinco agentes piden turno y uno ni tiene que correr'],
+  learn: ['Mejora con lo que midió', '19 experimentos: 9 se quedaron, 5 se fueron y 5 siguen abiertos'],
+  hub: 'tú y tus agentes',
+} : {
+  label: 'FORJEN is a loop that keeps going. It takes the rules to 21 repositories, checks every change, shares the machine between the agents and uses what it measured to improve those rules.',
+  rules: ['Sets the rules', 'They reach PROXIMA’s 21 repositories'],
+  check: ['Checks every change', 'This function had 2 paths and went up to 17'],
+  limit: 'limit 15', stop: 'stopped',
+  turns: ['Shares the machine', 'Five agents ask for a turn and one doesn’t even need to run'],
+  learn: ['Improves with what it measured', '19 experiments: 9 stayed, 5 went and 5 are still open'],
+  hub: 'you and your agents',
+};
+---
+<div class="loop" role="img" aria-label={t.label}>
+  <div class="loop-ring" aria-hidden="true">
+    <div class="loop-part">
+      <b>{t.rules[0]}</b>
+      <span class="loop-repos">{repos.map(() => <i />)}</span>
+      <span>{t.rules[1]}</span>
+    </div>
+    <div class="loop-part">
+      <b>{t.check[0]}</b>
+      <span class="loop-bars">
+        <i class="loop-limit"><em>{t.limit}</em></i>
+        <i class="loop-bar" style="height:11.8%"><em>2</em></i>
+        <i class="loop-bar loop-over" style="height:100%"><em>17, {t.stop}</em></i>
+      </span>
+      <span>{t.check[1]}</span>
+    </div>
+    <div class="loop-part">
+      <b>{t.turns[0]}</b>
+      <span class="loop-queue">{queue.map(([at, wait, run]) => <i>
+        <i class="loop-wait" style={`left:${pct(at)};width:${pct(wait)}`} />
+        {run ? <i class="loop-run" style={`left:${pct(at + wait)};width:${pct(run)}`} /> : <i class="loop-reused" style={`left:${pct(at + wait)}`} />}
+      </i>)}</span>
+      <span>{t.turns[1]}</span>
+    </div>
+    <div class="loop-part">
+      <b>{t.learn[0]}</b>
+      <span class="loop-tries">{experiments.map((kind) => <i class={`loop-${kind}`} />)}</span>
+      <span>{t.learn[1]}</span>
+    </div>
+    <span class="loop-hub"><strong>FORJEN</strong><span>{t.hub}</span></span>
+    <svg class="loop-arrow loop-a1" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" /></svg>
+    <svg class="loop-arrow loop-a2" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" /></svg>
+    <svg class="loop-arrow loop-a3" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" /></svg>
+    <svg class="loop-arrow loop-a4" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7" /></svg>
+  </div>
+</div>

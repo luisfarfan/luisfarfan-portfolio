@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "MOTIVE: vista previa para desarrolladores"
-description: "Una compilación portátil para probar grabación y streaming local desde el estudio nativo."
+description: "La primera versión para desarrolladores. Ya puedes probar cómo graba y transmite en tu Mac."
 date: "2026-11-18"
 project: "motive"
 kind: "update"

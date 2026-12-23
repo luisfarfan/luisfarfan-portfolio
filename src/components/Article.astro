@@ -8,6 +8,7 @@ import InventoryDemo from './InventoryDemo.astro';
 import InventoryCover from './InventoryCover.astro';
 import { formats, series } from '../config/editorial';
 import TopicLinks from './TopicLinks.astro';
+import Arrow from './Arrow.astro';
 
 interface Props { entry: CollectionEntry<'writing'>; writing: CollectionEntry<'writing'>[]; lang: Locale }
 const { entry, writing, lang } = Astro.props;
@@ -27,14 +28,14 @@ const related = writing
 <article class="article">
   <div class="reading-progress" data-reading-progress aria-hidden="true" hidden></div>
   <header class="article-header">
-    <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>
-    <p class="meta entry-format">{formats[data.format][lang]}{data.series && <> · <a class="text-link" href={href(lang, `writing/series/${data.series}`)}>{series[data.series][lang]}</a></>}</p>
+    <a class="back" href={href(lang, 'writing')}><Arrow kind="back" /> {t.nav.writing}</a>
     <h1>{data.title}</h1>
     <p class="page-deck">{data.description}</p>
     <div class="byline">
       <a href={href(lang, 'about')}>{identity.name}</a>
       <time datetime={data.date.toISOString().slice(0, 10)}>{dateLabel(data.date, lang)}</time>
-      <span>{readingMinutes(entry.body)} {t.readingTime}</span>
+      <span>{formats[data.format][lang]} · {readingMinutes(entry.body)} {t.readingTime}</span>
+      {data.series && <a class="byline-series" href={href(lang, `writing/series/${data.series}`)}>{series[data.series][lang]}</a>}
       {data.archive && <span class="archive-label">{t.archive}</span>}
     </div>
     <TopicLinks lang={lang} items={data.tags} />
@@ -61,7 +62,7 @@ const related = writing
         {data.media.filter((id) => id !== data.cover).map((id) => <Media id={id} lang={lang} caption />)}
       </div>
       {data.repositories.length > 0 && <div class="detail-links">
-        {data.repositories.map(({ name, url }) => <a class="quiet-link" href={url}>{name} <span aria-hidden="true">↗</span></a>)}
+        {data.repositories.map(({ name, url }) => <a class="text-cta" href={url}>{name} <Arrow kind="out" /></a>)}
       </div>}
       {related.length > 0 && <section class="related">
         <h2>{t.related}</h2><EntryList entries={related} lang={lang} compact />

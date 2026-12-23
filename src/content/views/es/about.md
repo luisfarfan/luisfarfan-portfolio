@@ -1,25 +1,50 @@
 ---
 lang: es
 title: "Sobre mí"
-description: "De las aplicaciones y APIs del INEI a fundar PROXIMA. Mi trayectoria en ingeniería de software, arquitectura y liderazgo técnico desde Lima, Perú."
+description: "Luis Farfán, ingeniero de software desde 2013 y fundador de PROXIMA. Trabajó en el INEI, NTT DATA y Encora, y hoy construye sus propios productos."
+statement: "Soy ingeniero de software desde 2013. He trabajado para el Estado, para empresas de Perú, España y Chile, y ahora también tengo mi propio producto."
+principles:
+- name: "Veo el problema primero"
+  text: "Antes de programar trato de entender cómo pasa en la vida real. Por ejemplo, qué hace el que atiende cuando se va el internet y hay gente esperando para pagar."
+- name: "Lo pruebo de verdad"
+  text: "Una prueba unitaria puede pasar aunque el flujo no funcione. Prefiero usarlo como lo usaría cualquiera."
+- name: "Digo lo que falta"
+  text: "En cada proyecto vas a encontrar qué cosas todavía no hace."
+career:
+- period: "2023–hoy"
+  role: "Full Stack Developer"
+  place: "Zentagroup · CMPC"
+  text: "Aplicaciones empresariales con React y microfrontends, servicios en NestJS y Python, e infraestructura en Google Cloud con Terraform."
+- period: "2021–2023"
+  role: "Tech Lead Frontend"
+  place: "Encora"
+  text: "Arquitectura frontend con Angular y Nx, una librería de formularios dinámicos compartida entre equipos y las prácticas de prueba y entrega del equipo."
+- period: "2020–2021"
+  role: "Lead Architect"
+  place: "NTT DATA"
+  text: "Arquitectura de microfrontends con Nx para modernizar el frontend de ventas de una empresa de telecomunicaciones."
+- period: "2018–2020"
+  role: "Senior Full Stack Developer"
+  place: "Gestyde · Madrid"
+  text: "Una plataforma de paquetes turísticos: web y móvil con Angular, React e Ionic, y backend con NestJS y Django."
+- period: "2013–2017"
+  role: "Full Stack Developer"
+  place: "INEI"
+  text: "Aplicaciones y APIs del Instituto Nacional de Estadística e Informática del Perú, entre ellas sistemas para el Censo Nacional de 2017."
 ---
 
-Soy ingeniero de software y fundador de [PROXIMA](/projects/proxima/). Llevo más de 13 años trabajando en software. Empecé construyendo aplicaciones y APIs en el Instituto Nacional de Estadística e Informática del Perú. Desde entonces he trabajado con equipos de Perú, España y Chile y he pasado por el frontend, el backend, la arquitectura y la infraestructura cloud.
+Empecé en 2013 en el INEI, haciendo sistemas para el instituto de estadística. Ahí me tocó trabajar en los del Censo Nacional de 2017.
 
-## De construir aplicaciones a diseñar sistemas
+Después entré a Gestyde, en Madrid, donde hice la web, la app y el backend de una plataforma de paquetes turísticos. En NTT DATA me metí más en arquitectura: había una web de ventas enorme y ayudé a separarla para que cada equipo pudiera publicar su parte. En Encora lideré el frontend de un equipo. Hoy trabajo con Zentagroup para CMPC, en aplicaciones internas y servicios en Google Cloud.
 
-En Gestyde trabajé en web, móvil y backend desde Madrid. En NTT DATA pasé a liderar arquitectura de aplicaciones. En Encora me tocó llevar decisiones de arquitectura frontend al día a día de un equipo, con monorepos y formas de entregar cambios que todos pudieran usar. Mi trabajo con Zentagroup para CMPC amplió ese recorrido a aplicaciones empresariales y servicios en Google Cloud.
+## PROXIMA
 
-## Construir productos desde Perú
+Fundé [PROXIMA](/projects/proxima/) porque los sistemas de ventas que conozco son muy difíciles de entender. Tienen miles de opciones y los negocios terminan usándolos solo para vender y mandar comprobantes a SUNAT. Yo quiero que PROXIMA sea como un amigo que te ayuda con el negocio, y que puedas empezar sin que nadie te capacite.
 
-Fundé PROXIMA para construir una plataforma alrededor del trabajo real de un comercio peruano. Una tienda online es solo una parte. También están el pedido que entra por WhatsApp, el cobro en el local y la boleta que tiene que salir de la misma venta. Esa combinación hace que el producto tenga problemas propios del lugar donde se usa, desde la facturación electrónica hasta lo que pasa cuando se cae la conexión en caja.
+## Cómo programo ahora
 
-También construyo herramientas de código abierto. En [MOTIVE](/projects/motive/) exploro la producción en directo con un motor nativo. En [REIN](/projects/rein/) trabajo en cómo planificar, probar y revisar cambios hechos con agentes. [FORMA](/projects/forma/) lleva esa colaboración al diseño de tipografía. Una decisión que comparten estos proyectos es poner las reglas del trabajo en el motor que usan tanto una persona como un agente. En el [blog](/writing/) entro en el detalle de esas decisiones.
+Gran parte del código de PROXIMA lo escriben agentes de IA. Yo decido qué se hace y qué se publica. Así, en ocho meses llegué a tener como veinte proyectos, y todo lo que había alrededor se me desordenó.
 
-## Trayectoria
+Por eso hice [FORJEN](/projects/forjen/), que puso orden en las reglas, las pruebas y los agentes de todos mis repositorios. [AEGIS](/projects/aegis/) salió porque tenía las claves por todos lados. Con [REIN](/projects/rein/) los agentes revisan el código antes de tocarlo, y [PRISM UI](/projects/prism-ui/) tiene los botones y tablas que uso en mis apps de escritorio.
 
-- **Zentagroup · CMPC** · Full Stack Developer desde 2023. Aplicaciones empresariales, microfrontends y servicios en Google Cloud.
-- **Encora** · Tech Lead Frontend, 2021–2023. Arquitectura frontend, monorepos y prácticas de entrega.
-- **NTT DATA** · Lead Architect, 2020–2021. Arquitectura de aplicaciones y microfrontends.
-- **Gestyde** · Senior Full Stack Developer, 2018–2020. Desarrollo web, móvil y backend desde Madrid.
-- **INEI** · Full Stack Developer, 2013–2017. Aplicaciones y APIs para el Instituto Nacional de Estadística e Informática del Perú.
+También estoy haciendo [MOTIVE](/projects/motive/), para lives, y [FORMA](/projects/forma/), para crear tipografías.

@@ -1,5 +1,5 @@
 ---
 lang: es
 title: "Proyectos"
-description: "Lo que estoy construyendo, desde una plataforma para comercios peruanos hasta herramientas de streaming, tipografía e ingeniería con agentes."
+description: "PROXIMA, mis herramientas para programar con IA y lo que estoy haciendo de video, tipografías y juegos."
 ---

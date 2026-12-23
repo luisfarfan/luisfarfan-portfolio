@@ -1,7 +1,7 @@
 ---
 lang: en
 title: REIN v2.1.2
-description: "Ship keeps unresolved questions visible while a delegated run is in progress."
+description: "If an agent leaves a question pending, it now stays visible until you answer it."
 date: 2026-11-02
 project: rein
 kind: release

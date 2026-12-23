@@ -1,44 +1,542 @@
 {
-  "proxima": {
+  "proxima-catalog": {
     "kind": "image",
-    "src": "/media/proxima.webp",
-    "width": 1360,
-    "height": 944,
+    "src": "/media/proxima/catalog.webp",
+    "width": 1900,
+    "height": 1268,
     "alt": {
-      "es": "Portada de 214store con catálogo y precios de componentes de PC",
-      "en": "214store homepage with a PC hardware catalog and prices"
+      "es": "Pantalla de PROXIMA con tres productos listos a la izquierda y la tienda en un teléfono a la derecha",
+      "en": "PROXIMA screen with three finished products on the left and the store on a phone on the right"
     },
     "caption": {
-      "es": "214store, una tienda de demostración hecha con PROXIMA.",
-      "en": "214store, a demo storefront built with PROXIMA."
+      "es": "De una lista pegada a productos con foto, ficha y precio. Cómputo Andino es el comercio ficticio que usa el sitio de PROXIMA.",
+      "en": "From a pasted list to products with a photo, a spec sheet and a price. Cómputo Andino is the fictional shop PROXIMA’s site uses."
     }
   },
-  "motive": {
+  "proxima-pos": {
     "kind": "image",
-    "src": "/media/motive.webp",
+    "src": "/media/proxima/pos.webp",
+    "width": 1700,
+    "height": 1136,
+    "alt": {
+      "es": "Caja de PROXIMA sin conexión con una venta en cola y el aviso de que la boleta se emite al reconectar",
+      "en": "PROXIMA’s register offline, with a sale in the queue and a note that the receipt is issued on reconnect"
+    },
+    "caption": {
+      "es": "La caja sin internet: la venta queda guardada y la boleta se emite al volver la conexión.",
+      "en": "The register offline: the sale is saved and the receipt is issued when the connection returns."
+    }
+  },
+  "proxima-store": {
+    "kind": "image",
+    "src": "/media/proxima/store.webp",
+    "width": 1700,
+    "height": 730,
+    "alt": {
+      "es": "Portada de la tienda de ejemplo celulares.proxima.pe con un Xiaomi destacado",
+      "en": "Home page of the sample store celulares.proxima.pe featuring a Xiaomi phone"
+    },
+    "caption": {
+      "es": "celulares.proxima.pe, la tienda de ejemplo. Puedes entrar y probar el carrito.",
+      "en": "celulares.proxima.pe, the sample store. You can go in and try the cart."
+    }
+  },
+  "proxima-receipt": {
+    "kind": "image",
+    "src": "/media/proxima/receipt.webp",
+    "width": 1700,
+    "height": 1131,
+    "alt": {
+      "es": "Detalle de una boleta aceptada por SUNAT con botones para PDF, XML, CDR y envío por WhatsApp",
+      "en": "Detail of a receipt accepted by SUNAT with buttons for PDF, XML, CDR and sending by WhatsApp"
+    },
+    "caption": {
+      "es": "Una boleta aceptada por SUNAT, emitida desde el pedido.",
+      "en": "A receipt accepted by SUNAT, issued from the order."
+    }
+  },
+  "proxima-today": {
+    "kind": "image",
+    "src": "/media/proxima/today.webp",
+    "width": 1700,
+    "height": 1136,
+    "alt": {
+      "es": "Pantalla Hoy de PROXIMA con las ventas de la semana, pendientes por resolver y una oportunidad de reposición",
+      "en": "PROXIMA’s Today screen with the week’s sales, pending items and a restocking suggestion"
+    },
+    "caption": {
+      "es": "La pantalla «Hoy»: cuánto se vendió, qué falta atender y qué reponer.",
+      "en": "The “Today” screen: what sold, what needs attention and what to restock."
+    }
+  },
+  "proxima-ask": {
+    "kind": "image",
+    "src": "/media/proxima/ask.webp",
+    "width": 1700,
+    "height": 1130,
+    "alt": {
+      "es": "Buscador de PROXIMA que responde a «que alguien me ayude en la caja» con dos caminos posibles",
+      "en": "PROXIMA’s navigator answering “someone to help me at the register” with two possible paths"
+    },
+    "caption": {
+      "es": "El dueño escribe lo que necesita y PROXIMA lo lleva a la pantalla correcta.",
+      "en": "The owner types what they need and PROXIMA takes them to the right screen."
+    }
+  },
+  "proxima-whatsapp": {
+    "kind": "image",
+    "src": "/media/proxima/whatsapp.webp",
+    "width": 900,
+    "height": 1000,
+    "alt": {
+      "es": "Conversación de WhatsApp donde PROXIMA responde las ventas del día y pide confirmar antes de sumar stock",
+      "en": "WhatsApp conversation where PROXIMA answers the day’s sales and asks to confirm before adding stock"
+    },
+    "caption": {
+      "es": "El dueño revisa sus ventas y suma stock desde su WhatsApp.",
+      "en": "The owner checks sales and adds stock from their own WhatsApp."
+    }
+  },
+  "forjen-overview": {
+    "kind": "image",
+    "src": "/media/forjen/overview-light.webp",
+    "width": 1800,
+    "height": 1174,
+    "alt": {
+      "es": "FORJEN Desktop con el estado de los repositorios de una organización",
+      "en": "FORJEN Desktop showing the state of an organization’s repositories"
+    },
+    "caption": {
+      "es": "La pantalla principal de FORJEN Desktop, con una organización de ejemplo.",
+      "en": "The main screen of FORJEN Desktop, with a sample organization."
+    },
+    "dark": "/media/forjen/overview-dark.webp"
+  },
+  "forjen-live": {
+    "kind": "image",
+    "src": "/media/forjen/live-light.webp",
+    "width": 1320,
+    "height": 859,
+    "alt": {
+      "es": "Vista en vivo de FORJEN Desktop con las verificaciones que corren en ese momento",
+      "en": "FORJEN Desktop’s live view with the verifications running right now"
+    },
+    "caption": {
+      "es": "En vivo: quién está trabajando en qué, y hasta dónde llegó cada cambio.",
+      "en": "Live: who is working on what, and how far each change got."
+    },
+    "dark": "/media/forjen/live-dark.webp"
+  },
+  "forjen-certification": {
+    "kind": "image",
+    "src": "/media/forjen/certification-view-light.webp",
+    "width": 1320,
+    "height": 860,
+    "alt": {
+      "es": "Vista de certificación de FORJEN Desktop con el árbol certificado y sus checks",
+      "en": "FORJEN Desktop’s certification view with the certified tree and its checks"
+    },
+    "caption": {
+      "es": "Qué repositorios tienen su versión actual revisada y aprobada.",
+      "en": "Which repositories have their current version checked and approved."
+    },
+    "dark": "/media/forjen/certification-view-dark.webp"
+  },
+  "forjen-flow": {
+    "kind": "image",
+    "src": "/media/forjen/flow-light.webp",
+    "width": 1320,
+    "height": 860,
+    "alt": {
+      "es": "Vista de flujo de FORJEN Desktop con el recorrido de un cambio hasta la entrega",
+      "en": "FORJEN Desktop’s flow view with a change’s path to delivery"
+    },
+    "caption": {
+      "es": "Cuánto tiempo tomó cada revisión y por qué se hizo.",
+      "en": "How long each check took and why it ran."
+    },
+    "dark": "/media/forjen/flow-dark.webp"
+  },
+  "forjen-runs": {
+    "kind": "image",
+    "src": "/media/forjen/runs-light.webp",
+    "width": 1320,
+    "height": 860,
+    "alt": {
+      "es": "Historial de ejecuciones en FORJEN Desktop",
+      "en": "Run history in FORJEN Desktop"
+    },
+    "caption": {
+      "es": "El historial: qué se ejecutó y cómo terminó.",
+      "en": "The history: what ran and how it ended."
+    },
+    "dark": "/media/forjen/runs-dark.webp"
+  },
+  "forjen-performance": {
+    "kind": "image",
+    "src": "/media/forjen/performance-light.webp",
+    "width": 1320,
+    "height": 860,
+    "alt": {
+      "es": "Vista de rendimiento de FORJEN Desktop con la duración de las verificaciones",
+      "en": "FORJEN Desktop’s performance view with verification durations"
+    },
+    "caption": {
+      "es": "Dónde se va el tiempo de verificación.",
+      "en": "Where verification time goes."
+    },
+    "dark": "/media/forjen/performance-dark.webp"
+  },
+  "aegis-overview": {
+    "kind": "image",
+    "src": "/media/aegis/overview-light.webp",
+    "width": 1800,
+    "height": 1182,
+    "alt": {
+      "es": "AEGIS Studio con el resumen de secretos, servicios y agentes de un proyecto",
+      "en": "AEGIS Studio with a project’s summary of secrets, services and agents"
+    },
+    "caption": {
+      "es": "La pantalla principal de AEGIS Studio, con datos de ejemplo.",
+      "en": "The main screen of AEGIS Studio, with sample data."
+    },
+    "dark": "/media/aegis/overview-dark.webp"
+  },
+  "aegis-secrets": {
+    "kind": "image",
+    "src": "/media/aegis/secrets-light.webp",
+    "width": 1320,
+    "height": 867,
+    "alt": {
+      "es": "Lista de secretos en AEGIS Studio con sus nombres y ubicaciones, sin valores",
+      "en": "Secrets list in AEGIS Studio with names and locations and no values"
+    },
+    "caption": {
+      "es": "La lista de claves muestra nombres y ubicaciones, nunca el valor.",
+      "en": "The key list shows names and places, never the value."
+    },
+    "dark": "/media/aegis/secrets-dark.webp"
+  },
+  "aegis-graph": {
+    "kind": "image",
+    "src": "/media/aegis/graph-light.webp",
+    "width": 1320,
+    "height": 867,
+    "alt": {
+      "es": "Grafo de AEGIS Studio que une secretos con los servicios que los consumen",
+      "en": "AEGIS Studio graph linking secrets to the services that consume them"
+    },
+    "caption": {
+      "es": "Qué proyectos usan cada clave.",
+      "en": "Which projects use each key."
+    },
+    "dark": "/media/aegis/graph-dark.webp"
+  },
+  "aegis-agents": {
+    "kind": "image",
+    "src": "/media/aegis/agents-light.webp",
+    "width": 1320,
+    "height": 867,
+    "alt": {
+      "es": "Vista de agentes en AEGIS Studio con sus sesiones y permisos",
+      "en": "Agents view in AEGIS Studio with sessions and permissions"
+    },
+    "caption": {
+      "es": "Los agentes conectados y lo que puede hacer cada uno.",
+      "en": "The connected agents and what each one can do."
+    },
+    "dark": "/media/aegis/agents-dark.webp"
+  },
+  "aegis-policy": {
+    "kind": "image",
+    "src": "/media/aegis/policy-light.webp",
+    "width": 1320,
+    "height": 867,
+    "alt": {
+      "es": "Editor de políticas de AEGIS Studio",
+      "en": "Policy editor in AEGIS Studio"
+    },
+    "caption": {
+      "es": "La política: denegado por defecto, permitido por operación.",
+      "en": "The policy: denied by default, allowed per operation."
+    },
+    "dark": "/media/aegis/policy-dark.webp"
+  },
+  "aegis-audit": {
+    "kind": "image",
+    "src": "/media/aegis/audit-light.webp",
+    "width": 1320,
+    "height": 867,
+    "alt": {
+      "es": "Registro de auditoría de AEGIS Studio con cada llamada de un agente",
+      "en": "Audit log in AEGIS Studio with each call an agent made"
+    },
+    "caption": {
+      "es": "El historial de cada llamada que hizo un agente.",
+      "en": "The history of every call an agent made."
+    },
+    "dark": "/media/aegis/audit-dark.webp"
+  },
+  "prism-hero": {
+    "kind": "image",
+    "src": "/media/prism-ui/hero-light.webp",
+    "width": 1800,
+    "height": 1173,
+    "alt": {
+      "es": "Aplicación de muestra de PRISM UI con barra lateral translúcida, tabla y controles",
+      "en": "PRISM UI’s sample app with a translucent sidebar, a table and controls"
+    },
+    "caption": {
+      "es": "La aplicación de muestra de PRISM UI con Liquid Glass nativo en macOS.",
+      "en": "PRISM UI’s sample app with native Liquid Glass on macOS."
+    },
+    "dark": "/media/prism-ui/hero-dark.webp"
+  },
+  "prism-workspace": {
+    "kind": "image",
+    "src": "/media/prism-ui/workspace.webp",
     "width": 1300,
-    "height": 885,
+    "height": 847,
     "alt": {
-      "es": "Editor de MOTIVE con lienzo, capas y medidor de audio",
-      "en": "MOTIVE’s scene editor with a canvas, layers, and an audio meter"
+      "es": "Espacio de trabajo construido con PRISM UI con paneles y barra de herramientas",
+      "en": "A workspace built with PRISM UI with panels and a toolbar"
     },
     "caption": {
-      "es": "El editor nativo de MOTIVE en la vista previa para desarrolladores.",
-      "en": "MOTIVE’s native editor in the developer preview."
+      "es": "Un espacio de trabajo con paneles, barra de herramientas y listas.",
+      "en": "A workspace with panels, a toolbar and lists."
     }
   },
-  "forma": {
+  "prism-data": {
     "kind": "image",
-    "src": "/media/forma.webp",
+    "src": "/media/prism-ui/data.webp",
+    "width": 1300,
+    "height": 847,
+    "alt": {
+      "es": "Componentes de datos de PRISM UI con tablas e indicadores",
+      "en": "PRISM UI data components with tables and indicators"
+    },
+    "caption": {
+      "es": "Tablas y componentes de datos.",
+      "en": "Tables and data components."
+    }
+  },
+  "prism-palette": {
+    "kind": "image",
+    "src": "/media/prism-ui/overlay-palette.webp",
+    "width": 1300,
+    "height": 847,
+    "alt": {
+      "es": "Paleta de comandos de PRISM UI abierta sobre la aplicación",
+      "en": "PRISM UI’s command palette open over the app"
+    },
+    "caption": {
+      "es": "Una paleta de comandos de vidrio sobre la app.",
+      "en": "A glass command palette over the app."
+    }
+  },
+  "prism-material": {
+    "kind": "image",
+    "src": "/media/prism-ui/language-material.webp",
+    "width": 1300,
+    "height": 847,
+    "alt": {
+      "es": "La misma aplicación en el lenguaje visual Material Expressive",
+      "en": "The same app in the Material Expressive visual language"
+    },
+    "caption": {
+      "es": "La misma app con el estilo Material Expressive.",
+      "en": "The same app in the Material Expressive style."
+    }
+  },
+  "prism-professional": {
+    "kind": "image",
+    "src": "/media/prism-ui/language-professional.webp",
+    "width": 1300,
+    "height": 847,
+    "alt": {
+      "es": "La misma aplicación en el lenguaje visual Professional",
+      "en": "The same app in the Professional visual language"
+    },
+    "caption": {
+      "es": "El mismo código en Professional.",
+      "en": "The same code in Professional."
+    }
+  },
+  "prism-minimal": {
+    "kind": "image",
+    "src": "/media/prism-ui/language-minimal.webp",
+    "width": 1300,
+    "height": 847,
+    "alt": {
+      "es": "La misma aplicación en el lenguaje visual Minimal",
+      "en": "The same app in the Minimal visual language"
+    },
+    "caption": {
+      "es": "La misma app con el estilo Minimal.",
+      "en": "The same app in the Minimal style."
+    }
+  },
+  "prism-languages-poster": {
+    "kind": "image",
+    "src": "/media/prism-ui/languages-poster.webp",
+    "width": 720,
+    "height": 475,
+    "alt": {
+      "es": "",
+      "en": ""
+    },
+    "caption": {
+      "es": "",
+      "en": ""
+    }
+  },
+  "prism-languages": {
+    "kind": "video",
+    "src": "/media/prism-ui/languages.mp4",
+    "width": 720,
+    "height": 474,
+    "poster": "prism-languages-poster",
+    "loop": true,
+    "caption": {
+      "es": "La misma app cambia entre los cuatro estilos sin cerrarse.",
+      "en": "The same app switches between the four styles without closing."
+    }
+  },
+  "prism-refraction-poster": {
+    "kind": "image",
+    "src": "/media/prism-ui/refraction-poster.webp",
+    "width": 720,
+    "height": 475,
+    "alt": {
+      "es": "",
+      "en": ""
+    },
+    "caption": {
+      "es": "",
+      "en": ""
+    }
+  },
+  "prism-refraction": {
+    "kind": "video",
+    "src": "/media/prism-ui/refraction.mp4",
+    "width": 720,
+    "height": 474,
+    "poster": "prism-refraction-poster",
+    "loop": true,
+    "caption": {
+      "es": "La barra de vidrio deforma lo que pasa por debajo, como un vidrio real.",
+      "en": "The glass bar bends what passes beneath it, like real glass."
+    }
+  },
+  "motive-studio": {
+    "kind": "image",
+    "src": "/media/motive/studio-light.webp",
+    "width": 1800,
+    "height": 1226,
+    "alt": {
+      "es": "Estudio de MOTIVE con el lienzo del programa, escenas, capas y mezclador de audio",
+      "en": "MOTIVE’s studio with the program canvas, scenes, layers and the audio mixer"
+    },
+    "caption": {
+      "es": "El estudio nativo de MOTIVE: programa, escenas, capas y audio.",
+      "en": "MOTIVE’s native studio: program, scenes, layers and audio."
+    },
+    "dark": "/media/motive/studio-dark.webp"
+  },
+  "motive-layouts": {
+    "kind": "image",
+    "src": "/media/motive/layouts.webp",
+    "width": 1713,
+    "height": 720,
+    "alt": {
+      "es": "La misma producción de MOTIVE en formato horizontal y vertical",
+      "en": "The same MOTIVE production in landscape and portrait layouts"
+    },
+    "caption": {
+      "es": "La misma producción en horizontal y en vertical.",
+      "en": "The same production, horizontal and vertical."
+    }
+  },
+  "motive-program-poster": {
+    "kind": "image",
+    "src": "/media/motive/program-poster.webp",
+    "width": 720,
+    "height": 405,
+    "alt": {
+      "es": "",
+      "en": ""
+    },
+    "caption": {
+      "es": "",
+      "en": ""
+    }
+  },
+  "motive-program": {
+    "kind": "video",
+    "src": "/media/motive/program.mp4",
+    "width": 720,
+    "height": 404,
+    "poster": "motive-program-poster",
+    "loop": true,
+    "caption": {
+      "es": "Lo que ve el público mientras MOTIVE cambia de escena.",
+      "en": "What the audience sees while MOTIVE switches scenes."
+    }
+  },
+  "forma-sheet": {
+    "kind": "image",
+    "src": "/media/forma/neon-sheet.webp",
+    "width": 1600,
+    "height": 800,
+    "alt": {
+      "es": "Imagen con el alfabeto en mayúsculas, de trazo grueso y puntas redondas",
+      "en": "Picture of a capital alphabet with thick strokes and rounded ends"
+    },
+    "caption": {
+      "es": "Antes: una imagen del alfabeto, generada con IA.",
+      "en": "Before: a picture of the alphabet, generated with AI."
+    }
+  },
+  "forma-neon": {
+    "kind": "image",
+    "src": "/media/forma/neon-specimen.webp",
+    "width": 1200,
+    "height": 600,
+    "alt": {
+      "es": "Frases escritas con la tipografía Forma Neon: Regalos para esta Navidad, S/ 1,299, Año nuevo, Día del padre",
+      "en": "Spanish phrases set in the Forma Neon typeface, with accents, numbers and symbols"
+    },
+    "caption": {
+      "es": "Después: Forma Neon, una tipografía con la que ya se puede escribir.",
+      "en": "After: Forma Neon, a typeface you can already write with."
+    }
+  },
+  "forma-claude": {
+    "kind": "image",
+    "src": "/media/forma/h1-claude.webp",
+    "width": 896,
+    "height": 160,
+    "alt": {
+      "es": "Las letras H, O, n y o dibujadas por Claude Code con FORMA",
+      "en": "The letters H, O, n and o drawn by Claude Code with FORMA"
+    },
+    "caption": {
+      "es": "Letras dibujadas por Claude Code.",
+      "en": "Letters drawn by Claude Code."
+    }
+  },
+  "forma-codex": {
+    "kind": "image",
+    "src": "/media/forma/h1-codex.webp",
     "width": 884,
     "height": 160,
     "alt": {
-      "es": "Espécimen tipográfico con las letras H, O, n y o",
-      "en": "A type specimen showing H, O, n, and o"
+      "es": "Las letras H, O, n y o dibujadas por Codex con FORMA",
+      "en": "The letters H, O, n and o drawn by Codex with FORMA"
     },
     "caption": {
-      "es": "Una muestra de los primeros glifos exportados con FORMA.",
-      "en": "A specimen of early glyphs exported with FORMA."
+      "es": "Las mismas letras, dibujadas por Codex.",
+      "en": "The same letters, drawn by Codex."
     }
   },
   "nivuki": {
@@ -61,6 +559,7 @@
     "width": 480,
     "height": 854,
     "poster": "nivuki",
+    "loop": false,
     "caption": {
       "es": "Demo sin audio. Vivi recibe pedidos y cocina anticuchos mientras avanza la fila.",
       "en": "Silent demo. Vivi takes orders and grills skewers as the queue moves forward."

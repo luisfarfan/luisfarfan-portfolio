@@ -1,7 +1,7 @@
 ---
 lang: "en"
 title: "The last unit in stock"
-description: "A storefront and a register both see one item left. Here’s how to decide who gets it and what to test when a request is retried."
+description: "One item is left and two people want it at once, one online and one in the shop. How to avoid selling it twice."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
 featured: true

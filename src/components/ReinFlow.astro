@@ -1,0 +1,67 @@
+---
+import type { Locale } from '../lib/content';
+// Real answers of REIN 3.3.1 on the sample repository of ForjenFlow (2026-12-23), trimmed.
+const { lang } = Astro.props as { lang: Locale };
+const es = lang === 'es';
+const plan = `- [ ] T001 Guardar los descuentos en una tabla
+  - Acceptance:
+    - precio_final(100, "mayorista", "yape")
+      devuelve 80
+    - Un cliente sin descuento paga
+      el precio completo
+
+- [ ] T002 Que funcione mejor
+  - Depends on: T009`;
+---
+<section class="case-section flow">
+  <h2>{es ? 'Cuándo dice que no' : 'When it says no'}</h2>
+  <p class="flow-intro">{es
+    ? 'Corrí REIN en un repositorio de prueba y provoqué los errores a propósito. Esto es lo que respondió, recortado.'
+    : 'I ran REIN on a sample repository and caused the errors on purpose. This is what it answered, trimmed.'}</p>
+  <ol class="clean">
+    <li>
+      <h3>{es ? 'El plan está mal armado' : 'The plan is badly put together'}</h3>
+      <p>{es
+        ? 'La segunda tarea depende de otra que no existe. REIN lee el plan antes de darle trabajo a un agente y se detiene ahí, cuando todavía no se ha gastado nada.'
+        : 'The second task depends on one that doesn’t exist. REIN reads the plan before giving any agent work and stops right there, when nothing has been spent yet.'}</p>
+      <div class="flow-pair">
+        <pre tabindex="0"><code>{plan}</code></pre>
+        <pre class="flow-out flow-bad" tabindex="0"><code><b>BLOCKING</b>{`
+
+T002 depends on T009,
+which is not a task in this plan
+
+stop before any implementer is paid`}</code></pre>
+      </div>
+    </li>
+    <li>
+      <h3>{es ? 'Algo falló, pero hay que saber qué' : 'Something failed, but what?'}</h3>
+      <p>{es
+        ? 'Primero le cambié un descuento y la prueba falló, así que el agente tiene que corregir. Después escribí mal el nombre del programa que corre las pruebas. Ahí el código no tiene la culpa, y REIN lo dice para que el agente no se ponga a arreglar algo que estaba bien.'
+        : 'First I changed a discount and the test failed, so the agent has to fix it. Then I misspelled the program that runs the tests. The code isn’t to blame there, and REIN says so, so the agent doesn’t start fixing something that was fine.'}</p>
+      <div class="flow-pair flow-even">
+        <pre class="flow-out flow-bad" tabindex="0"><code><b>FAIL</b>{`
+
+test_mayorista
+AssertionError: 70.0 != 80`}</code></pre>
+        <pre class="flow-out flow-warn" tabindex="0"><code><b>SETUP</b>{`
+
+pytestt: command not found
+a setup problem, not a code problem`}</code></pre>
+      </div>
+    </li>
+    <li>
+      <h3>{es ? 'Cambiaron el código después de aprobarlo' : 'The code changed after it was approved'}</h3>
+      <p>{es
+        ? 'La revisión estaba aprobada. Cambié un solo número en un archivo y REIN dejó de darla por buena, porque nadie revisó esa versión.'
+        : 'The review was approved. I changed a single number in one file and REIN stopped accepting it, because nobody reviewed that version.'}</p>
+      <div class="flow-pair flow-even">
+        <pre class="flow-out flow-good" tabindex="0"><code><b>APPROVED and current</b></code></pre>
+        <pre class="flow-out flow-bad" tabindex="0"><code><b>gate NOT satisfied</b>{`
+
+changed since approval:
+src/precios.py`}</code></pre>
+      </div>
+    </li>
+  </ol>
+</section>

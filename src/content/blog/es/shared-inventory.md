@@ -1,7 +1,7 @@
 ---
 lang: "es"
 title: "La última unidad del inventario"
-description: "Qué pasa cuando un pedido web y una venta en caja compiten por el último producto, y qué pruebas ayudan a comprobarlo."
+description: "Queda un solo producto y dos personas lo quieren a la vez, una en la web y otra en el local. Así evito venderlo dos veces."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
 featured: true
@@ -9,13 +9,13 @@ series: building-proxima
 projects: [proxima]
 ---
 
-Queda un teclado. En la tienda web alguien lo añade al carrito mientras otra persona lo lleva a caja. Ambos canales vieron el mismo número. Solo una venta puede quedarse con esa unidad. Esta es una de las conversaciones entre producto y base de datos que aparecen cuando construyes [PROXIMA](/projects/proxima/).
+Queda un teclado. Alguien lo pone en su carrito en la web y, en ese mismo momento, otra persona lo lleva a la caja del local. Los dos vieron que quedaba uno, pero solo uno se lo puede llevar. Haciendo [PROXIMA](/projects/proxima/) me tocó resolver esto.
 
-## Una lectura y una reserva son operaciones distintas
+## Mirar el stock no es reservarlo
 
-El catálogo responde «¿qué hay?». Confirmar el pedido responde «¿se lo puedo prometer a esta persona?». Puede pasar tiempo entre esas dos preguntas. Leer el saldo y luego descontar la unidad en una operación separada crea una ventana en la que ambos pedidos podrían actuar sobre la misma lectura.
+Lo primero que uno haría es leer cuánto queda y, si hay, restar uno. El problema es que entre leer y restar pasa un tiempo, aunque sea muy corto. Si dos pedidos leen «queda 1» a la vez, los dos creen que pueden vender.
 
-Este SQL es un ejemplo reducido, con una sola fila por comercio y SKU. La condición y el descuento ocurren en la misma escritura.
+La solución es hacer las dos cosas en la misma operación. Este SQL es un ejemplo simple, con una sola fila por comercio y producto:
 
 ```sql
 UPDATE inventory
@@ -26,20 +26,24 @@ WHERE store_id = :store_id
 RETURNING available;
 ```
 
-Si el comando devuelve una fila, la operación descontó una unidad. Si devuelve cero, el canal necesita mostrar que la disponibilidad cambió. El pedido y su reserva deben guardar un resultado coherente. Si se aborta el pedido y el descuento ya quedó guardado aparte, tendremos una unidad que nadie compró y que nadie puede comprar.
+Si te devuelve una fila, la unidad es tuya. Si no devuelve nada, alguien llegó antes y tienes que avisarle al cliente que ya no hay.
 
-## El reintento debe recuperar la decisión
+El pedido y la reserva se tienen que guardar juntos. Si el pedido se cae pero el descuento ya quedó guardado, te queda una unidad que nadie compró y que nadie más puede comprar.
 
-Supongamos que la venta web sí obtuvo la unidad, pero que la conexión se cortó antes de que el navegador recibiera la respuesta. Si el cliente vuelve a enviar el pedido, el sistema debe reconocer su identidad y devolver la decisión previa. Un identificador por comercio y origen del pedido permite distinguir ese reintento de otra compra real.
+## ¿Y si se corta la conexión?
 
-La última unidad es un ejemplo fácil de visualizar. Un pedido con varias líneas añade otro problema: dos operaciones pueden intentar reservar las mismas variantes en orden opuesto. En PROXIMA hay pruebas que comprueban el orden al recorrer las reservas por depósito y variante, y que la visibilidad del catálogo se evalúa una vez para el lote. El ejercicio SQL ilustra el caso de una unidad.
+Digamos que la compra en la web sí salió, pero se fue el internet antes de que llegara la respuesta. El cliente no sabe qué pasó y vuelve a darle clic. Si el sistema lo toma como un pedido nuevo, le vendes dos veces.
 
-## Tres pruebas para una sola unidad
+Por eso cada pedido lleva un identificador. Si llega otra vez el mismo, el sistema lo reconoce y devuelve la respuesta de antes.
 
-| Escenario | Qué debería pasar |
+Con pedidos de varios productos aparece otro lío: dos pedidos pueden reservar los mismos productos en distinto orden y quedarse esperando el uno al otro. En PROXIMA las reservas siguen siempre el mismo orden, por almacén y por variante, y hay pruebas que lo revisan.
+
+## Qué probaría
+
+| Qué pasa | Qué debería salir |
 | --- | --- |
-| La caja y la web confirman dos pedidos distintos al mismo tiempo | Una sola operación se queda con la unidad. El otro canal recibe un resultado claro. |
-| La web pierde la respuesta y reenvía el mismo pedido | El reintento recupera la decisión anterior y el saldo queda igual. |
-| Un fallo aborta la transacción | La unidad sigue disponible y el pedido no queda confirmado. |
+| La caja y la web confirman a la vez dos pedidos distintos | Uno se lleva la unidad y al otro se le avisa que ya no hay. |
+| La web no recibe la respuesta y manda otra vez el mismo pedido | Recibe la misma respuesta de antes y el stock no cambia. |
+| Algo falla a la mitad | La unidad sigue disponible y el pedido no queda confirmado. |
 
-Cuando pruebes el ejemplo de abajo, empieza por la web, repite el mismo pedido y luego prueba con la caja. Los tres clics llegan desde dos canales y representan dos compras distintas. Esa diferencia es la que el sistema tiene que recordar.
+Abajo lo puedes probar. Compra primero en la web, repite ese mismo pedido y después intenta con la caja.

@@ -9,10 +9,10 @@ const { entries, lang, compact = false } = Astro.props;
 <ul class:list={['entry-list clean', { compact }]}>
   {entries.map((entry) => <li>
     <a href={href(lang, entryPath(entry))}>
-      <div><span class="entry-format meta">{formats[entry.data.format][lang]}</span><h3>{entry.data.title}</h3>{!compact && <p>{entry.data.description}</p>}</div>
-      <div class="entry-date meta">
+      <div><h3>{entry.data.title}</h3>{!compact && <p>{entry.data.description}</p>}</div>
+      <div class="entry-date">
         <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel(entry.data.date, lang)}</time>
-        {!compact && <span>{readingMinutes(entry.body)} {ui[lang].readingTime}</span>}
+        <span>{formats[entry.data.format][lang]}{!compact && ` · ${readingMinutes(entry.body)} ${ui[lang].readingTime}`}</span>
       </div>
     </a>
   </li>)}

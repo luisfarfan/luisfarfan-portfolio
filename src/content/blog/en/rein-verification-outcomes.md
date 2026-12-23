@@ -1,7 +1,7 @@
 ---
 lang: en
 title: "Did the test fail, or did it never run?"
-description: "Run REIN’s public tests to see how it distinguishes assertion failures, setup problems, and timeouts."
+description: "A test that fails is not the same as one that never ran. A short tutorial on telling them apart, with examples you can run."
 date: "2026-11-28"
 tags: [engineering, developer-tools, ai]
 format: tutorial

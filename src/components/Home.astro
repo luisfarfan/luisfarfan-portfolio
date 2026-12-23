@@ -1,59 +1,48 @@
 ---
 import { render } from 'astro:content';
-import Field from './Field.astro';
 import { ui } from '../config/identity';
-import { content, dateLabel, entryPath, href, slug, view, type Locale } from '../lib/content';
-import Latest from './Latest.astro';
-import Portrait from './Portrait.astro';
-import ProjectMedia from './ProjectMedia.astro';
-import Workbench from './Workbench.astro';
+import { formats } from '../config/editorial';
+import { content, dateLabel, entryPath, href, view, type Locale } from '../lib/content';
+import Arrow from './Arrow.astro';
+import HeroWork from './HeroWork.astro';
+import Work from './Work.astro';
+
 const { lang } = Astro.props as { lang: Locale };
-const es = lang === 'es';
-const [{ projects, writing, updates }, bio] = await Promise.all([content(lang), view(lang, 'home')]);
-const proxima = projects.find(({ data }) => data.featured)!;
-const secondary = projects.filter(({ data }) => data.group === 'project' && !data.featured);
-const focus = es ? 'Ingeniero de software y fundador de PROXIMA' : 'Software engineer and founder of PROXIMA';
-const { Content: Bio } = await render(bio);
-const link = (project: typeof proxima) => href(lang, entryPath(project));
+const t = ui[lang];
+const page = await view(lang, 'home');
+// One sentence per line: the second is the turn, so it never starts mid-line.
+const sentences = (page.data.statement ?? page.data.title).split(/(?<=\.)\s+/);
+const { Content } = await render(page);
+const { projects, writing } = await content(lang);
+const posts = writing.filter(({ data }) => !data.archive).slice(0, 3);
+const iso = (date: Date) => date.toISOString().slice(0, 10);
 ---
-<div class="engineering-wrap engineering-home">
-  <section class="engineering-intro">
-    <Field />
-    <div class="engineer-copy">
-      <p class="intro-role">{ui[lang].city}</p>
-      <h1>{bio.data.title}</h1>
-      <p class="engineer-role">{focus}</p>
-      <div class="bio"><Bio /></div>
-      <div class="inline-links">
-        <a class="text-cta" href={href(lang,'writing')}>{es ? 'Leer el blog' : 'Read the blog'} <span aria-hidden="true">↗</span></a>
-        <a class="text-cta" href={href(lang,'about')}>{es ? 'Sobre mí' : 'About me'} <span aria-hidden="true">↗</span></a>
-      </div>
+<div class="home">
+  <section class="hero shell">
+    <div class="hero-copy">
+      <h1>{sentences.map((sentence) => <span>{sentence} </span>)}</h1>
+      <Content />
+      <p class="hero-links">
+        <a class="button" href={href(lang, 'projects')}>{t.allProjects} <Arrow /></a>
+        <a class="text-cta" href={href(lang, 'about')}>{t.nav.about} <Arrow /></a>
+      </p>
     </div>
-    <div class="engineer-margin"><Portrait id={bio.data.portrait} lang={lang} />{bio.data.experience && <p>{bio.data.experience}</p>}</div>
+    <HeroWork lang={lang} />
   </section>
-
-  <section class="engineering-feature" id="proyectos">
-    <div class="engineering-feature-label"><span>{proxima.data.category}</span><span>{ui[lang].status[proxima.data.status]}</span></div>
-    <div class="engineering-feature-body">
-      <div class="feature-copy">
-        <h2>PROXIMA</h2><p>{proxima.data.description}</p>
-        <ul class="engineering-stack clean">{proxima.data.stack.map((part) => <li>{part}</li>)}</ul>
-        <a class="text-cta" href={link(proxima)}>{es ? 'Conocer PROXIMA' : 'Explore PROXIMA'} <span aria-hidden="true">↗</span></a>
-      </div>
-      <ProjectMedia project={proxima} lang={lang} caption priority />
-    </div>
-  </section>
-
-  <section class="engineering-projects">
-    <div class="section-title"><h2>{es ? 'Explorar proyectos' : 'Explore projects'}</h2><a class="text-cta" href={href(lang,'projects')}>{es ? 'Todos los proyectos' : 'All projects'} <span aria-hidden="true">↗</span></a></div>
-    <Workbench projects={secondary} lang={lang} />
-  </section>
-
-  <Latest posts={writing} lang={lang} />
-  <section class="home-releases">
-    <div class="section-title"><h2>{es ? 'Avances y versiones' : 'Updates and releases'}</h2><a href={href(lang,'changelog')} class="text-cta">{es ? 'Ver versiones' : 'Release history'} <span aria-hidden="true">↗</span></a></div>
-    <ol class="clean">
-      {updates.slice(0,3).map((update) => <li><a href={`${href(lang,'changelog')}#${slug(update)}`}><time datetime={update.data.date.toISOString().slice(0,10)}>{dateLabel(update.data.date,lang)}</time>{update.data.title}</a></li>)}
-    </ol>
+  <Work projects={projects} groups={page.data.areas} lang={lang} />
+  <section class="work-area shell home-writing" aria-labelledby="home-writing-title">
+    <header class="area-head">
+      <h2 id="home-writing-title">{t.newest}</h2>
+      <a class="text-cta" href={href(lang, 'writing')}>{t.allWriting} <Arrow /></a>
+    </header>
+    <ul class="clean post-rows">
+      {posts.map((post) => <li>
+        <a href={href(lang, entryPath(post))}>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+          <p class="row-meta"><span>{formats[post.data.format][lang]}</span><time datetime={iso(post.data.date)}>{dateLabel(post.data.date, lang)}</time></p>
+        </a>
+      </li>)}
+    </ul>
   </section>
 </div>

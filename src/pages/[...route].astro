@@ -5,11 +5,11 @@ import { series } from '../config/editorial';
 import { topics, type Topic } from '../config/topics';
 import Site from '../layouts/Site.astro';
 import Home from '../components/Home.astro';
-import Flagship from '../components/Flagship.astro';
-import ProjectList from '../components/ProjectList.astro';
-import ProjectGallery from '../components/ProjectGallery.astro';
+import About from '../components/About.astro';
+import Arrow from '../components/Arrow.astro';
+import Work from '../components/Work.astro';
+import ProjectRows from '../components/ProjectRows.astro';
 import Journal from '../components/Journal.astro';
-import Field from '../components/Field.astro';
 import Article from '../components/Article.astro';
 import ProjectCase from '../components/ProjectCase.astro';
 import { content, dateLabel, entryPath, href, locales, media, sections, slug, view, type Locale, type Section } from '../lib/content';
@@ -71,17 +71,15 @@ const article = entry?.collection === 'writing' ? entry : undefined;
 const project = entry?.collection === 'projects' ? entry : undefined;
 const { projects, writing, updates } = await content(lang);
 const lookup = new Map(projects.map((candidate) => [slug(candidate), candidate]));
-const flagship = projects.find(({ data }) => data.featured);
 const coverId = project?.data.cover ?? article?.data.cover ?? article?.data.media[0];
 const cover = coverId ? await media(coverId) : undefined;
 const ogImage = cover?.kind === 'image' && cover.width >= 600
   ? { ...cover, alt: cover.alt[lang] } : undefined;
-const curatedProjects = projects.filter(({ data }) => data.group === 'project' && !data.featured);
-const labProjects = projects.filter(({ data }) => data.group === 'lab' || ['open-source', 'pre-alpha', 'prototype', 'experimental'].includes(data.status));
-const labVisual = labProjects.filter((candidate) => candidate.data.cover || slug(candidate) === 'rein');
-const labIndex = labProjects.filter((candidate) => !labVisual.includes(candidate));
+const groups = section === 'projects' ? (await view(lang, 'home')).data.areas : [];
+const labProjects = projects.filter(({ data }) => data.area === 'lab');
 const title = archive ? (lang === 'es' ? 'Archivo del blog' : 'Blog archive') : collection ? series[collection][lang] : tag ? topics[tag][lang] : page.data.title;
 const description = archive ? (lang === 'es' ? 'Artículos y notas de años anteriores.' : 'Earlier articles and notes, by year.') : collection ? `${t.nav.writing} · ${series[collection][lang]}` : tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
+const wide = section === 'projects' || section === 'lab';
 ---
 <Site lang={lang} path={path} section={project?.data.group === 'lab' ? 'lab' : section} title={title}
   description={description} alternate={alternate} date={article?.data.date} image={ogImage}
@@ -89,59 +87,53 @@ const description = archive ? (lang === 'es' ? 'Artículos y notas de años ante
   kind={project ? 'CreativeWork' : article ? 'Article' : section === 'about' ? 'AboutPage' : undefined}>
   {!path ? <Home lang={lang} /> : section === 'writing' && !entry ? (
     <Journal lang={lang} posts={writing} updates={updates} tag={tag} archive={archive} collection={collection} />
+  ) : project ? (
+    <ProjectCase entry={project} projects={projects} updates={updates} writing={writing} lang={lang} />
+  ) : section === 'about' && !entry ? (
+    <About lang={lang} />
+  ) : article ? (
+    <div class="shell interior article-page"><Article entry={article} writing={writing} lang={lang} /></div>
   ) : (
-    <div class:list={['shell interior', { 'article-page': !!article, 'simple-page': section && ['now','about','contact','changelog'].includes(section) }]}>
-      {project ? <ProjectCase entry={project} updates={updates} writing={writing} lang={lang} /> : article ? (
-        <Article entry={article} writing={writing} lang={lang} />
+    <div class:list={['interior', { 'shell simple-page': !wide }]}>
+      <header class:list={['page-title', { shell: wide }]}>
+        <h1>{title}</h1>
+        <p class="page-deck">{description}</p>
+        {editorial?.data.date && <p class="date-stamp">{t.current} <time datetime={editorial.data.date.toISOString().slice(0, 10)}>{dateLabel(editorial.data.date, lang)}</time></p>}
+      </header>
+      {section === 'projects' ? (
+        <Work projects={projects} groups={groups} lang={lang} lab={false} />
+      ) : section === 'lab' ? (
+        <section class="shell">
+          <h2 class="visually-hidden">{t.allProjects}</h2>
+          <ProjectRows projects={labProjects} lang={lang} level={2} detail />
+          <p class="lab-more"><a class="text-cta" href={href(lang, 'projects')}>{t.allProjects} <Arrow /></a></p>
+        </section>
+      ) : section === 'changelog' ? (
+        <ol class="timeline clean">
+          {updates.map(async (update) => {
+            const { Content: Update } = await render(update);
+            const related = lookup.get(update.data.project);
+            return <li id={slug(update)}>
+              <p class="timeline-when"><time datetime={update.data.date.toISOString().slice(0, 10)}>{dateLabel(update.data.date, lang)}</time><span>{t.kind[update.data.kind]}</span></p>
+              <div>
+                <h2>{update.data.title}</h2>
+                <p>{update.data.description}</p>
+                {update.body?.trim() && <div class="prose"><Update /></div>}
+                <p class="detail-links">
+                  {related && <a class="text-cta" href={href(lang, entryPath(related))}>{related.data.title} <Arrow /></a>}
+                  {update.data.source && <a class="text-cta" href={update.data.source.url}>{update.data.source.name} <Arrow kind="out" /></a>}
+                </p>
+              </div>
+            </li>;
+          })}
+        </ol>
+      ) : section === 'contact' ? (
+        <ul class="clean contact-list">
+          {[{ name: identity.email, url: `mailto:${identity.email}` }, ...identity.profiles].map(({ name, url }) =>
+            <li><a href={url}>{name} <Arrow kind="out" /></a></li>)}
+        </ul>
       ) : (
-        <>
-          <header class:list={['page-title', { 'lab-heading': section === 'lab' }]} >
-            {section === 'lab' && <Field />}
-            {(tag || collection) && <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>}
-            <h1>{title}</h1>
-            {!tag && !collection && <p class="page-deck">{description}</p>}
-            {editorial?.data.date && <p class="meta date-stamp">{t.current} <time datetime={editorial.data.date.toISOString().slice(0, 10)}>{dateLabel(editorial.data.date, lang)}</time></p>}
-          </header>
-          {section === 'projects' ? (
-            <>
-              {flagship && <Flagship project={flagship} lang={lang} />}
-              <section class="inner-section"><h2>{t.otherWork}</h2><ProjectGallery projects={curatedProjects} lang={lang} /></section>
-            </>
-          ) : section === 'lab' ? (
-            <section>
-              <h2 class="visually-hidden">{t.allProjects}</h2>
-              <ProjectGallery projects={labVisual} lang={lang} />
-              {labIndex.length > 0 && <ProjectList projects={labIndex} lang={lang} />}
-            </section>
-          ) : section === 'changelog' ? (
-            <ol class="timeline clean">
-              {updates.map(async (update) => {
-                const { Content: Update } = await render(update);
-                const related = lookup.get(update.data.project);
-                return <li id={slug(update)}>
-                  <time class="meta" datetime={update.data.date.toISOString().slice(0, 10)}>{dateLabel(update.data.date, lang)}</time>
-                  <div>
-                    <p class="meta update-kind">{t.kind[update.data.kind]}</p>
-                    <h2>{update.data.title}</h2>
-                    <p>{update.data.description}</p>
-                    {update.body?.trim() && <div class="prose"><Update /></div>}
-                    <div class="detail-links">
-                      {related && <a class="quiet-link" href={href(lang, entryPath(related))}>{related.data.title}</a>}
-                      {update.data.source && <a class="quiet-link" href={update.data.source.url}>{update.data.source.name} <span aria-hidden="true">↗</span></a>}
-                    </div>
-                  </div>
-                </li>;
-              })}
-            </ol>
-          ) : section === 'contact' ? (
-            <ul class="clean contact-list">
-              {[{ name: identity.email, url: `mailto:${identity.email}` }, ...identity.profiles].map(({ name, url }) =>
-                <li><a href={url}>{name} <span aria-hidden="true">↗</span></a></li>)}
-            </ul>
-          ) : (
-            <article class="prose editorial">{Content && <Content />}</article>
-          )}
-        </>
+        <article class="prose editorial">{Content && <Content />}</article>
       )}
     </div>
   )}

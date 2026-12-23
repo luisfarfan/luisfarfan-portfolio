@@ -1,18 +1,18 @@
 ---
 lang: es
 title: "Ahora"
-description: "En qué estoy trabajando desde Lima, de PROXIMA a mis experimentos con streaming, IA y tipografía."
-date: "2026-11-28"
+description: "En qué estoy metido estos días."
+date: "2026-12-22"
 ---
 
-## <span id="preparar-el-lanzamiento-de-proxima"></span>PROXIMA
+## PROXIMA
 
-Mi trabajo principal es conectar las partes de un comercio que suelen vivir en herramientas distintas. Estoy trabajando en el catálogo, la tienda web, WhatsApp, la caja y los comprobantes, con especial atención a lo que pasa cuando una venta atraviesa varios de esos sistemas. Puedes recorrer [214store](https://214store.proxima.pe/), una tienda de demostración.
+Ya está abierto el registro. Ahora estoy mejorando los primeros pasos: que un negocio nuevo pueda pegar su lista de productos, publicar su tienda y hacer su primera venta sin trabarse. Si quieres ver una tienda de ejemplo, está en [celulares.proxima.pe](https://celulares.proxima.pe/).
 
-## <span id="construir-herramientas-de-creación"></span>Producción en directo
+## Mis herramientas
 
-En [MOTIVE](/projects/motive/) el reto es mantener la captura, el audio y las salidas estables mientras cambia la escena. [NIVUKI](/projects/nivuki/) prueba otra idea para un directo: una cocina 3D que sigue funcionando por su cuenta y que puede reaccionar a una audiencia.
+En diciembre saqué versiones nuevas de [FORJEN](/projects/forjen/), [AEGIS](/projects/aegis/), [REIN](/projects/rein/) y [PRISM UI](/projects/prism-ui/). Lo que cambió en cada una está en [Versiones](/changelog/).
 
-## <span id="poner-a-prueba-el-trabajo-con-agentes"></span>Agentes y herramientas de creación
+## FORMA y MOTIVE
 
-Con [REIN](/projects/rein/) trabajo en cómo conservar la evidencia que permite revisar un cambio. Con [FORMA](/projects/forma/) el material de trabajo es una fuente: dibujar glifos, editar sus curvas y exportar un archivo que se pueda instalar.
+En [FORMA](/projects/forma/) estoy creando tipografías a partir de imágenes, y recién empiezo con la ventana del editor. En [MOTIVE](/projects/motive/) hay un error que me falta arreglar: a veces la imagen de una ventana se congela cuando cambias de app. Cuando salga eso, saco la beta.

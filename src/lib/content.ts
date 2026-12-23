@@ -40,6 +40,14 @@ export async function media(id: string) {
   return item.data;
 }
 
+export const areas = ['commerce', 'agents', 'creation', 'lab'] as const;
+export type Area = typeof areas[number];
+
+/** The `Versión`/`Version` fact, when a project declares one. */
+export function version(project: CollectionEntry<'projects'>) {
+  return project.data.facts.find(({ label }) => /^versi[oó]n/i.test(label))?.value;
+}
+
 export function entryPath(entry: Pick<CollectionEntry<"projects" | "writing">, "id" | "collection">) {
   return `${entry.collection}/${slug(entry)}`;
 }

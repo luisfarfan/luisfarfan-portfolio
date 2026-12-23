@@ -1,18 +1,18 @@
 ---
 lang: en
 title: "Now"
-description: "What I’m building from Lima, including PROXIMA, live production tools, and experiments with agents and type design."
-date: "2026-11-28"
+description: "What I am working on these days."
+date: "2026-12-22"
 ---
 
-## <span id="preparing-proxima-for-launch"></span>PROXIMA
+## PROXIMA
 
-Most of my work goes into connecting the tools a retailer uses every day. I’m working on the catalog, storefront, WhatsApp, checkout, and tax receipts, especially what happens when one sale touches several of those pieces. [214store](https://214store.proxima.pe/) is a demo shop you can browse.
+Sign-up is open. Now I'm improving the first steps, so a new business can paste its product list, publish its store and make its first sale without getting stuck. There's an example store at [celulares.proxima.pe](https://celulares.proxima.pe/).
 
-## <span id="building-tools-for-creators"></span>Live production
+## My tools
 
-In [MOTIVE](/en/projects/motive/), I’m working on keeping capture, audio, and outputs reliable while a scene changes. [NIVUKI](/en/projects/nivuki/) is a different kind of livestream experiment: a 3D kitchen that runs on its own and can react to an audience.
+In December I released new versions of [FORJEN](/en/projects/forjen/), [AEGIS](/en/projects/aegis/), [REIN](/en/projects/rein/) and [PRISM UI](/en/projects/prism-ui/). What changed in each one is in the [changelog](/en/changelog/).
 
-## <span id="putting-agent-workflows-to-the-test"></span>Agents and creative tools
+## FORMA and MOTIVE
 
-With [REIN](/en/projects/rein/), I’m working on what evidence a code change needs to carry into review. [FORMA](/en/projects/forma/) gives agents a different kind of material to work on: glyphs they can draw, curves they can revise, and a font file they can export.
+In [FORMA](/en/projects/forma/) I'm making typefaces from pictures, and I'm only just starting on the editor's window. In [MOTIVE](/en/projects/motive/) there's a bug I still have to fix: a window's picture sometimes freezes when you switch apps. Once that's done, the beta comes out.

@@ -1,7 +1,7 @@
 ---
 lang: es
 title: REIN v2.1.2
-description: "Ship mantiene visibles las preguntas que un agente deja pendientes durante una ejecución."
+description: "Si un agente te deja una pregunta, ahora se queda a la vista hasta que respondas."
 date: 2026-11-02
 project: rein
 kind: release

@@ -1,32 +1,35 @@
 ---
 lang: es
 title: Rumia
-order: 60
+order: 80
+area: lab
 status: experimental
 group: lab
-featured: false
 category: "Conocimiento personal"
-description: "Una base de conocimiento personal para volver a encontrar lo que guardas en enlaces, videos, imágenes y notas de voz."
-stack:
-- Python
-- Next.js
-- PostgreSQL
-architecture:
-- name: "Lectura según el formato"
-  text: "Los artículos aportan texto. En video, el sistema combina transcripción y análisis de fotogramas cuando puede acceder al medio."
-- name: "Búsqueda y fuentes"
-  text: "El material extraído queda disponible para buscar. Cada entrada conserva la referencia original para volver a la fuente."
+tagline: "Para encontrar todo eso que guardas en redes y nunca ves."
+description: "Veía algo bueno en TikTok o Instagram, me lo mandaba a mi WhatsApp para otro día y nunca lo veía. A Rumia se lo mandas por Telegram y después lo buscas con tus palabras."
+stack: [Python, Next.js, PostgreSQL, Whisper]
 media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/rumia
-layout: essay
+- { name: GitHub, url: "https://github.com/luisfarfan/rumia" }
+facts:
+- { label: Entrada, value: "Un bot de Telegram" }
+origin:
+- "Veía algo bueno en TikTok, Instagram o donde sea y me lo mandaba a mi propio WhatsApp para verlo otro día. Pero nunca lo veía. Se iban juntando los enlaces y después ya ni me acordaba de qué eran."
+- "Hice Rumia para organizar todo eso que apuntaba y me olvidaba de ver."
+solution:
+- "Le mandas un enlace, un video, una imagen o una nota de voz por Telegram. Si es un video, saca lo que dicen y lo que sale escrito en pantalla. Si es un artículo, saca el texto."
+- "Después buscas algo como «esa receta con palta» y te aparece, aunque el título no lo diga. Siempre guarda el enlace original."
+capabilities:
+- "Le puedes hacer una pregunta y te responde con lo que guardaste, diciéndote de dónde lo sacó."
+- "Si guardas una noticia, una opinión o un tutorial, busca en la web si lo que dice es cierto."
+- "Une lo que se relaciona. Si dos videos hablan de la misma herramienta, los ves conectados."
+- "Cuando no pudo leer algo completo, lo marca y te dice por qué."
+architecture:
+- "Busca por significado, así que no tienes que acordarte de la palabra exacta. Funciona en español y en inglés."
+- "De YouTube, TikTok y Vimeo procesa el video. De Instagram, X y Threads solo llega a leer la vista previa. Nunca te pide tu cuenta."
+- "El resumen lo escribe una IA y se puede equivocar. Si vas a citar algo, mira la fuente."
+limits:
+- "Para usarla tienes que instalar y configurar varios servicios."
+- "Guarda los PDF, pero todavía no los lee. Con Reddit no funciona."
 ---
-
-## <span id="recuperar-lo-que-ya-guardaste"></span><span id="conservar-la-relación-con-la-fuente"></span>Guardar un enlace es la parte fácil
-
-Con Rumia estoy explorando cómo volver a encontrar una idea cuando solo recuerdas un fragmento. Puede haber estado en un artículo, en un video o escrito encima de una imagen. El experimento recibe material por Telegram y arma una entrada que puedes buscar desde la web.
-
-El procesamiento depende de qué expone la fuente. De un artículo puede extraer el texto, de un video accesible puede transcribir el audio y leer fotogramas, y de algunas redes solo puede recuperar el texto y la imagen de la vista previa. Conservar el enlace original permite volver a la pieza para comprobar si la síntesis hizo justicia al contenido.
-
-El [prototipo es público](https://github.com/luisfarfan/rumia#límites-conocidos) y requiere configurar varios servicios. Los PDF se guardan como archivos y todavía quedan fuera de la extracción de texto. La síntesis generada puede sumar contexto propio. Conviene volver a la fuente antes de citarla.

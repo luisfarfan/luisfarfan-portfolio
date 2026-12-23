@@ -1,36 +1,29 @@
 ---
 lang: en
 title: myDevDock
-order: 50
+order: 110
+area: lab
 status: archived
-group: project
-featured: false
+group: lab
 category: "Developer tools"
-description: "A desktop app for finding local repositories, checking their Git status, and opening the ones you work on together."
-stack:
-- Tauri
-- Rust
-- React
-- Raycast
-architecture:
-- name: "Local discovery"
-  text: "The scanner identifies repos and treats a recognized monorepo root as one project."
-- name: "Desktop app"
-  text: "Tauri connects a Rust scanner to a React interface with branches, changes, and stack hints."
-- name: "Groups and Raycast"
-  text: "A group saves selected paths and opens them through the app or a generated Raycast command."
+tagline: "Opens every repository for a task with one click."
+description: "A single task can need the backend, the website and the docs. In myDevDock you group them and open them together. I no longer develop it, but you can still download it."
+stack: [Tauri, Rust, React, Raycast]
+cover: my-dev-dock
 media: []
 links:
-- name: GitHub
-  url: https://github.com/luisfarfan/my-dev-dock
-cover: my-dev-dock
-layout: split
+- { name: GitHub, url: "https://github.com/luisfarfan/my-dev-dock" }
+facts:
+- { label: Version, value: "v1.3.0" }
+problem:
+- "You leave a task half done and the next day you have to remember which folders they were, which branch each one was on and where you had unsaved changes."
+solution:
+- "myDevDock finds the repositories in a folder and lets you make groups. You open the whole group with one click or from Raycast, and see each one's branch and pending changes right there."
+architecture:
+- "If you have a monorepo, it recognizes the main project and doesn't fill the list with every package."
+- "You can search for repositories again and your groups stay as you made them."
+limits:
+- "It's archived and I no longer add anything to it."
 ---
 
-## <span id="returning-to-the-same-context"></span><span id="local-discovery-and-repeatable-commands"></span>Pick up where you left off
-
-A task can take you from the API to the frontend and straight into the docs. I built myDevDock to open that set of folders in one go and see which branch I’m on or where I still have local changes.
-
-The Rust scanner walks a folder of your choice. When it recognizes a monorepo, it registers the root as one project. Groups are stored separately, so rescanning leaves your chosen set intact. You can open a group from the Tauri app or generate a Raycast command. The [post on groups](/en/writing/devhub-tauri/) shows how that split works in practice.
-
-Published versions are still available from the [archived repository](https://github.com/luisfarfan/my-dev-dock/releases). Version 1.3 added a terminal to the workspace.
+In [this note](/en/writing/devhub-tauri/) I explain why groups are stored separately.

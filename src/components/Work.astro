@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../lib/content';
+import Plate from './Plate.astro';
+import ProjectRows from './ProjectRows.astro';
+
+type Group = { id: 'commerce' | 'agents' | 'creation' | 'lab'; title: string; text: string };
+interface Props { projects: CollectionEntry<'projects'>[]; groups: Group[]; lang: Locale; lab?: boolean; level?: 2 | 3 }
+const { projects, groups, lang, lab = true, level = 2 } = Astro.props;
+const by = (area: Group['id']) => projects.filter(({ data }) => data.area === area);
+const group = (area: Group['id']) => groups.find(({ id }) => id === area);
+const Heading = `h${level}` as 'h2' | 'h3';
+const inner = (level + 1) as 3;
+const [flagship] = by('commerce');
+const agents = by('agents');
+const creation = by('creation');
+const experiments = by('lab');
+// Each shape is chosen for what the project can show: a wide capture, a tall one, or a portrait clip.
+const shape = (project: CollectionEntry<'projects'>, index: number, total: number) =>
+  project.id.endsWith('/nivuki') ? 'portrait' : index === 0 || (total % 2 === 0 && index === total - 1) ? 'wide' : 'tall';
+---
+{flagship && <section class="work-flagship" aria-label={group('commerce')?.title}>
+  <div class="shell"><Plate project={flagship} lang={lang} variant="feature" level={level} priority /></div>
+</section>}
+{agents.length > 0 && <section class="work-area shell" id="agents">
+  <header class="area-head">
+    <Heading>{group('agents')?.title}</Heading>
+    <p>{group('agents')?.text}</p>
+  </header>
+  <div class="plates">
+    {agents.map((project, index) => <Plate project={project} lang={lang} level={inner} variant={shape(project, index, agents.length)} />)}
+  </div>
+</section>}
+{creation.length > 0 && <section class="work-area shell" id="creation">
+  <header class="area-head">
+    <Heading>{group('creation')?.title}</Heading>
+    <p>{group('creation')?.text}</p>
+  </header>
+  <div class="plates">
+    {creation.map((project, index) => <Plate project={project} lang={lang} level={inner} variant={shape(project, index, creation.length)} />)}
+  </div>
+</section>}
+{lab && experiments.length > 0 && <section class="work-area shell" id="lab">
+  <header class="area-head">
+    <Heading>{group('lab')?.title}</Heading>
+    <p>{group('lab')?.text}</p>
+  </header>
+  <ProjectRows projects={experiments} lang={lang} level={inner} />
+</section>}

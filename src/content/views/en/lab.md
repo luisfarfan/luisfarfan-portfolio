@@ -1,5 +1,5 @@
 ---
 lang: en
 title: "Lab"
-description: "Prototypes and open-source tools where I try out ideas in software and interactive media."
+description: "Smaller things I made to try something out. One is already archived."
 ---
