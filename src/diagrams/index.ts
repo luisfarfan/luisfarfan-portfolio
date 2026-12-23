@@ -89,33 +89,6 @@ const aegisGateway: DiagramSpec = {
   ],
 };
 
-const reinMethod: DiagramSpec = {
-  width: 1060, height: 380,
-  description: t(
-    'El agente primero mira el código. Después trabaja él mismo o reparte el trabajo entre otros agentes. El resultado se comprueba y, si hay riesgo, pasa por un revisor distinto antes de quedar listo.',
-    'The agent looks at the code first. Then it does the work itself or shares it with other agents. The result is checked and, if there is risk, goes through a different reviewer before it is ready.',
-  ),
-  nodes: [
-    { id: 'task', x: 20, y: 152, w: 140, h: 76, kind: 'actor', title: t('Tu tarea', 'Your task') },
-    { id: 'inspect', x: 210, y: 152, w: 180, h: 76, title: t('Mirar primero', 'Look first'), sub: t('código, pruebas y qué\ndepende de él', 'code, tests and what\ndepends on it') },
-    { id: 'native', x: 450, y: 50, w: 200, h: 76, kind: 'core', title: t('El mismo agente', 'The same agent'), sub: t('lo más común', 'most of the time') },
-    { id: 'workers', x: 450, y: 254, w: 200, h: 76, title: t('Otros agentes', 'Other agents'), sub: t('en paralelo, con Orca', 'in parallel, with Orca') },
-    { id: 'gate', x: 710, y: 152, w: 150, h: 76, title: t('Comprobar', 'Check'), sub: t('pasó, falló o\nno se pudo', 'passed, failed or\ncouldn’t run') },
-    { id: 'audit', x: 900, y: 50, w: 150, h: 76, title: t('Un revisor\ndistinto', 'A different\nreviewer') },
-    { id: 'evidence', x: 900, y: 254, w: 150, h: 76, kind: 'good', title: t('Cambio listo', 'Change ready'), sub: t('con la prueba\nde que funciona', 'with proof\nthat it works') },
-  ],
-  edges: [
-    { from: 'task', to: 'inspect' },
-    { from: 'inspect', to: 'native', fromSide: 'right', toSide: 'left', fromShift: -14 },
-    { from: 'inspect', to: 'workers', fromSide: 'right', toSide: 'left', fromShift: 14, dashed: true, label: t('si ayuda', 'if it helps') },
-    { from: 'native', to: 'gate', fromSide: 'right', toSide: 'left', toShift: -14 },
-    { from: 'workers', to: 'gate', fromSide: 'right', toSide: 'left', toShift: 14 },
-    { from: 'gate', to: 'audit', fromSide: 'right', toSide: 'left', fromShift: -14, label: t('riesgo', 'risk') },
-    { from: 'gate', to: 'evidence', fromSide: 'right', toSide: 'left', fromShift: 14 },
-    { from: 'audit', to: 'evidence' },
-  ],
-};
-
 const prismMaterials: DiagramSpec = {
   width: 1000, height: 380,
   description: t(
@@ -273,7 +246,6 @@ export const diagrams = {
   'proxima-platform': proximaPlatform,
   'proxima-offline': proximaOffline,
   'aegis-gateway': aegisGateway,
-  'rein-method': reinMethod,
   'prism-materials': prismMaterials,
   'motive-live': motiveLive,
   'motive-engine': motiveEngine,

@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../lib/content';
+// How `rein ship` takes a plan to the end. An example, drawn: the order of events is REIN's, the lengths are not measurements.
+const { lang } = Astro.props as { lang: Locale };
+const es = lang === 'es';
+type Step = [kind: 'work' | 'ok' | 'bad' | 'wait' | 'ask', from: number, to: number, text?: string];
+const lanes: { name: string; who: string; steps: Step[] }[] = es ? [
+  { name: 'API', who: 'Claude Code', steps: [['work', 0, 18, 'código'], ['ok', 19, 24], ['work', 73, 87, 'corrige'], ['ok', 88, 93]] },
+  { name: 'Caja', who: 'Codex', steps: [['work', 0, 15, 'código'], ['bad', 16, 21], ['work', 22, 36, 'corrige'], ['ok', 37, 42]] },
+  { name: 'Web', who: 'Claude Code', steps: [['wait', 0, 24, 'espera'], ['work', 25, 35], ['ask', 36, 41], ['work', 42, 50], ['ok', 51, 56]] },
+  { name: 'Revisor', who: 'otro agente', steps: [['work', 57, 72, 'lee todo'], ['work', 94, 98], ['ok', 99, 104]] },
+] : [
+  { name: 'API', who: 'Claude Code', steps: [['work', 0, 18, 'codes'], ['ok', 19, 24], ['work', 73, 87, 'fixes'], ['ok', 88, 93]] },
+  { name: 'Register', who: 'Codex', steps: [['work', 0, 15, 'codes'], ['bad', 16, 21], ['work', 22, 36, 'fixes'], ['ok', 37, 42]] },
+  { name: 'Web', who: 'Claude Code', steps: [['wait', 0, 24, 'waits'], ['work', 25, 35], ['ask', 36, 41], ['work', 42, 50], ['ok', 51, 56]] },
+  { name: 'Reviewer', who: 'another agent', steps: [['work', 57, 72, 'reads it'], ['work', 94, 98], ['ok', 99, 104]] },
+];
+const x = (value: number) => `${(value / 104) * 100}%`;
+const mark = { ok: 'M5 12.5l4.5 4.5L19 7.5', bad: 'M7 7l10 10M17 7L7 17', ask: 'M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3M12 18.2v.1' };
+const t = es ? {
+  label: 'Ejemplo. Pides descuentos por cliente y REIN arma un plan de tres tareas. Claude Code y Codex programan a la vez, a uno le falla una prueba y la corrige, otro te hace una pregunta. Al final otro agente revisa todo, pide un arreglo y aprueba.',
+  ask: '«Agrega descuentos por cliente»', plan: 'Plan: 3 tareas, cada una con su prueba',
+  legend: ['pasó la prueba', 'falló', 'te pregunta algo'], end: 'Queda listo para que tú decidas si se publica',
+} : {
+  label: 'Example. You ask for discounts per customer and REIN makes a plan with three tasks. Claude Code and Codex code at the same time, one fails a test and fixes it, another asks you a question. At the end a different agent reviews everything, asks for a fix and approves.',
+  ask: '“Add discounts per customer”', plan: 'Plan: 3 tasks, each with its own test',
+  legend: ['passed its test', 'failed', 'asks you something'], end: 'Ready for you to decide whether it ships',
+};
+---
+<div class="run" role="img" aria-label={t.label}>
+  <div aria-hidden="true">
+    <p class="run-ask">{t.ask}</p>
+    <p class="run-plan">{t.plan}</p>
+    <div class="run-lanes">
+      {lanes.map(({ name, who, steps }) => <div class="run-lane">
+        <span class="run-who"><b>{name}</b>{who}</span>
+        <span class="run-track">{steps.map(([kind, from, to, text]) => <span class={`run-${kind}`} style={`left:${x(from)};width:${x(to - from)}`}>
+          {kind === 'work' || kind === 'wait' ? text : <svg viewBox="0 0 24 24"><path d={mark[kind]} /></svg>}
+        </span>)}</span>
+      </div>)}
+    </div>
+    <p class="run-legend">
+      {(['ok', 'bad', 'ask'] as const).map((kind, i) => <span><span class={`run-${kind}`}><svg viewBox="0 0 24 24"><path d={mark[kind]} /></svg></span>{t.legend[i]}</span>)}
+    </p>
+    <p class="run-end">{t.end}</p>
+  </div>
+</div>

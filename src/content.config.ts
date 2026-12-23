@@ -30,7 +30,7 @@ export const collections = {
       origin: z.array(z.string()).default([]),
       // Major versions, oldest first: what each one set out to fix, what it gained and what it left open.
       versions: z.array(z.object({
-        name: z.string(), date: z.string(), short: z.string(), problem: z.string(), gain: z.string(), gap: z.string(),
+        name: z.string(), date: z.string(), problem: z.string(), gain: z.string(), gap: z.string(),
       })).default([]),
       // Only for projects without an origin: the origin already tells the problem.
       problem: z.array(z.string()).default([]),

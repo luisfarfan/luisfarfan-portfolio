@@ -32,6 +32,8 @@ capabilities:
 - "El micrófono y el sonido de cada app tienen su propio volumen."
 - "Sirve para video horizontal y vertical, hasta 1080p y 60 cuadros por segundo."
 - "Si cortas la transmisión, la grabación sigue."
+- "Puede enviar el mismo video a varios destinos a la vez, y si uno se cae, los otros continúan."
+- "Si se pierde una cámara o una ventana, puede pasar solo a una escena de respaldo que tú elegiste."
 diagrams:
 - id: motive-live
   title: "Qué pasa con el chat"
@@ -49,6 +51,7 @@ verified:
 limits:
 - "Es experimental y tienes que compilarla tú. Para una transmisión importante todavía no la usaría."
 - "El chat funciona con TikTok, pero no de forma oficial, y esa parte aún no es pública. Twitch ya está conectado, aunque no lo he probado en un canal real. YouTube falta."
+- "Lo de transmitir a varios destinos lo probé en mi máquina. Todavía no lo he usado con plataformas reales."
 - "Los diseños ya se pueden empaquetar, pero todavía no se instalan desde la app."
 - "Solo funciona en Mac con Apple silicon."
 ---

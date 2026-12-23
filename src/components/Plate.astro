@@ -3,8 +3,9 @@ import type { CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
 import { entryPath, href, media, slug, version, type Locale } from '../lib/content';
 import Arrow from './Arrow.astro';
-import ForjenStory from './ForjenStory.astro';
+import ForjenSystem from './ForjenSystem.astro';
 import Media from './Media.astro';
+import ReinRun from './ReinRun.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>; lang: Locale;
@@ -30,10 +31,8 @@ const still = cover?.kind === 'video' ? cover.poster : data.cover;
     <p class="plate-link" aria-hidden="true">{t.readCase} <Arrow /></p>
   </div>
   <div class="plate-art">
-    {data.versions.length > 0 ? <ol class="clean plate-versions">
-        {data.versions.map(({ name, date, short }) => <li><strong>{name}</strong><span class="plate-version-date">{date}</span><span>{short}</span></li>)}
-      </ol>
-      : id === 'forjen' ? <ForjenStory lang={lang} />
+    {id === 'forjen' ? <ForjenSystem lang={lang} />
+      : id === 'rein' ? <ReinRun lang={lang} />
       : art.length ? <div class="specimens">{art.map((item) => <Media id={item} lang={lang} />)}</div>
       : still && <Media id={still} lang={lang} priority={priority} />}
   </div>

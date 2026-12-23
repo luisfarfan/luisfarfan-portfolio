@@ -26,6 +26,9 @@ solution:
 - "Después las revisas una por una y dices cuáles quedan. Si alguna no te gusta, la corriges tú o se lo pides a Claude Code o a Codex. Si el agente quiere cambiar algo que acabas de tocar, FORMA no lo deja."
 capabilities:
 - "Exporta en TTF y WOFF2, para instalar la fuente o usarla en una web."
+- "Encuentra errores del dibujo que a simple vista no se ven, como un trazo abierto o un punto repetido, y los corrige."
+- "Ajusta solo el espacio entre cada par de letras, como la A y la V."
+- "Con las letras que ya tiene la fuente arma signos como ×, °, ™ y º."
 - "Un agente también puede dibujar letras desde cero."
 - "Queda anotado quién hizo cada cambio y lo puedes deshacer."
 diagrams:

@@ -27,9 +27,11 @@ solution:
 - "Después, cuando un agente necesita algo, se lo pide a AEGIS. Por ejemplo: «consulta los pagos de hoy». AEGIS ve si le diste permiso, pone la clave, hace la llamada y le pasa la respuesta. Si la clave viene en la respuesta, la borra antes."
 capabilities:
 - "Busca en archivos <code>.env</code>, Docker Compose, GitHub Actions, Terraform y otros."
-- "Tus archivos originales no los toca."
-- "Todo empieza bloqueado. Tú decides qué puede hacer cada agente y le quitas el permiso cuando quieras."
+- "Te dice qué proyecto usa cada clave, cuáles son la misma con otro nombre y cuáles ya no llevan a ningún lado."
+- "Puedes arrancar tu proyecto con <code>aegis run</code> y recibe sus claves sin tener un <code>.env</code> en el disco. Tus archivos originales no los toca."
+- "Todo empieza bloqueado. Tú decides qué puede hacer cada agente y por cuánto tiempo. Si necesita algo más, te lo pide y apruebas solo esa operación."
 - "Cada llamada queda anotada, y si alguien cambia ese historial, se nota."
+- "Hace respaldos cifrados y puede pasar las claves que elijas a otra de tus computadoras."
 - "Tiene una app de escritorio para ver tus claves y qué pidió cada agente."
 diagrams:
 - id: aegis-gateway

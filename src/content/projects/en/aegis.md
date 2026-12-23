@@ -27,9 +27,11 @@ solution:
 - "Then, when an agent needs something, it asks AEGIS. For example: “look up today's payments”. AEGIS checks that you gave permission, adds the key, makes the call and passes on the answer. If the key is in the answer, it gets removed first."
 capabilities:
 - "It searches <code>.env</code> files, Docker Compose, GitHub Actions, Terraform and more."
-- "It doesn't touch your original files."
-- "Everything starts out blocked. You decide what each agent can do and take the permission away whenever you want."
+- "It tells you which project uses each key, which ones are the same under another name and which no longer lead anywhere."
+- "You can start your project with <code>aegis run</code> and it gets its keys without a <code>.env</code> on disk. It doesn't touch your original files."
+- "Everything starts out blocked. You decide what each agent can do and for how long. If it needs something else, it asks you and you approve only that operation."
 - "Every call is written down, and if someone changes that history, it shows."
+- "It makes encrypted backups and can move the keys you choose to another of your computers."
 - "It has a desktop app to see your keys and what each agent asked for."
 diagrams:
 - id: aegis-gateway

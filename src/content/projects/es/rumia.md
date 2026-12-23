@@ -20,6 +20,11 @@ origin:
 solution:
 - "Le mandas un enlace, un video, una imagen o una nota de voz por Telegram. Si es un video, saca lo que dicen y lo que sale escrito en pantalla. Si es un artículo, saca el texto."
 - "Después buscas algo como «esa receta con palta» y te aparece, aunque el título no lo diga. Siempre guarda el enlace original."
+capabilities:
+- "Le puedes hacer una pregunta y te responde con lo que guardaste, diciéndote de dónde lo sacó."
+- "Si guardas una noticia, una opinión o un tutorial, busca en la web si lo que dice es cierto."
+- "Une lo que se relaciona. Si dos videos hablan de la misma herramienta, los ves conectados."
+- "Cuando no pudo leer algo completo, lo marca y te dice por qué."
 architecture:
 - "Busca por significado, así que no tienes que acordarte de la palabra exacta. Funciona en español y en inglés."
 - "De YouTube, TikTok y Vimeo procesa el video. De Instagram, X y Threads solo llega a leer la vista previa. Nunca te pide tu cuenta."

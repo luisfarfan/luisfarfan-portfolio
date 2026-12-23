@@ -26,6 +26,9 @@ solution:
 - "Then you go through them one by one and say which ones stay. If you don't like one, you fix it or ask Claude Code or Codex. If the agent tries to change something you just touched, FORMA doesn't let it."
 capabilities:
 - "It exports TTF and WOFF2, to install the font or use it on a website."
+- "It finds drawing errors you can't see at a glance, like an open stroke or a repeated point, and fixes them."
+- "It adjusts the space between each pair of letters by itself, like A and V."
+- "From the letters a font already has it builds signs like ×, °, ™ and º."
 - "An agent can also draw letters from scratch."
 - "It records who made each change, and you can undo it."
 diagrams:

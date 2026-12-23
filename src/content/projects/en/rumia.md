@@ -20,6 +20,11 @@ origin:
 solution:
 - "You send it a link, a video, an image or a voice note on Telegram. From a video it gets what is said and what's written on screen. From an article, the text."
 - "Later you search for something like “that recipe with avocado” and it comes up, even if the title doesn't say so. It always keeps the original link."
+capabilities:
+- "You can ask it a question and it answers from what you saved, telling you where it got it."
+- "If you save news, an opinion or a tutorial, it checks on the web whether what it says is true."
+- "It links what’s related. If two videos talk about the same tool, you see them connected."
+- "When it couldn’t read something in full, it marks it and tells you why."
 architecture:
 - "It searches by meaning, so you don't have to remember the exact word. It works in Spanish and English."
 - "For YouTube, TikTok and Vimeo it processes the video. For Instagram, X and Threads it only gets to read the preview. It never asks for your account."
